@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="蛇虫（Raveners）小队数据卡、计谋、装备与编队工具（不是官方产品）">
+<meta name="generator" content="kt-helper（自建工具，非官方）">
+<title>蛇虫 · Raveners｜Kill Team 队伍辅助</title>
+<style>
+/* ==========================================================================
+   KT 队伍辅助页 · 模板样式
+   设计语言取自官方 Kill Team 数据卡（黑头图 / 橙分隔 / 属性药丸 / 深色页脚）
+   色值由官方 App 卡面采样：黑 #08070a，橙 #f25b21，卡身 #e1e2e4
+   ========================================================================== */
+
+:root {
+  --bg: #100e12;
+  --bg-2: #16141a;
+  --bg-3: #1d1a22;
+  --ink-black: #08070a;
+  --ink-black-2: #0e0c10;
+  --paper: #e1e2e4;
+  --paper-alt: #d6d7da;
+  --paper-head: #cbccd0;
+  --line: rgba(255, 255, 255, .1);
+  --line-dark: rgba(0, 0, 0, .14);
+  --accent: #f25b21;
+  --accent-2: #ff8a5c;
+  --text: #ece9e4;
+  --text-dim: #a9a39b;
+  --text-dark: #18181a;
+  --text-dark-dim: #565559;
+  --green: #4fbf8f;
+  --purple: #b48cff;
+  --red: #ff6b5e;
+  --radius: 4px;
+  --shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  --maxw: 1120px;
+  --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "HarmonyOS Sans SC", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, "Microsoft YaHei", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 700; }
+p { margin: 0 0 .7em; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--accent-2); }
+ul, ol { margin: .2em 0 .7em; padding-inline-start: 1.15em; }
+li + li { margin-top: .22em; }
+button { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+.wrap { width: min(100% - 1.6rem, var(--maxw)); margin-inline: auto; }
+
+/* ── 顶栏 ─────────────────────────────────────────────────────────────── */
+.mast {
+  position: sticky; top: 0; z-index: 40;
+  background: linear-gradient(180deg, #0b0a0d 0%, #08070a 100%);
+  border-bottom: 2px solid var(--accent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .55);
+}
+.mast-head {
+  display: flex; align-items: center; gap: .8rem;
+  padding: .55rem 0 .45rem;
+}
+.emblem { width: 40px; height: 40px; flex: 0 0 auto; object-fit: contain; filter: saturate(1.1); }
+.mast-title { min-width: 0; flex: 1 1 auto; }
+.mast-title h1 {
+  font-size: 1.32rem; letter-spacing: .06em;
+  display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap;
+}
+.mast-title h1 .en {
+  font-size: .72rem; letter-spacing: .22em; color: var(--accent);
+  font-weight: 700; text-transform: uppercase;
+}
+.mast-title .sub { display: block; font-size: .74rem; color: var(--text-dim); letter-spacing: .05em; margin-top: .1rem; }
+.mast-meta { display: flex; align-items: center; gap: .5rem; flex: 0 0 auto; }
+.ver-chip {
+  font-size: .68rem; letter-spacing: .06em; color: var(--accent-2);
+  border: 1px solid rgba(242, 91, 33, .45); border-radius: 999px;
+  padding: .18rem .55rem; white-space: nowrap;
+}
+.icon-btn {
+  display: grid; place-items: center; width: 38px; height: 38px;
+  border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .04);
+  cursor: pointer;
+}
+.icon-btn:hover { background: rgba(242, 91, 33, .18); border-color: rgba(242, 91, 33, .5); }
+.icon-btn svg { width: 17px; height: 17px; fill: none; stroke: var(--text); stroke-width: 2; }
+
+.tabs { display: flex; gap: .1rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: 0 0 auto; padding: .42rem .72rem .5rem; background: none; border: 0;
+  border-bottom: 2px solid transparent; color: var(--text-dim);
+  font-size: .82rem; letter-spacing: .04em; cursor: pointer; white-space: nowrap;
+}
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-current="true"] { color: #fff; border-bottom-color: var(--accent); }
+
+/* ── 通用板块 ─────────────────────────────────────────────────────────── */
+main { padding-bottom: 4rem; }
+.section { padding-top: 2.2rem; scroll-margin-top: 108px; }
+.section-head { display: flex; align-items: baseline; gap: .7rem; margin-bottom: .9rem; border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
+.section-head h2 { font-size: 1.02rem; letter-spacing: .1em; }
+.section-head .en { font-size: .68rem; letter-spacing: .2em; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+.section-head .note { margin-left: auto; font-size: .72rem; color: var(--text-dim); }
+
+/* ── 概览 ─────────────────────────────────────────────────────────────── */
+.hero {
+  display: grid; gap: 1rem;
+  background: linear-gradient(135deg, #1b1720 0%, #131017 60%, #1a1013 100%);
+  border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  padding: 1.1rem 1.15rem;
+}
+.hero h2 { font-size: 1.5rem; letter-spacing: .04em; display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.hero h2 .en { font-size: .8rem; letter-spacing: .2em; color: var(--accent); }
+.hero .lead { color: var(--text-dim); font-size: .88rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+.chip {
+  font-size: .72rem; letter-spacing: .04em; padding: .2rem .55rem;
+  border: 1px solid var(--line); border-radius: 999px; color: var(--text-dim);
+  background: rgba(255, 255, 255, .03);
+}
+.chip.accent { color: var(--accent-2); border-color: rgba(242, 91, 33, .45); background: rgba(242, 91, 33, .1); }
+.chip.role { color: #fff; border-color: rgba(242, 91, 33, .6); background: rgba(242, 91, 33, .22); }
+.hero-grid { display: grid; gap: .9rem; margin-top: 1rem; }
+@media (min-width: 780px) { .hero-grid { grid-template-columns: 1.1fr .9fr; } }
+.mini-panel { background: rgba(0, 0, 0, .3); border: 1px solid var(--line); padding: .8rem .9rem; }
+.mini-panel h3 { font-size: .78rem; letter-spacing: .12em; color: var(--accent-2); margin-bottom: .45rem; text-transform: uppercase; }
+.mini-panel ul { list-style: none; padding: 0; margin: 0; font-size: .84rem; }
+.mini-panel li { display: flex; gap: .5rem; padding: .28rem 0; border-bottom: 1px dashed var(--line); }
+.mini-panel li:last-child { border-bottom: 0; }
+.mini-panel li b { color: #fff; font-weight: 600; }
+.mini-panel li span { color: var(--text-dim); }
+
+/* ── 特工卡（官方数据卡语言） ─────────────────────────────────────────── */
+.op-card {
+  background: var(--paper); color: var(--text-dark);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); margin-bottom: 1.4rem;
+  scroll-margin-top: 110px;
+}
+.op-head { display: flex; align-items: stretch; background: var(--ink-black); min-height: 82px; position: relative; }
+.op-id { padding: .55rem .8rem .5rem; display: flex; flex-direction: column; justify-content: center; flex: 0 0 auto; max-width: 46%; }
+.op-role { font-size: .62rem; letter-spacing: .16em; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+.op-id h3 { color: #fff; font-size: 1.12rem; letter-spacing: .04em; margin-top: .1rem; }
+.op-id .en { font-size: .6rem; letter-spacing: .14em; color: #8d8880; text-transform: uppercase; margin-top: .16rem; }
+.op-art { flex: 1 1 auto; width: auto; min-width: 0; background-size: contain; background-repeat: no-repeat; background-position: center; position: relative; overflow: hidden; }
+.op-art.empty {
+  display: grid; place-items: center;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .028) 0 10px, rgba(255, 255, 255, 0) 10px 20px),
+    radial-gradient(120% 140% at 50% 120%, rgba(242, 91, 33, .16) 0%, rgba(8, 7, 10, 0) 62%);
+}
+.op-art.empty span {
+  font-size: .6rem; letter-spacing: .18em; color: rgba(242, 91, 33, .55);
+  text-transform: uppercase; white-space: nowrap;
+}
+.op-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8, 7, 10, .9) 0%, rgba(8, 7, 10, 0) 22%, rgba(8, 7, 10, 0) 84%, rgba(8, 7, 10, .55) 100%);
+}
+.op-stats { display: flex; flex: 0 0 auto; position: relative; z-index: 1; }
+.stat {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 50px; padding: .3rem .18rem; border-left: 1px solid rgba(255, 255, 255, .13);
+}
+.stat small { font-size: .55rem; letter-spacing: .1em; color: #a9a39b; text-transform: uppercase; }
+.stat .row { display: flex; align-items: center; gap: .1rem; margin-top: .1rem; }
+.stat svg { width: 12px; height: 12px; fill: var(--accent); flex: 0 0 auto; }
+.stat b { color: #fff; font-size: .98rem; line-height: 1; }
+.stat .unit { color: #fff; font-size: .62rem; }
+
+.op-body { padding: .55rem .75rem .7rem; }
+.wpn { width: 100%; border-collapse: collapse; font-size: .82rem; table-layout: fixed; }
+.wpn th:nth-child(1), .wpn td:nth-child(1) { width: 40%; }
+.wpn th:nth-child(2), .wpn td:nth-child(2),
+.wpn th:nth-child(3), .wpn td:nth-child(3),
+.wpn th:nth-child(4), .wpn td:nth-child(4) { width: 9%; }
+.wpn th:nth-child(5), .wpn td:nth-child(5) { width: 33%; }
+.wpn caption { text-align: left; font-size: .66rem; letter-spacing: .12em; color: var(--text-dark-dim); text-transform: uppercase; padding: .35rem 0 .2rem; }
+.wpn thead th {
+  font-size: .68rem; letter-spacing: .1em; color: var(--text-dark-dim); font-weight: 600;
+  text-align: left; padding: .22rem .3rem; border-top: 2px solid var(--accent); border-bottom: 1px solid var(--line-dark);
+}
+.wpn thead th.num { text-align: center; }
+.wpn tbody td { padding: .3rem .3rem; border-bottom: 1px solid var(--line-dark); vertical-align: middle; }
+.wpn tbody tr:nth-child(odd) td { background: rgba(255, 255, 255, .42); }
+.wpn tbody tr:last-child td { border-bottom: 0; }
+.wpn .wx { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; }
+.wpn .wx svg { width: 13px; height: 13px; fill: var(--accent); flex: 0 0 auto; }
+.wpn .mode { font-size: .66rem; color: var(--text-dark-dim); font-weight: 400; margin-left: .1rem; }
+.wpn td.num { text-align: center; font-weight: 600; letter-spacing: .02em; }
+.wpn td.rules { font-size: .74rem; }
+.op-abilities { margin-top: .6rem; display: grid; gap: .55rem 1.1rem; }
+@media (min-width: 860px) { .op-abilities { grid-template-columns: 1fr 1fr; } }
+.ability h4 { font-size: .84rem; letter-spacing: .02em; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.ability h4 .en { font-size: .6rem; letter-spacing: .1em; color: var(--text-dark-dim); font-weight: 500; text-transform: uppercase; }
+.ability p, .ability ul { font-size: .8rem; margin: .18rem 0 0; }
+.ability ul { padding-inline-start: 1.05em; }
+.badge {
+  display: inline-block; font-size: .6rem; font-weight: 700; letter-spacing: .08em;
+  padding: .06rem .38rem; border: 1px solid var(--accent); color: #b8431a; border-radius: 2px;
+  background: rgba(242, 91, 33, .12); white-space: nowrap;
+}
+.op-foot {
+  display: flex; align-items: center; gap: .6rem; background: var(--ink-black);
+  padding: .42rem .75rem;
+}
+.op-kws { display: flex; flex-wrap: wrap; gap: .1rem .5rem; margin: 0; padding: 0; list-style: none; font-size: .7rem; color: var(--accent); letter-spacing: .03em; }
+.op-kws li { position: relative; }
+.op-kws li + li::before { content: "·"; position: absolute; left: -.34rem; color: #6b6660; }
+.op-tools { margin-left: auto; display: flex; align-items: center; gap: .45rem; }
+.link-btn {
+  background: none; border: 1px solid rgba(242, 91, 33, .5); color: var(--accent-2);
+  font-size: .66rem; letter-spacing: .06em; padding: .14rem .45rem; border-radius: 2px; cursor: pointer;
+}
+.link-btn:hover { background: rgba(242, 91, 33, .18); }
+.base-badge {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 2px solid #fff; color: #fff; font-size: .74rem; font-weight: 700; flex: 0 0 auto;
+}
+.base-badge small { display: block; font-size: .4rem; letter-spacing: .06em; color: #a9a39b; line-height: 1; margin-top: -2px; }
+
+/* ── 窄屏（手机）适配 ─────────────────────────────────────────────────── */
+@media (min-width: 780px) {
+  .wpn th:nth-child(1), .wpn td:nth-child(1) { width: 30%; }
+  .wpn th:nth-child(2), .wpn td:nth-child(2),
+  .wpn th:nth-child(3), .wpn td:nth-child(3),
+  .wpn th:nth-child(4), .wpn td:nth-child(4) { width: 8%; }
+  .wpn th:nth-child(5), .wpn td:nth-child(5) { width: 46%; }
+}
+@media (max-width: 640px) {
+  .tabs button { padding: .38rem .5rem .44rem; font-size: .78rem; }
+  .op-head { flex-wrap: wrap; }
+  .op-id { flex: 1 1 62%; max-width: none; order: 1; padding: .45rem .7rem .35rem; }
+  .op-id h3 { font-size: 1.02rem; }
+  .op-art { order: 2; flex: 1 1 38%; width: auto; min-width: 0; min-height: 64px; }
+  .op-stats { order: 3; flex: 1 0 100%; border-top: 1px solid rgba(255, 255, 255, .13); }
+  .stat { flex: 1 1 0; min-width: 0; padding: .3rem .1rem; }
+  .stat b { font-size: .92rem; }
+  .op-body { padding: .45rem .55rem .6rem; }
+  .wpn { font-size: .76rem; }
+  .wpn thead th { font-size: .64rem; padding: .2rem .18rem; }
+  .wpn tbody td { padding: .26rem .18rem; }
+  .wpn .wx { gap: .22rem; }
+  .wpn .wx svg { width: 11px; height: 11px; }
+  .wpn td.rules { font-size: .7rem; }
+  .op-abilities { margin-top: .5rem; }
+  .ability p, .ability ul { font-size: .78rem; }
+  .mast-title h1 { font-size: 1.16rem; }
+  .mast-title h1 .en { font-size: .62rem; letter-spacing: .16em; }
+  .hero { padding: .9rem .85rem; }
+  .hero h2 { font-size: 1.25rem; }
+  .section-head h2 { font-size: .95rem; }
+}
+
+/* ── 关键词浮层（炉石 / 守望先锋式） ──────────────────────────────────── */
+.kw {
+  color: inherit; background: none; border: 0; padding: 0; cursor: help;
+  border-bottom: 1px dashed rgba(242, 91, 33, .75); font: inherit;
+}
+.op-card .kw { border-bottom-color: rgba(184, 67, 26, .65); }
+.kw:hover, .kw[aria-expanded="true"] { color: #b8431a; border-bottom-style: solid; }
+.op-foot .kw, .ptext .kw, .rtext .kw { border-bottom-color: rgba(242, 91, 33, .45); }
+.kw-tip {
+  position: fixed; z-index: 90; width: min(360px, calc(100vw - 1.4rem));
+  background: #131117; color: var(--text); border: 1px solid rgba(242, 91, 33, .5);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .6); padding: .8rem .9rem;
+  font-size: .82rem; line-height: 1.55;
+}
+.kw-tip[hidden] { display: none; }
+.kw-tip .tip-head { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; margin-bottom: .3rem; }
+.kw-tip .tip-head b { font-size: .95rem; letter-spacing: .03em; }
+.kw-tip .tip-head .en { font-size: .62rem; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; }
+.kw-tip .tip-short { color: #fff; font-size: .88rem; margin: .1rem 0 .45rem; }
+.kw-tip .tip-full { color: var(--text-dim); font-size: .78rem; border-top: 1px solid var(--line); padding-top: .45rem; margin-top: .2rem; }
+.kw-tip .tip-full summary { cursor: pointer; color: var(--accent-2); font-size: .74rem; letter-spacing: .05em; }
+.kw-tip .tip-src { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .5rem; }
+.kw-tip .tip-src .chip { font-size: .62rem; padding: .1rem .4rem; }
+@media (max-width: 640px) {
+  .kw-tip {
+    left: .7rem !important; right: .7rem; bottom: .7rem; top: auto !important; width: auto;
+    border-radius: 6px;
+  }
+}
+
+/* ── 规则 / 计谋 / 装备 ───────────────────────────────────────────────── */
+.rule-grid { display: grid; gap: .9rem; }
+@media (min-width: 880px) { .rule-grid { grid-template-columns: 1fr 1fr; } }
+.rule-card {
+  background: var(--bg-2); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  padding: .95rem 1rem; scroll-margin-top: 110px;
+}
+.rule-card h3 { font-size: .95rem; display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.rule-card h3 .en { font-size: .62rem; letter-spacing: .12em; color: var(--accent); text-transform: uppercase; font-weight: 600; }
+.rule-card .rtext { font-size: .84rem; color: #d9d5cf; margin-top: .45rem; }
+.rule-card .src { margin-top: .55rem; }
+.diagram { margin-top: .7rem; border: 1px solid var(--line); background: #0a090c; }
+.diagram img { display: block; width: 100%; height: auto; }
+.diagram figcaption { font-size: .68rem; color: var(--text-dim); padding: .35rem .5rem; border-top: 1px solid var(--line); }
+
+.ploy-grid { display: grid; gap: .8rem; }
+@media (min-width: 760px) { .ploy-grid { grid-template-columns: 1fr 1fr; } }
+.ploy {
+  background: linear-gradient(180deg, #1b1519 0%, #141118 100%);
+  border: 1px solid var(--line); border-top: 2px solid var(--accent);
+  padding: .85rem .95rem; scroll-margin-top: 110px;
+}
+.ploy h3 { font-size: .92rem; display: flex; align-items: baseline; gap: .45rem; flex-wrap: wrap; }
+.ploy h3 .en { font-size: .6rem; letter-spacing: .12em; color: var(--text-dim); text-transform: uppercase; font-weight: 500; }
+.ploy .cp {
+  margin-left: auto; font-size: .7rem; font-weight: 700; letter-spacing: .06em;
+  color: var(--ink-black); background: var(--accent); padding: .1rem .5rem; border-radius: 2px;
+}
+.ptext { font-size: .82rem; color: #d9d5cf; margin-top: .45rem; }
+.ptext ul { padding-inline-start: 1.1em; }
+
+.eq-grid { display: grid; gap: .7rem; }
+@media (min-width: 760px) { .eq-grid { grid-template-columns: 1fr 1fr; } }
+.eq {
+  background: var(--bg-2); border: 1px solid var(--line); padding: .8rem .9rem;
+  scroll-margin-top: 110px;
+}
+.eq h3 { font-size: .88rem; display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
+.eq h3 .en { font-size: .58rem; letter-spacing: .1em; color: var(--text-dim); text-transform: uppercase; font-weight: 500; }
+.eq .lim { margin-left: auto; font-size: .64rem; color: var(--accent-2); letter-spacing: .05em; }
+.eq .ptext { font-size: .79rem; }
+.common-list { display: grid; gap: .35rem; margin-top: .7rem; }
+@media (min-width: 640px) { .common-list { grid-template-columns: 1fr 1fr; } }
+.common-list li {
+  list-style: none; display: flex; align-items: center; gap: .5rem;
+  background: var(--bg-2); border: 1px solid var(--line); padding: .32rem .55rem; font-size: .78rem;
+}
+.common-list { padding: 0; }
+.common-list .num { color: var(--accent); font-weight: 700; }
+
+/* ── 更新日志（沿用 PDF 颜色语义） ────────────────────────────────────── */
+.log-list { display: grid; gap: .5rem; }
+.log {
+  background: var(--bg-2); border: 1px solid var(--line); border-left: 3px solid var(--text-dim);
+  padding: .6rem .75rem; font-size: .8rem;
+}
+.log[data-kind="update"] { border-left-color: var(--purple); }
+.log[data-kind="official_faq"] { border-left-color: var(--red); }
+.log[data-kind="translator_note"] { border-left-color: var(--green); }
+.log .log-head { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: .2rem; }
+.log .kind {
+  font-size: .62rem; letter-spacing: .08em; padding: .08rem .38rem; border-radius: 2px;
+  border: 1px solid currentColor;
+}
+.log[data-kind="update"] .kind { color: var(--purple); }
+.log[data-kind="official_faq"] .kind { color: var(--red); }
+.log[data-kind="translator_note"] .kind { color: var(--green); }
+.log .tag { font-size: .68rem; color: var(--text-dim); }
+.log .txt { color: #d9d5cf; }
+.legend { display: flex; gap: .5rem; flex-wrap: wrap; font-size: .7rem; color: var(--text-dim); margin-bottom: .7rem; }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .25rem; }
+
+/* ── 编队工具 ─────────────────────────────────────────────────────────── */
+.roster { display: grid; gap: 1rem; }
+@media (min-width: 900px) { .roster { grid-template-columns: 1.15fr .85fr; align-items: start; } }
+.panel { background: var(--bg-2); border: 1px solid var(--line); padding: .9rem 1rem; }
+.panel h3 { font-size: .86rem; letter-spacing: .06em; margin-bottom: .55rem; display: flex; align-items: center; gap: .5rem; }
+.panel h3 .hint { font-size: .68rem; color: var(--text-dim); font-weight: 400; letter-spacing: 0; }
+.pick-list { display: grid; gap: .4rem; }
+.pick {
+  display: flex; align-items: center; gap: .6rem; padding: .38rem .55rem;
+  background: rgba(255, 255, 255, .03); border: 1px solid var(--line);
+}
+.pick .pname { flex: 1 1 auto; min-width: 0; font-size: .82rem; }
+.pick .pname small { display: block; color: var(--text-dim); font-size: .64rem; letter-spacing: .08em; }
+.pick .stepper { display: flex; align-items: center; gap: .3rem; }
+.pick .stepper button {
+  width: 26px; height: 26px; display: grid; place-items: center;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .04); cursor: pointer; border-radius: 2px;
+}
+.pick .stepper button:disabled { opacity: .3; cursor: default; }
+.pick .count { min-width: 1.4rem; text-align: center; font-weight: 700; color: var(--accent-2); }
+.pick[data-locked="1"] { border-color: rgba(242, 91, 33, .5); }
+.eq-picks { display: flex; flex-wrap: wrap; gap: .4rem; }
+.eq-pick {
+  font-size: .74rem; padding: .3rem .55rem; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .03); cursor: pointer; border-radius: 2px;
+}
+.eq-pick[aria-pressed="true"] { border-color: var(--accent); background: rgba(242, 91, 33, .18); color: #fff; }
+.eq-pick:disabled { opacity: .35; cursor: default; }
+.msgs { display: grid; gap: .3rem; margin-top: .6rem; }
+.msg { font-size: .72rem; padding: .25rem .45rem; border-left: 2px solid var(--text-dim); background: rgba(255, 255, 255, .03); color: var(--text-dim); }
+.msg.ok { border-color: var(--green); color: #bfe8d3; }
+.msg.warn { border-color: var(--accent); color: #ffd2bd; }
+.summary {
+  font: .8rem/1.75 var(--mono); white-space: pre-wrap; background: #0a090c;
+  border: 1px solid var(--line); padding: .7rem .8rem; min-height: 8rem; color: #e6e2da;
+}
+.btn-row { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
+.btn {
+  border: 1px solid var(--accent); background: rgba(242, 91, 33, .16); color: #ffd9c8;
+  padding: .4rem .8rem; font-size: .78rem; letter-spacing: .05em; cursor: pointer; border-radius: 2px;
+}
+.btn:hover { background: rgba(242, 91, 33, .3); }
+.btn.ghost { border-color: var(--line); background: transparent; color: var(--text-dim); }
+
+/* ── 页脚 ─────────────────────────────────────────────────────────────── */
+.foot { border-top: 1px solid var(--line); background: #0a090c; padding: 1.4rem 0 2rem; font-size: .74rem; color: var(--text-dim); }
+.foot h4 { font-size: .72rem; letter-spacing: .12em; color: var(--accent-2); margin-bottom: .35rem; }
+.foot ul { list-style: none; padding: 0; margin: 0; }
+.foot li { padding: .14rem 0; }
+.foot .cols { display: grid; gap: 1rem; }
+@media (min-width: 760px) { .foot .cols { grid-template-columns: 1fr 1fr 1fr; } }
+.foot code { font-family: var(--mono); font-size: .7rem; color: #cfcabf; }
+.foot .warn { margin-top: 1rem; padding-top: .7rem; border-top: 1px dashed var(--line); font-size: .7rem; }
+
+/* ── 搜索浮层 / 原卡灯箱 / 回到顶部 ───────────────────────────────────── */
+.overlay {
+  position: fixed; inset: 0; z-index: 80; background: rgba(6, 5, 8, .92);
+  padding: 1rem; display: grid; align-content: start; justify-items: center; overflow: auto;
+}
+.overlay[hidden] { display: none; }
+.overlay-box { width: min(720px, 100%); margin-top: 4vh; }
+.search-input {
+  width: 100%; background: #14121a; border: 1px solid rgba(242, 91, 33, .5);
+  color: #fff; font: inherit; padding: .7rem .9rem; border-radius: 3px;
+}
+.search-input::placeholder { color: #6f6a64; }
+.search-results { margin-top: .6rem; display: grid; gap: .3rem; }
+.sr {
+  display: flex; align-items: baseline; gap: .6rem; padding: .5rem .65rem;
+  background: #14121a; border: 1px solid var(--line); cursor: pointer; text-align: left; width: 100%;
+}
+.sr:hover { border-color: var(--accent); }
+.sr .t { font-size: .84rem; color: #fff; }
+.sr .k { font-size: .64rem; letter-spacing: .08em; color: var(--accent-2); text-transform: uppercase; }
+.sr .d { font-size: .7rem; color: var(--text-dim); margin-left: auto; }
+.lightbox img { display: block; max-width: 100%; height: auto; border: 1px solid var(--accent); }
+.lightbox p { font-size: .72rem; color: var(--text-dim); margin-top: .45rem; }
+.to-top {
+  position: fixed; right: .9rem; bottom: 1rem; z-index: 30;
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line);
+  background: rgba(12, 10, 14, .9); display: grid; place-items: center; cursor: pointer;
+  opacity: 0; pointer-events: none; transition: opacity .2s;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+.to-top svg { width: 16px; height: 16px; fill: none; stroke: var(--accent-2); stroke-width: 2; }
+
+.hl { animation: hl 1.6s ease-out; }
+@keyframes hl { from { box-shadow: 0 0 0 3px var(--accent); } to { box-shadow: 0 0 0 0 rgba(242, 91, 33, 0); } }
+
+/* 打印：能直接出卡 */
+@media print {
+  :root { --bg: #fff; --text: #000; }
+  body { background: #fff; }
+  .mast, .foot, .to-top, .kw-tip, .overlay, .roster, .section-head .note { display: none !important; }
+  .op-card { box-shadow: none; border: 1px solid #000; page-break-inside: avoid; break-inside: avoid; }
+  .section { padding-top: .6rem; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-head">
+      <img class="emblem" src="data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><polygon points='20,2.5 37,11.5 37,28.5 20,37.5 3,28.5 3,11.5' fill='none' stroke='%23f25b21' stroke-width='2.4'/><path d='M13 26.5V14l7 6.2 7-6.2v12.5' fill='none' stroke='%23f25b21' stroke-width='2.6' stroke-linejoin='round'/></svg>" alt="" width="40" height="40">
+      <div class="mast-title">
+        <h1>蛇虫<span class="en">Raveners</span></h1>
+        <span class="sub">隧道中的隐秘袭者</span>
+      </div>
+      <div class="mast-meta">
+        <span class="ver-chip">汉化 v11.2</span>
+        <button class="icon-btn" id="search-open" type="button" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/></svg></button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="板块导航"></nav>
+  </div>
+</header>
+
+<main class="wrap" id="main"></main>
+
+<footer class="foot" id="foot"></footer>
+
+<div class="kw-tip" id="kw-tip" hidden role="dialog" aria-label="关键词说明"></div>
+
+<div class="overlay" id="search" hidden>
+  <div class="overlay-box">
+    <input class="search-input" id="search-input" type="search" placeholder="搜索特工 / 武器 / 计谋 / 关键词…" autocomplete="off" aria-label="搜索">
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<div class="overlay lightbox" id="lightbox" hidden>
+  <div class="overlay-box">
+    <img alt="官方原卡">
+    <p></p>
+  </div>
+</div>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+
+<script>
+window.TEAM = {"schema_version":"0.1","meta":{"slug":"raveners","name_zh":"蛇虫","name_en":"Raveners","subtitle_zh":"隧道中的隐秘袭者","faction_group":"泰伦虫族","prototype":["渗透","搜索与摧毁"],"base_keywords":["蛇虫","大吞噬者","泰伦虫族"],"version_zh":{"label":"v11.2","updated":"2026-09-23"},"version_en":{"label":"2026-10-28","updated":"2026-10-28"},"notes":"数据源：汉化版正文（文字层 + 内嵌官方中文卡图）为主；数值与官方英文版逐项对照。计谋 CP 未在汉化版正文标注，按总规 KT-CORE-081「计谋通常消耗 1CP」显示。"},"selection":{"composition":{"leaders":1,"troopers":4,"note":"1 名蛇虫王虫 + 4 名从下方列表中选择的蛇虫特工"},"option_groups":[],"restrictions":[{"kind":"unique_team","text":"除武士特工外，每一名特工只能被纳入您的杀戮小队一次。","operatives":["ravener-felltalon","ravener-tremorscythe","ravener-venomspitter","ravener-wrecker"],"source":{"kind":"rule","ref":"zh:p1"}},{"kind":"repeatable","text":"武士特工可以重复编入，用来补满 4 名队员。","operatives":["ravener-warrior"],"source":{"kind":"rule","ref":"zh:p1"}}]},"operatives":[{"id":"ravener-prime","name_zh":"蛇虫王虫","name_en":"Ravener Prime","role":"leader","unique":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"5+","wounds":19},"weapons":[{"id":"tail-blade","name_zh":"尾刃","name_en":"Tail blade","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"撕裂","glossary_id":"KT-WE-016","text":"撕裂"},{"term":"安静","glossary_id":"KT-WE-020","text":"安静"}]}]},{"id":"scything-talons-rending-claws","name_zh":"镰爪与撕裂爪","name_en":"Scything talons & rending claws","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[{"term":"撕裂","glossary_id":"KT-WE-016","text":"撕裂"}]}]}],"abilities":[{"name_zh":"掠食神经头冠","name_en":"Neuropredatory Crest","text":"每当判断对一个标识的控制权时，如果有争夺那个目标的敌方特工中，有至少一个位于此特工的 3\" 内，将争夺那个目标的敌方特工的 APL 总和，视为比原本低 1 点。请注意，这并非对 APL 属性的修正效果，因此任何修正效果能与本规则叠加。\n每当一名敌方特工位于此特工的 3\" 内时：\n• 您的对手让那名特工执行拾取标识或任务行动时，必须消耗额外 1AP。\n• 您的对手不能为那名特工重掷攻击骰或防御骰。","source":{"kind":"rule","ref":"zh:p7"}},{"name_zh":"突触链接","name_en":"Synaptic Link","timing":"战略计划","text":"如果此特工没有残废：掷一枚 D6，将掷骰结果与当前的转折点数对比，若结果：\n• 大于等于当前转折点数 ×2：您获得 1CP。\n• 小于当前转折点数：对此特工造成掷骰结果数量的伤害。\n• 其他结果：无效。","source":{"kind":"rule","ref":"zh:p7"}}],"keywords":["蛇虫","大吞噬者","泰伦虫族","队长","王虫"],"art":"art-ravener-prime.jpeg","official_card_image":"card-ravener-prime.jpeg","source":{"kind":"rule","ref":"zh:p7"}},{"id":"ravener-felltalon","name_zh":"毒爪蛇虫","name_en":"Ravener Felltalon","role":"trooper","unique":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"5+","wounds":18},"weapons":[{"id":"pincer-tail","name_zh":"螯尾","name_en":"Pincer tail","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"安静","glossary_id":"KT-WE-020","text":"安静"}]}]},{"id":"toxic-glands","name_zh":"毒囊","name_en":"Toxic glands","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"6\"","rules":[{"term":"安静","glossary_id":"KT-WE-020","text":"安静"},{"term":"中毒","glossary_id":"RAV-POISON","text":"中毒*"}]}]},{"id":"toxic-scythes","name_zh":"剧毒镰爪","name_en":"Toxic scythes","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[{"term":"致命5+","glossary_id":"KT-WE-010","text":"致命 5+"},{"term":"震荡","glossary_id":"KT-WE-019","text":"震荡"},{"term":"中毒","glossary_id":"RAV-POISON","text":"中毒*"}]}]}],"abilities":[{"name_zh":"剧毒扑袭","name_en":"Toxic Lunge","timing":"1AP","text":"选择一个位于此特工 2\" 内且可见的敌方特工。若有敌方特工位于这名特工的控制范围内，则您不能选择不处于控制范围内的敌方特工。或者，如果该特工在地下，那么选择一个在己方隧道上的敌方特工。对那名敌方特工造成 D3+2 点伤害，随后那名特工获得一枚己方中毒指示物（如果特工还没有获得一枚中毒指示物的话）。\n此特工可以在地下时执行本行动（本规则的优先度高于常规的「钻地」规则）。","source":{"kind":"rule","ref":"zh:p7"}}],"keywords":["蛇虫","大吞噬者","泰伦虫族","毒爪"],"art":"art-ravener-felltalon.jpeg","official_card_image":"card-ravener-felltalon.jpeg","source":{"kind":"rule","ref":"zh:p7"}},{"id":"ravener-tremorscythe","name_zh":"颤镰蛇虫","name_en":"Ravener Tremorscythe","role":"trooper","unique":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"5+","wounds":18},"weapons":[{"id":"pincer-tail","name_zh":"螯尾","name_en":"Pincer tail","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"安静","glossary_id":"KT-WE-020","text":"安静"}]}]},{"id":"scything-talons-rending-claws","name_zh":"镰爪与撕裂爪","name_en":"Scything talons & rending claws","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[{"term":"撕裂","glossary_id":"KT-WE-016","text":"撕裂"}]}]}],"abilities":[{"name_zh":"地底伏击","name_en":"Subterranean Ambush","text":"每个转折点限一次，在一名敌方特工执行了一次移动超过 2\"、并在己方隧道的 2\" 内结束移动的行动后，如果此特工在地下，且就绪或尚未在本转折点中反应时，您可以打断那名敌方特工的激活或反应，来使用本规则。\n如使用，激活该特工或使用该特工进行反应（根据情况而定），但在它的激活/反应期间，此特工必须对那名敌方特工射击或近战，直到此特工做了为止（如果做不到，那么此特工的激活/反应取消，视为此规则没有被使用）。在完成此特工的激活或反应后，继续那名敌方特工的激活或反应（若可能）。","source":{"kind":"rule","ref":"zh:p8"}},{"name_zh":"超感官猎手","name_en":"Hypersensory Hunter","text":"如果此特工在一次激活或反应期间执行过钻地行动，那么此特工在那次激活或反应期间，可以在拥有隐匿命令时执行冲锋行动。","source":{"kind":"rule","ref":"zh:p8"}}],"keywords":["蛇虫","大吞噬者","泰伦虫族","颤镰"],"art":"art-ravener-tremorscythe.jpeg","official_card_image":"card-ravener-tremorscythe.jpeg","source":{"kind":"rule","ref":"zh:p8"}},{"id":"ravener-venomspitter","name_zh":"喷毒蛇虫","name_en":"Ravener Venomspitter","role":"trooper","unique":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"5+","wounds":18},"weapons":[{"id":"pincer-tail","name_zh":"螯尾","name_en":"Pincer tail","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"安静","glossary_id":"KT-WE-020","text":"安静"}]}]},{"id":"venom-bolt","name_zh":"毒镖","name_en":"Venom bolt","kind":"ranged","profiles":[{"label":"爆炸","atk":4,"hit":"3+","dmg":"3/5","range":"8\"","rules":[{"term":"爆炸2\"","glossary_id":"KT-WE-004","text":"爆炸 2\""},{"term":"中毒","glossary_id":"RAV-POISON","text":"中毒*"}]},{"label":"集中","atk":4,"hit":"3+","dmg":"4/5","range":"8\"","rules":[{"term":"穿刺1","glossary_id":"KT-WE-012","text":"穿刺 1"},{"term":"中毒","glossary_id":"RAV-POISON","text":"中毒*"}]}]},{"id":"scything-talons","name_zh":"镰爪","name_en":"Scything talons","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[]}]}],"abilities":[{"name_zh":"膨胀背部囊体","name_en":"Distend Dorsal Sac","timing":"1AP","text":"直到此特工使用其毒镖射击为止、直到此特工再次执行本行动、或者执行了钻地行动为止（以先触发的条件为准），其毒镖的所有武器属性都会拥有「致命 5+」武器规则、攻击属性增加 1 点，并将「范围 8\"」武器规则移除。","source":{"kind":"rule","ref":"zh:p9"}}],"keywords":["蛇虫","大吞噬者","泰伦虫族","喷毒"],"art":"art-ravener-venomspitter.jpeg","official_card_image":"card-ravener-venomspitter.jpeg","source":{"kind":"rule","ref":"zh:p9"}},{"id":"ravener-warrior","name_zh":"蛇虫武士","name_en":"Ravener Warrior","role":"trooper","unique":false,"repeatable":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"5+","wounds":18},"weapons":[{"id":"pincer-tail","name_zh":"螯尾","name_en":"Pincer tail","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"安静","glossary_id":"KT-WE-020","text":"安静"}]}]},{"id":"scything-talons","name_zh":"镰爪","name_en":"Scything talons","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[]}]}],"abilities":[{"name_zh":"本能行动","name_en":"Instinctive Behaviour","text":"每当此特工对一名受伤的特工，或在当前转折点中曾执行过后撤行动的敌方特工射击、近战或反击时，此特工的所有武器拥有「致命 5+」武器规则。","source":{"kind":"rule","ref":"zh:p10"}}],"keywords":["蛇虫","大吞噬者","泰伦虫族","武士"],"art":"art-ravener-warrior.jpeg","official_card_image":"card-ravener-warrior.jpeg","source":{"kind":"rule","ref":"zh:p10"}},{"id":"ravener-wrecker","name_zh":"破袭蛇虫","name_en":"Ravener Wrecker","role":"trooper","unique":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"4+","wounds":18},"weapons":[{"id":"bone-mace","name_zh":"坚骨槌","name_en":"Bone mace","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"穿刺1","glossary_id":"KT-WE-012","text":"穿刺 1"},{"term":"安静","glossary_id":"KT-WE-020","text":"安静"}]}]},{"id":"scything-talons-crushing-claws","name_zh":"镰爪与粉碎爪","name_en":"Scything talons & crushing claws","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[{"term":"粉碎","glossary_id":"RAV-CRUSH","text":"粉碎*"}]}]}],"abilities":[{"name_zh":"加固甲壳","name_en":"Reinforced Carapace","text":"大于等于 4 点的普通或暴击伤害属性对此特工造成的伤害减少 1 点。","source":{"kind":"rule","ref":"zh:p9"}}],"keywords":["蛇虫","大吞噬者","泰伦虫族","破袭"],"art":"art-ravener-wrecker.jpeg","official_card_image":"card-ravener-wrecker.jpeg","source":{"kind":"rule","ref":"zh:p9"}}],"faction_rules":[{"id":"aod-burrow","name_zh":"钻地","name_en":"Burrow","timing":"1AP","text":"所有己方蛇虫特工都可执行以下独特行动。\n如果此特工在地下：将此特工部署在您的隧道上的一个可以被放置的位置（此特工不再在地下，可以被部署在敌方特工的控制范围内）。直到那次激活或反应结束，此特工的移动属性减少 2\"。\n或者，作为上述效果的替代，如果此特工在杀戮区内，并且在您的隧道上：将其移出杀戮区，特工现在在地下。\n限制：一名特工不能在携带标识时执行本行动，不能在不位于地下或者不位于己方隧道的情况下执行本行动。","source":{"kind":"rule","ref":"zh:p2"}},{"id":"aod-predatory-instinct","name_zh":"掠食本能","name_en":"Predatory Instinct","text":"在每一名己方蛇虫特工的激活期间，该特工可执行两次近战行动。\n无论拥有什么命令，每一名己方蛇虫特工都可进行反应。在反应时：您可以先更改该特工的命令，或者，仅更改特工的命令并不执行行动（若选择后者，该特工依旧视作在该转折点中进行过反应）；在那次反应期间，如果该特工没有执行任务行动，那么特工可以执行一次无消耗的钻地行动。","source":{"kind":"rule","ref":"zh:p3"}}],"tactics":[],"ploys":{"strategic":[{"id":"rav-strat-death-from-below","name_zh":"掘地突袭","name_en":"Death From Below","cp":"1CP","text":"每当一个己方蛇虫特工近战时：\n• 如果该特工在那次激活或反应期间，曾经执行过钻地行动，那么其近战武器拥有「平衡」武器规则。\n• 如果该特工在您的隧道上，那么其近战武器拥有「无休」武器规则。","source":{"kind":"rule","ref":"zh:p5"}},{"id":"rav-strat-whipcord-emergence","name_zh":"极速现身","name_en":"Whipcord Emergence","cp":"1CP","text":"每当一名特工对己方蛇虫特工射击时：\n• 如果该己方特工在该转折点期间，曾经执行过钻地行动，您可以重掷一枚您的防御骰。\n• 如果该特工在您的隧道上，那么您可以重掷任意一个结果的任何防御骰（例如任意结果为 2 的防御骰）。","source":{"kind":"rule","ref":"zh:p5"}},{"id":"rav-strat-writhe-out-of-sight","name_zh":"钻出视线","name_en":"Writhe Out of Sight","cp":"1CP","text":"选择一名在杀戮区内的己方蛇虫特工。该特工可立即执行一次无消耗的钻地行动。如果该特工位于您隧道的 2\" 内，该特工可立刻执行一次无消耗的后撤或转移行动，然后再立即执行一次无消耗的钻地行动。","source":{"kind":"rule","ref":"zh:p5"}},{"id":"rav-strat-tunnel-lurkers","name_zh":"隧道潜伏","name_en":"Tunnel Lurkers","cp":"1CP","text":"每当一名己方蛇虫特工在己方隧道上时，只要该特工不位于活跃特工的 2\" 内，该特工拥有掩护。将该掩护视为轻型地形提供的掩护（因此会受对应规则的效果，例如「追踪轻型」和制高点地形）。","source":{"kind":"rule","ref":"zh:p5"}}],"firefight":[{"id":"rav-ff-slithering-evasion","name_zh":"蛇身闪避","name_en":"Slithering Evasion","cp":"1CP","text":"在一名己方蛇虫特工的激活或反应期间，在其执行一次行动之前或之后，使用本交战计谋。在那次激活或反应期间，那名特工：\n• 执行后撤行动时，可少消耗 1AP。\n• 在敌方特工的控制范围内时，可执行冲锋行动，并且可以在执行冲锋时，移动离开那名敌方特工的控制范围（但是仍需遵守那次移动的常规要求）。","source":{"kind":"rule","ref":"zh:p6"}},{"id":"rav-ff-subterranean-horror","name_zh":"地下恐惧","name_en":"Subterranean Horror","cp":"1CP","text":"在一名敌方特工执行近战行动时，并将一个在己方隧道上的己方蛇虫特工作为近战对象时，使用本交战计谋。在那次流程的结算攻击骰步骤中，您先结算第一枚攻击骰（即，防御方先结算，而不是攻击方）。","source":{"kind":"rule","ref":"zh:p6"}},{"id":"rav-ff-burrowing-strike","name_zh":"钻地攻击","name_en":"Burrowing Strike","cp":"1CP","text":"在一名己方蛇虫特工执行钻地行动时，使用本交战计谋。在将那名特工被移出杀戮区之前，或者在那名特工部署到己方隧道上之后，对位于其控制范围内的每一名敌方特工，造成 D3+1 点伤害（分别掷骰）。您不能在战略阶段中使用本计谋，也不能在毒爪特工执行剧毒扑袭行动的激活或反应期间使用本计谋（反之亦然）。","source":{"kind":"rule","ref":"zh:p6"}},{"id":"rav-ff-death-frenzy","name_zh":"死亡狂暴","name_en":"Death Frenzy","cp":"1CP","text":"在一名己方蛇虫特工被残废时，使用本交战计谋。在将那名特工被移出杀戮区之前，对位于其控制范围内的每一名敌方特工造成 D3 点伤害（分别掷骰）。如果那名己方特工是喷毒特工，并且他受到膨胀背部囊体行动效果的影响，则改为造成 2D3 点伤害。","source":{"kind":"rule","ref":"zh:p6"}}]},"equipment":{"faction":[{"id":"eq-chromatospore","name_zh":"变色孢子迷彩","name_en":"Chromatospore Camouflage","limit":"被动","text":"每当一名特工对一名己方蛇虫特工射击时，如果您可以保留任何掩护豁免，那么您可以保留额外一个掩护豁免。本效果不能与制高点地形所提供的强化版掩护豁免效果叠加。","source":{"kind":"rule","ref":"zh:p4"}},{"id":"eq-acid-blood","name_zh":"酸血","name_en":"Acid Blood","limit":"被动","text":"每当一名己方蛇虫特工近战或反击时，每当一枚攻击骰对其造成伤害时，掷一枚 D6：每次 5+，对那次流程中的那名敌方特工造成 1 点伤害。","source":{"kind":"rule","ref":"zh:p4"}},{"id":"eq-metamorphic-flesh","name_zh":"畸变血肉","name_en":"Metamorphic Flesh","limit":"每次激活","text":"每当一名己方蛇虫特工被激活时，那名特工回复最多 D3 点失去的耐伤。","source":{"kind":"rule","ref":"zh:p4"}},{"id":"eq-heightened-senses","name_zh":"敏锐感官","name_en":"Heightened Senses","limit":"每场战斗一次","text":"每场战斗限一次，在决定先手权的拼骰后，如果一名己方蛇虫特工在地下，且一名敌方特工位于您隧道的 5\" 内，您可以重掷您的骰子。","source":{"kind":"rule","ref":"zh:p4"}}],"common":[{"id":"common-ammo","name_zh":"1× 弹药储备","limit":"每场每选项一次"},{"id":"common-razor","name_zh":"1× 铁丝网","limit":"每场每选项一次"},{"id":"common-comms","name_zh":"1× 通讯装置","limit":"每场每选项一次"},{"id":"common-mine","name_zh":"1× 地雷","limit":"每场每选项一次"},{"id":"common-light-cover","name_zh":"2× 轻型掩体","limit":"每场每选项一次"},{"id":"common-heavy-cover","name_zh":"1× 重型掩体","limit":"每场每选项一次"},{"id":"common-ladder","name_zh":"2× 爬梯","limit":"每场每选项一次"},{"id":"common-movable","name_zh":"1× 可移动掩体","limit":"每场每选项一次"},{"id":"common-grenade-smoke","name_zh":"功能型手雷：2 枚烟雾","limit":"每场每选项一次"},{"id":"common-grenade-shock","name_zh":"功能型手雷：2 枚震荡","limit":"每场每选项一次"},{"id":"common-grenade-mixed","name_zh":"功能型手雷：1 枚烟雾 + 1 枚震荡","limit":"每场每选项一次"},{"id":"common-frag","name_zh":"爆破型手雷：2 枚破片","limit":"每场每选项一次"},{"id":"common-krak","name_zh":"爆破型手雷：2 枚穿甲","limit":"每场每选项一次"},{"id":"common-frag-krak","name_zh":"爆破型手雷：1 枚破片 + 1 枚穿甲","limit":"每场每选项一次"},{"id":"common-demo","name_zh":"破拆炸药","limit":"每场每选项一次"}]},"errata":[{"version":"V11.1","kind":"update","text":"耐伤属性改为：蛇虫王虫 19；毒爪 / 颤镰 / 喷毒 / 破袭 / 武士均为 18。","affected":["ravener-prime","ravener-felltalon","ravener-tremorscythe","ravener-venomspitter","ravener-wrecker","ravener-warrior"],"source":{"kind":"update","ref":"zh:p7-p10"}},{"version":"V11.2","kind":"official_faq","text":"勘误：GWC「镰爪与撕裂爪」武器遗漏「撕裂」武器规则。","affected":["ravener-tremorscythe","ravener-prime"],"source":{"kind":"official_faq","ref":"zh:p8"}},{"version":"V1.5","kind":"update","text":"钻地：增加了行动的限制（不能携带标识时执行；必须位于地下或己方隧道上）。","affected":["aod-burrow"],"source":{"kind":"update","ref":"zh:p2"}},{"version":"V1.5","kind":"official_faq","text":"FAQ：在结算植入战术行动的第二胜利点规则时，位于地下的蛇虫特工算作「位于杀戮区中」。其他战术行动（例如监视）依旧要求这些特工位于杀戮区内。","affected":["aod-burrow"],"source":{"kind":"official_faq","ref":"zh:p2"}},{"version":"WCW","kind":"update","text":"隧道：删除了「（在杀戮区：绞架暗渊中，这个距离可以穿过墙壁地形进行测量）」。","affected":["RAV-TUNNEL"],"source":{"kind":"update","ref":"zh:p2"}},{"version":"V1.5","kind":"update","text":"颤镰：增加了「撕裂」武器规则。","affected":["ravener-tremorscythe"],"source":{"kind":"update","ref":"zh:p8"}},{"version":"V1.5","kind":"update","text":"喷毒：膨胀背部囊体增加了生效条件（用毒镖射击 / 再次执行本行动 / 执行钻地行动，先触发者为准）。","affected":["ravener-venomspitter"],"source":{"kind":"update","ref":"zh:p9"}},{"version":"V11.1","kind":"update","text":"极速现身：第二点修改（重掷任意一个结果的任何防御骰）。","affected":["rav-strat-whipcord-emergence"],"source":{"kind":"update","ref":"zh:p5"}},{"version":"1.4","kind":"update","text":"蛇身闪避：增加了时机的说明。","affected":["rav-ff-slithering-evasion"],"source":{"kind":"update","ref":"zh:p6"}},{"version":"校注","kind":"translator_note","text":"隧道：GWC 把「完全位于己方降落区」错译为「杀戮区」；0 号标识需要紧贴己方部署区边缘地面上，不包含两侧。另：隧道标记本体也属于隧道，GWC 翻译遗漏。","affected":["RAV-TUNNEL"],"source":{"kind":"translator_note","ref":"zh:p2"}},{"version":"校注","kind":"translator_note","text":"毒爪·剧毒扑袭：GWC 错译，选择特工是「或者」，不是「除此之外」；此外，若有敌方特工位于控制范围内，则只能选择控制范围内的敌方特工作为目标。","affected":["ravener-felltalon"],"source":{"kind":"translator_note","ref":"zh:p7"}},{"version":"校注","kind":"translator_note","text":"变色孢子迷彩：GWC 错译，把「可以保留」翻成了「保留了」。","affected":["eq-chromatospore"],"source":{"kind":"translator_note","ref":"zh:p4"}},{"version":"校注","kind":"translator_note","text":"敏锐感官：此处指的是重投拼骰的骰子。","affected":["eq-heightened-senses"],"source":{"kind":"translator_note","ref":"zh:p4"}},{"version":"页注","kind":"translator_note","text":"计谋 CP：汉化版正文未标注计谋费用，本页按总规「计谋通常消耗 1CP」显示；实战以任务包/官方 App 为准。","affected":["rav-strat-death-from-below","rav-ff-slithering-evasion"],"source":{"kind":"translator_note","ref":"KT-CORE-081"}}],"sources":{"zh":{"file":"蛇虫 官中修订版 v11.2.pdf","pdf_pages":11,"version":"v11.2（2026-09-23 勘误 / 2026-08-26 更新）"},"en":{"file":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","pdf_pages":15,"version":"2026-10-28"},"core_rules":{"file":"中文AI精校KT总规纯文字版本.md","version":"v0.1 核验草案（2026-10-15）"},"app_shots":[],"extracted_at":"2026-12-03","extractor":"tools/extract_team.py + AI 人工校对"}};
+window.GLOSSARY = [{"id":"KT-WE-016","term_zh":"撕裂","term_en":"Rending","aliases":["Rending"],"category":"weapon_rule","short":"只要留着关键成功，就能把一次普通成功升级成关键成功。","full":"若保留任何关键成功，可将一次普通成功改为关键成功保留。此处不能把已由精准保留的普通成功再次保留；明确可改变“已保留”骰的严重是另一机制。严重带来的关键成功不能触发撕裂。","source":{"kind":"rule","ref":"KT-WE-016"}},{"id":"KT-WE-020","term_zh":"安静","term_en":"Silent","aliases":["Silent"],"category":"weapon_rule","short":"拿隐匿命令也能用这把武器射击。","full":"特工拥有隐匿命令时仍可用该武器执行射击行动。只豁免命令条件，不自动免除控制范围、AP、目标或行动次数条件。","source":{"kind":"rule","ref":"KT-WE-020"}},{"id":"KT-WE-010","term_zh":"致命x+","term_en":"Lethal x+","aliases":["致命","Lethal"],"category":"weapon_rule","short":"掷出大于等于 x 的成功，直接算关键成功。","full":"数值大于或等于 x 的成功是关键成功，例如致命5+。仍须先是成功，不能使未达到命中要求的骰仅因满足 x 就成为成功。无掷骰自动保留的成功无数值，不能凭致命规则给其虚构骰面。","source":{"kind":"rule","ref":"KT-WE-010"}},{"id":"KT-WE-019","term_zh":"震荡","term_en":"Shock","aliases":["Shock"],"category":"weapon_rule","short":"本流程第一次用关键成功出击时，打掉对手一个尚未结算的成功。","full":"每次结算流程中，第一次用关键成功出击时，舍弃对手一枚未结算普通成功；若没有普通成功，则舍弃一枚未结算关键成功。必须是出击，不能以关键成功格挡触发。不要与震荡手雷的APL测试混用。","source":{"kind":"rule","ref":"KT-WE-019"}},{"id":"KT-WE-012","term_zh":"穿刺x","term_en":"Piercing x","aliases":["穿刺","关键穿刺","Piercing"],"category":"weapon_rule","short":"防御方少拿 x 颗防御骰。“关键穿刺”只在你留着关键成功时才生效。","full":"防御方拿取的防御骰减少 x 枚。关键穿刺 x 仅在攻击方保留任何关键成功时生效。掩护豁免从实际拿取的防御骰中保留，不是在减少后的骰数之外凭空添加。","source":{"kind":"rule","ref":"KT-WE-012"}},{"id":"KT-WE-004","term_zh":"爆炸x","term_en":"Blast x","aliases":["爆炸","Blast"],"category":"weapon_rule","short":"主目标 x\" 内、对它可见的其他特工也会被打，各自单独掷骰。","full":"正常选择的目标为主要目标。先用本武器射击主要目标，再以自选顺序射击每一个次要目标，每次射击序列独立掷骰。主要目标 x\" 内且对主要目标可见的其他特工均为次要目标。次要目标的掩护及遮挡沿用主要目标判定。","source":{"kind":"rule","ref":"KT-WE-004"}},{"id":"KT-WE-014","term_zh":"范围x","term_en":"Range x","aliases":["范围","Range"],"category":"weapon_rule","short":"只有活跃特工 x\" 内的特工能成为有效目标。","full":"仅活跃特工 x\" 内的特工可成为有效目标，例如范围9\"。特殊规则若明确忽略范围，则按其适用条件执行，不能一般性忽略。","source":{"kind":"rule","ref":"KT-WE-014"}},{"id":"KT-WE-003","term_zh":"平衡","term_en":"Balanced","aliases":["Balanced"],"category":"weapon_rule","short":"可以重掷自己的一枚攻击骰。","full":"可重掷自己的一枚攻击骰。不能因此重掷同一枚已重掷的骰；即使是要求对手重掷，也不能令同一枚骰第二次重掷。","source":{"kind":"rule","ref":"KT-WE-003"}},{"id":"KT-WE-006","term_zh":"无休","term_en":"Ceaseless","aliases":["Ceaseless"],"category":"weapon_rule","short":"选一个点数，这种点数的攻击骰想重掷几颗就重掷几颗。","full":"选择一个掷骰结果数值，可重掷任意数量具有该结果的自己的攻击骰；例如选择2，可重掷结果为2的攻击骰，而无需把所有2都重掷。不能选择多个不同数值再各自执行一次。","source":{"kind":"rule","ref":"KT-WE-006"}},{"id":"KT-CORE-078","term_zh":"掩护","term_en":"Cover","aliases":["掩体","有掩护"],"category":"concept","short":"自己控制范围里有挡视线的地形 = 有掩护，防御时能多留一个掩护豁免。","full":"相对于另一名特工判断时，目标若有造成阻碍的地形位于自身控制范围内，即有掩护；若目标位于该另一特工 2 英寸内，则不能有掩护。通常隐匿且有掩护的目标不可选；交战且有掩护的目标可被选并可用掩护豁免。","source":{"kind":"rule","ref":"KT-CORE-078"}},{"id":"KT-CORE-080","term_zh":"有效目标","term_en":"Valid target","aliases":["可选目标"],"category":"concept","short":"能被打的目标：交战且可见，或隐匿但可见且没有掩护。","full":"有效目标通常要求：交战且可见，或隐匿且可见而无掩护。其他引用“有效目标”的规则也可能使用该定义，但还要读取该规则额外条件。不得把“看得见”直接当作已通过全部选目标检查。","source":{"kind":"rule","ref":"KT-CORE-080"}},{"id":"KT-CORE-079","term_zh":"遮挡","term_en":"Obscured","aliases":["被遮挡"],"category":"concept","short":"被重型地形挡住：攻击方得舍弃一个成功，关键成功只能当普通成功留。","full":"目标受到重型地形阻碍时被遮挡，但位于射击者或目标任一方 1 英寸内的阻碍重型部分不产生该遮挡。遮挡的射击效果是舍弃一个成功，以及将关键成功作为普通成功保留且不能改回关键成功。它不等于目标不可见，也不直接等于目标不是有效目标。","source":{"kind":"rule","ref":"KT-CORE-079"}},{"id":"KT-CORE-023","term_zh":"转移","term_en":"Reposition","aliases":["Reposition"],"category":"action","short":"1AP。正常移动，最多走移动属性的距离，通常不能进敌方控制范围。","full":"条件：特工不在敌方特工控制范围内；同一次激活中未执行后撤或冲锋。效果：将特工移动至可放置的位置，总移动上限为其移动属性。路线通常不得进入或经过敌方控制范围。","source":{"kind":"rule","ref":"KT-CORE-023"}},{"id":"KT-CORE-024","term_zh":"冲刺","term_en":"Dash","aliases":["Dash"],"category":"action","short":"1AP。只走 3\" 以内的小移动，不能攀爬。","full":"条件：特工不在敌方控制范围内；同一次激活中未冲锋。效果：按转移移动规则，但用最多 3 英寸替代移动属性上限。不能攀爬；可以跳落或跳跃，仍须满足全部条件。","source":{"kind":"rule","ref":"KT-CORE-024"}},{"id":"KT-CORE-025","term_zh":"后撤","term_en":"Fall Back","aliases":["Fall Back"],"category":"action","short":"2AP。从敌方控制范围里脱身，结束位置不能在敌方控制范围内。","full":"条件：须有敌方特工位于该特工控制范围内；同一次激活中未执行转移或冲锋。效果：按转移规则移动，但可在敌方控制范围内移动；结束时不能在敌方控制范围内。","source":{"kind":"rule","ref":"KT-CORE-025"}},{"id":"KT-CORE-026","term_zh":"冲锋","term_en":"Charge","aliases":["Charge"],"category":"action","short":"1AP。移动属性 +2\"，但必须在敌方控制范围内结束；隐匿命令不能冲。","full":"条件：不能持隐匿命令；不能已处于敌方控制范围内；同一次激活中未执行转移、冲刺或后撤。效果：按转移移动规则，移动上限额外增加 2 英寸。可在敌方控制范围内移动，但必须在敌方控制范围内结束。","source":{"kind":"rule","ref":"KT-CORE-026"}},{"id":"KT-CORE-028","term_zh":"拾取标识","term_en":"Pick Up Marker","aliases":["拾取"],"category":"action","short":"1AP。把能拾取的标识抱起来；不能在敌方控制范围内，也不能已携带标识。","full":"条件：所选标识须被相关规则允许拾取，且由活跃特工控制；特工不能在敌方控制范围内，且不能已经携带一个标识。效果：移除该标识，改为由该特工携带。","source":{"kind":"rule","ref":"KT-CORE-028"}},{"id":"KT-CORE-081","term_zh":"计谋费用","term_en":"CP cost","aliases":["1CP"],"category":"concept","short":"计谋通常 1CP；每个转折点同一个计谋只能用一次（指挥重掷例外）。","full":"计谋通常消耗 1CP，除非明确另定。每位玩家每转折点同一个计谋至多使用一次，“指挥重掷”例外。战略计谋属于战略计划，在战略阶段计划步骤使用；交战计谋在交战阶段按其自身触发文字使用。","source":{"kind":"rule","ref":"KT-CORE-081"}},{"id":"KT-CORE-031","term_zh":"射击","term_en":"Shoot","aliases":["Shoot"],"category":"action","short":"1AP。不能持隐匿命令、不能身处敌方控制范围内（除非有例外）。","full":"条件：不能持隐匿命令；不能处于敌方控制范围内，除非有明确例外。按选择武器、选择有效目标、掷攻击骰等六步执行；武器规则可能使一次行动包含多个射击序列。","source":{"kind":"rule","ref":"KT-CORE-031"}},{"id":"KT-CORE-033","term_zh":"隐藏/交战命令","term_en":"Conceal / Engage","aliases":["隐匿命令","交战命令","命令"],"category":"concept","short":"隐匿＝躲（要可见且无掩护才能被打）；交战＝打（可见即可被选）。","full":"目标持交战命令：须对射击者可见。目标持隐匿命令：须对射击者可见且没有掩护；制高点等规则可能改变本项。两特工相距 2 英寸内时，目标不能拥有相对于射击者的掩护。","source":{"kind":"rule","ref":"KT-CORE-033"}},{"id":"RAV-BURROW","term_zh":"钻地","term_en":"Burrow","aliases":["Burrow","钻地行动"],"category":"faction_action","short":"1AP 独特行动。藏到地下，或从地下回到隧道上（回来时移动 -2\"）。","full":"如果此特工在地下：将此特工部署在您的隧道上的一个可以被放置的位置（此特工不再在地下，可以被部署在敌方特工的控制范围内）。直到那次激活或反应结束，此特工的移动属性减少 2\"。\n或者，如果此特工在杀戮区内，并且在您的隧道上：将其移出杀戮区，特工现在在地下。\n限制：一名特工不能在携带标识时执行本行动，不能在不位于地下或者不位于己方隧道的情况下执行本行动。","source":{"kind":"rule","ref":"zh:p2"}},{"id":"RAV-TUNNEL","term_zh":"隧道","term_en":"Tunnel","aliases":["TUNNEL","隧道标识"],"category":"faction_concept","short":"0–4 号隧道标识之间的区域就是你的隧道；钻地、伏击、计谋全都依赖它。","full":"在部署特工步骤结束时，将一个编号为“0”的己方隧道标识放在杀戮区地面上、完全位于己方降落区内、且与己方杀戮区边缘接触。在前四个转折点中，作为一个战略计划，您可以将下一个标号的隧道标识放在杀戮区地面上、完全位于上一个隧道标识 5\" 内的位置（0、1、2、3、4）。放置五个后不能再放。\n您的隧道标记，以及您的隧道标识之间的区域，按数字排序构成您的隧道。","source":{"kind":"rule","ref":"zh:p2"}},{"id":"RAV-UNDERGROUND","term_zh":"地下","term_en":"Underground","aliases":["在地下"],"category":"faction_concept","short":"部署在地下的特工不在杀戮区里：只能钻地，但可以照常激活和反应；战斗结束会被残废。","full":"在战斗开始前部署时，您的前两名特工必须照常部署；此外的其他己方蛇虫特工可部署在地下（放在一边而不是杀戮区中）。在地下时只能执行钻地行动。在战斗结束时，每一名在地下的己方蛇虫特工会被残废。","source":{"kind":"rule","ref":"zh:p2"}},{"id":"RAV-POISON","term_zh":"中毒","term_en":"Poison","aliases":["中毒指示物"],"category":"faction_weapon_rule","short":"带*的武器：用关键成功造成伤害后给目标上毒；中毒者每次激活先吃 D3 伤害。","full":"在结算攻击骰步骤中，如果您用任何关键成功造成了伤害，那么本武器的目标特工获得一枚己方中毒指示物（如果特工还没有获得一枚中毒指示物的话）。每当一名拥有己方中毒指示物的特工被激活时，对其造成 D3 点伤害。","source":{"kind":"rule","ref":"zh:p7"}},{"id":"RAV-CRUSH","term_zh":"粉碎","term_en":"Crush","aliases":["Crush"],"category":"faction_weapon_rule","short":"出击时拼骰：目标耐伤≤9 时你 +1；赢了按双方结果差值追加伤害（最多 3）。","full":"每当您出击时，您与您的对手拼骰。如果该武器攻击对象的耐伤属性小于等于 9 点，那么您的掷骰结果增加 1 点。如果您拼骰获胜，那么对那名敌方特工造成双方拼骰结果数值差值的额外伤害（最多额外造成 3 点伤害）。","source":{"kind":"rule","ref":"zh:p9"}},{"id":"RAV-PREDATORY","term_zh":"掠食本能","term_en":"Predatory Instinct","aliases":["两次近战"],"category":"faction_rule","short":"每次激活可以近战两次；任何命令都能反应；反应时可先改命令再（不）行动。","full":"在每一名己方蛇虫特工的激活期间，该特工可执行两次近战行动。\n无论拥有什么命令，每一名己方蛇虫特工都可进行反应。在反应时：您可以先更改该特工的命令，或者，仅更改特工的命令并不执行行动（若选择后者，该特工依旧视作在该转折点中进行过反应）；在那次反应期间，如果该特工没有执行任务行动，那么特工可以执行一次无消耗的钻地行动。","source":{"kind":"rule","ref":"zh:p3"}}];
+window.ASSETS = {};
+window.NO_ART = true;
+</script>
+<script>
+/* ==========================================================================
+   KT 队伍辅助页 · 模板脚本
+   数据：window.TEAM / window.GLOSSARY / window.ASSETS（构建时注入）
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var TEAM = window.TEAM || {};
+  var GLOSSARY = (window.GLOSSARY || []).slice();
+  var ASSETS = window.ASSETS || {};
+  var NO_ART = !!window.NO_ART;
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function asset(name) { return ASSETS[name] || ""; }
+  function cssId(s) { return String(s).replace(/[^a-zA-Z0-9_-]/g, "-"); }
+
+  /* ── 关键词词典 ─────────────────────────────────────────────────────── */
+  var TERMS = {};
+  GLOSSARY.forEach(function (t) { TERMS[t.id] = t; });
+
+  // 保护词：武器名等不该被自动标注的词
+  var PAIRS = [];
+  var protect = ["撕裂爪", "镰爪与撕裂爪", "镰爪与粉碎爪"];
+  (TEAM.operatives || []).forEach(function (op) {
+    (op.weapons || []).forEach(function (w) { protect.push(w.name_zh); });
+  });
+  var PROTECT = Array.from(new Set(protect)).sort(function (a, b) { return b.length - a.length; });
+
+  // 术语（含别名），按长度降序，最长匹配优先
+  GLOSSARY.forEach(function (t) {
+    [t.term_zh].concat(t.aliases || []).forEach(function (w) {
+      if (w && w.length >= 2) PAIRS.push({ word: w, id: t.id });
+    });
+  });
+  PAIRS.sort(function (a, b) { return b.word.length - a.word.length; });
+
+  function linkify(htmlEscaped) {
+    var out = htmlEscaped;
+    var store = [];
+    PROTECT.forEach(function (w, i) {
+      var e = esc(w);
+      var token = "\u0000P" + i + "\u0000";
+      if (e && out.indexOf(e) !== -1) { out = out.split(e).join(token); store.push([token, esc(w)]); }
+    });
+    PAIRS.forEach(function (p) {
+      var e = esc(p.word);
+      if (!e || out.indexOf(e) === -1) return;
+      out = out.split(e).join('<button type="button" class="kw" data-kw="' + esc(p.id) + '">' + e + "</button>");
+    });
+    store.forEach(function (s) { out = out.split(s[0]).join(s[1]); });
+    return out;
+  }
+
+  // 富文本：换行分段，"• " 转列表，"《》" 原样
+  function rich(text) {
+    var lines = String(text || "").split("\n");
+    var buf = [];
+    var list = null;
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) { if (list) { buf.push("</ul>"); list = null; } return; }
+      var isLi = line.indexOf("•") === 0 || line.indexOf("- ") === 0;
+      if (isLi) {
+        if (!list) { buf.push("<ul>"); list = true; }
+        buf.push("<li>" + linkify(esc(line.replace(/^[•-]\s*/, ""))) + "</li>");
+      } else {
+        if (list) { buf.push("</ul>"); list = null; }
+        buf.push("<p>" + linkify(esc(line)) + "</p>");
+      }
+    });
+    if (list) buf.push("</ul>");
+    return buf.join("");
+  }
+  function kwButton(id, label, extraClass) {
+    if (!TERMS[id]) return esc(label);
+    return '<button type="button" class="kw ' + (extraClass || "") + '" data-kw="' + esc(id) + '">' + esc(label) + "</button>";
+  }
+
+  /* ── 图标 ───────────────────────────────────────────────────────────── */
+  var ICON = {
+    apl: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 22.4 21H1.6z"/></svg>',
+    move: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.4 9.2h9.2V5.4L21.6 12l-10 6.6v-3.8H2.4z"/></svg>',
+    save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8 21 5.2v7.1c0 5.2-3.6 8.9-9 10.4-5.4-1.5-9-5.2-9-10.4V5.2z"/></svg>',
+    wounds: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6c4.2 5.2 7.2 8.4 7.2 12.2A7.2 7.2 0 0 1 4.8 13.8c0-3.8 3-7 7.2-12.2z"/></svg>',
+    ranged: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="2.6"/><circle cx="11" cy="12" r="2.6"/><circle cx="18" cy="12" r="2.6"/></svg>',
+    melee: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.6" y="10.4" width="11" height="3.2" rx="1"/><path d="M12 6.4 22.4 12 12 17.6z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/></svg>',
+    up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>'
+  };
+
+  /* ── 特工卡 ─────────────────────────────────────────────────────────── */
+  function statsHTML(s) {
+    var cells = [
+      ["APL", ICON.apl, s.apl, ""],
+      ["移动", ICON.move, s.move.replace(/"/g, ""), '"'],
+      ["豁免", ICON.save, s.save, ""],
+      ["耐伤", ICON.wounds, s.wounds, ""]
+    ];
+    return cells.map(function (c) {
+      return '<div class="stat"><small>' + c[0] + "</small><span class=\"row\">" + c[1] +
+        '<b>' + esc(c[2]) + "</b>" + (c[3] ? '<span class="unit">' + c[3] + "</span>" : "") + "</span></div>";
+    }).join("");
+  }
+
+  function weaponRows(op) {
+    var rows = [];
+    (op.weapons || []).forEach(function (w) {
+      (w.profiles || []).forEach(function (p, i) {
+        var mode = p.label ? '<span class="mode">' + esc(p.label) + "</span>" : "";
+        var ruleBits = [];
+        if (p.range) ruleBits.push(kwButton("KT-WE-014", "范围 " + p.range));
+        (p.rules || []).forEach(function (r) { ruleBits.push(kwButton(r.glossary_id, r.text)); });
+        rows.push(
+          "<tr>" +
+          '<td><span class="wx">' + (w.kind === "ranged" ? ICON.ranged : ICON.melee) + esc(w.name_zh) + mode + "</span></td>" +
+          '<td class="num">' + esc(p.atk) + "</td>" +
+          '<td class="num">' + esc(p.hit) + "</td>" +
+          '<td class="num">' + esc(p.dmg) + "</td>" +
+          '<td class="rules">' + (ruleBits.length ? ruleBits.join("、") : "—") + "</td>" +
+          "</tr>"
+        );
+      });
+    });
+    return rows.join("");
+  }
+
+  function abilitiesHTML(op) {
+    return (op.abilities || []).map(function (a) {
+      var badge = a.timing ? '<span class="badge">' + esc(a.timing) + "</span>" : "";
+      return '<div class="ability"><h4>' + esc(a.name_zh) +
+        (a.name_en ? ' <span class="en">' + esc(a.name_en) + "</span>" : "") + badge +
+        "</h4>" + rich(a.text) + "</div>";
+    }).join("");
+  }
+
+  function operativeCard(op, idx) {
+    var card = asset(op.official_card_image);
+    var artSrc = asset(op.art);
+    var artHTML = artSrc
+      ? '<div class="op-art" style="background-image:url(' + artSrc + ')" role="img" aria-label="' + esc(op.name_zh) + ' 立绘"></div>'
+      : '<div class="op-art empty" role="img" aria-label="' + esc(op.name_zh) + '"><span>' + esc(op.name_en || "") + "</span></div>";
+    return '<article class="op-card" id="oper-' + esc(op.id) + '" data-op="' + esc(op.id) + '">' +
+      '<header class="op-head">' +
+        '<div class="op-id">' +
+          '<span class="op-role">' + (op.role === "leader" ? "领袖 · LEADER" : "队员 · TROOPER") +
+            (op.repeatable ? " · 可重复" : "") + "</span>" +
+          "<h3>" + esc(op.name_zh) + "</h3>" +
+          (op.name_en ? '<span class="en">' + esc(op.name_en) + "</span>" : "") +
+        "</div>" +
+        artHTML +
+        '<div class="op-stats">' + statsHTML(op.stats) + "</div>" +
+      "</header>" +
+      '<div class="op-body">' +
+        '<table class="wpn"><thead><tr><th>名称</th><th class="num">攻击</th><th class="num">命中</th>' +
+        '<th class="num">伤害</th><th>武器规则</th></tr></thead><tbody>' + weaponRows(op) + "</tbody></table>" +
+        '<div class="op-abilities">' + abilitiesHTML(op) + "</div>" +
+      "</div>" +
+      '<footer class="op-foot">' +
+        '<ul class="op-kws">' + (op.keywords || []).map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul>" +
+        '<div class="op-tools">' +
+          (card ? '<button type="button" class="link-btn" data-card="' + esc(op.official_card_image) + '">官方原卡</button>' : "") +
+          '<span class="base-badge">' + esc(op.base_mm) + "<small>MM</small></span>" +
+        "</div>" +
+      "</footer>" +
+    "</article>";
+  }
+
+  /* ── 其它板块 ───────────────────────────────────────────────────────── */
+  function sectionHead(zh, en, note) {
+    return '<div class="section-head"><h2>' + esc(zh) + '</h2><span class="en">' + esc(en) + "</span>" +
+      (note ? '<span class="note">' + esc(note) + "</span>" : "") + "</div>";
+  }
+
+  function ruleCard(r, diagrams) {
+    var diagramHTML = "";
+    if (r.id === "aod-burrow" && diagrams.tunnel && asset(diagrams.tunnel)) {
+      diagramHTML = '<figure class="diagram"><img src="' + asset(diagrams.tunnel) + '" alt="隧道标识示例" loading="lazy">' +
+        "<figcaption>汉化版 p2 原图：特工 A、B 在隧道上，C 不在（标识顺序不对）。</figcaption></figure>";
+    }
+    if (r.id === "aod-predatory-instinct" && diagrams.tokens && asset(diagrams.tokens)) {
+      diagramHTML = '<figure class="diagram"><img src="' + asset(diagrams.tokens) + '" alt="标识与指示物" loading="lazy">' +
+        "<figcaption>汉化版 p3 原图：标识 / 指示物说明。</figcaption></figure>";
+    }
+    return '<div class="rule-card" id="rule-' + esc(r.id) + '">' +
+      "<h3>" + esc(r.name_zh) + (r.name_en ? '<span class="en">' + esc(r.name_en) + "</span>" : "") +
+      (r.timing ? '<span class="badge">' + esc(r.timing) + "</span>" : "") + "</h3>" +
+      '<div class="rtext">' + rich(r.text) + "</div>" + diagramHTML + "</div>";
+  }
+
+  function ployCard(p) {
+    return '<article class="ploy" id="ploy-' + esc(p.id) + '">' +
+      "<h3>" + esc(p.name_zh) + (p.name_en ? '<span class="en">' + esc(p.name_en) + "</span>" : "") +
+      '<span class="cp">' + esc(p.cp) + "</span></h3>" +
+      '<div class="ptext">' + rich(p.text) + "</div></article>";
+  }
+
+  function equipmentCard(e) {
+    return '<article class="eq" id="eq-' + esc(e.id) + '"><h3>' + esc(e.name_zh) +
+      (e.name_en ? '<span class="en">' + esc(e.name_en) + "</span>" : "") +
+      (e.limit ? '<span class="lim">' + esc(e.limit) + "</span>" : "") + "</h3>" +
+      (e.text ? '<div class="ptext">' + rich(e.text) + "</div>" : "") + "</article>";
+  }
+
+  var KIND_LABEL = { update: "版本更新", official_faq: "官方FAQ/勘误", translator_note: "校注", en_diff: "中英差异" };
+  function errataItem(x, affectedLabel) {
+    var aff = (x.affected || []).map(affectedLabel).filter(Boolean);
+    return '<div class="log" data-kind="' + esc(x.kind) + '">' +
+      '<div class="log-head"><span class="kind">' + esc(KIND_LABEL[x.kind] || x.kind) + "</span>" +
+      '<span class="tag">' + esc(x.version) + "</span>" +
+      (aff.length ? '<span class="tag">影响：' + esc(aff.join(" / ")) + "</span>" : "") + "</div>" +
+      '<div class="txt">' + linkify(esc(x.text)) + "</div></div>";
+  }
+
+  /* ── 渲染整页 ───────────────────────────────────────────────────────── */
+  var SECTIONS = [
+    { id: "overview", zh: "概览", en: "Overview" },
+    { id: "operatives", zh: "特工", en: "Operatives" },
+    { id: "rules", zh: "阵营规则", en: "Rules" },
+    { id: "ploys", zh: "计谋", en: "Ploys" },
+    { id: "equipment", zh: "装备", en: "Equipment" },
+    { id: "errata", zh: "更新日志", en: "Update log" },
+    { id: "roster", zh: "编队", en: "Roster" }
+  ];
+
+  function affectedLabel(id) {
+    var found = null;
+    (TEAM.operatives || []).forEach(function (op) { if (op.id === id) found = op.name_zh; });
+    if (found) return found;
+    (TEAM.ploys.strategic || []).concat(TEAM.ploys.firefight || []).forEach(function (p) { if (p.id === id) found = p.name_zh; });
+    if (found) return found;
+    (TEAM.equipment.faction || []).concat(TEAM.equipment.common || []).forEach(function (e) { if (e.id === id) found = e.name_zh; });
+    if (found) return found;
+    (TEAM.faction_rules || []).forEach(function (r) { if (r.id === id) found = r.name_zh; });
+    if (found) return found;
+    if (TERMS[id]) return TERMS[id].term_zh;
+    return null;
+  }
+
+  function renderOverview() {
+    var m = TEAM.meta, sel = TEAM.selection;
+    var leader = (TEAM.operatives || []).filter(function (o) { return o.role === "leader"; });
+    var troopers = (TEAM.operatives || []).filter(function (o) { return o.role === "trooper"; });
+    var restrict = (sel.restrictions || []).map(function (r) { return "<li><span>" + esc(r.text) + "</span></li>"; }).join("");
+    return heroHTML() +
+      '<div class="hero-grid">' +
+        '<div class="mini-panel"><h3>怎么组队</h3><ul>' +
+          "<li><b>" + sel.composition.leaders + " 名领袖</b><span>" + leader.map(function (o) { return esc(o.name_zh); }).join(" / ") + "</span></li>" +
+          "<li><b>" + sel.composition.troopers + " 名队员</b><span>" + troopers.map(function (o) { return esc(o.name_zh); }).join(" / ") + "</span></li>" +
+          restrict +
+        "</ul></div>" +
+        '<div class="mini-panel"><h3>这个版本要注意</h3><ul>' +
+          (TEAM.errata || []).slice(0, 4).map(function (x) {
+            return "<li><b>" + esc(x.version) + "</b><span>" + esc(x.text) + "</span></li>";
+          }).join("") +
+        "</ul></div>" +
+      "</div>";
+
+    function heroHTML() {
+      return '<div class="hero">' +
+        "<h2>" + esc(m.name_zh) + '<span class="en">' + esc(m.name_en) + "</span></h2>" +
+        '<p class="lead">' + esc(m.subtitle_zh || "") + "</p>" +
+        '<div class="chips">' +
+          (m.prototype || []).map(function (p) { return '<span class="chip accent">' + esc(p) + "</span>"; }).join("") +
+          (m.base_keywords || []).map(function (k) { return '<span class="chip">' + esc(k) + "</span>"; }).join("") +
+          '<span class="chip">汉化 ' + esc(m.version_zh.label) + "</span>" +
+          '<span class="chip">GW ' + esc(m.version_en ? m.version_en.updated : "") + "</span>" +
+        "</div>" +
+        '<p class="lead" style="margin-top:.8rem">' + esc(m.notes || "") + "</p>" +
+      "</div>";
+    }
+  }
+
+  function renderRules() {
+    var diagrams = {};
+    (TEAM.faction_rules || []).forEach(function (r) {
+      if (r.id === "aod-burrow") diagrams.tunnel = "diagram-tunnel.jpeg";
+      if (r.id === "aod-predatory-instinct") diagrams.tokens = "diagram-tokens.jpeg";
+    });
+    var tunnel = (TEAM.faction_rules || []).length > 0;
+    var extra = "";
+    if (TEAM.faction_rules && TEAM.faction_rules.some(function (r) { return r.id === "aod-predatory-instinct"; })) {
+      extra = '<div class="rule-card" id="rule-tunnel"><h3>隧道<span class="en">Tunnel</span></h3>' +
+        '<div class="rtext">' + rich(TERMS["RAV-TUNNEL"] ? TERMS["RAV-TUNNEL"].full : "") + "</div></div>";
+    }
+    return (TEAM.faction_rules || []).map(function (r) { return ruleCard(r, diagrams); }).join("") + extra;
+  }
+
+  function renderPloys() {
+    var p = TEAM.ploys || { strategic: [], firefight: [] };
+    return '<div class="rule-grid">' +
+      '<div><h3 style="font-size:.78rem;letter-spacing:.12em;color:var(--accent-2);margin-bottom:.5rem">战略计谋 · STRATEGY PLOYS</h3>' +
+      '<div class="ploy-grid" style="grid-template-columns:1fr">' + (p.strategic || []).map(ployCard).join("") + "</div></div>" +
+      '<div><h3 style="font-size:.78rem;letter-spacing:.12em;color:var(--accent-2);margin-bottom:.5rem">交战计谋 · FIREFIGHT PLOYS</h3>' +
+      '<div class="ploy-grid" style="grid-template-columns:1fr">' + (p.firefight || []).map(ployCard).join("") + "</div></div>" +
+      "</div>";
+  }
+
+  function renderEquipment() {
+    var eq = TEAM.equipment || { faction: [], common: [] };
+    var common = (eq.common || []).map(function (c) {
+      return "<li><span>" + esc(c.name_zh) + '</span><span class="chip" style="margin-left:auto;font-size:.62rem">' + esc(c.limit || "") + "</span></li>";
+    }).join("");
+    return '<h3 style="font-size:.78rem;letter-spacing:.12em;color:var(--accent-2);margin:.2rem 0 .5rem">阵营装备 · FACTION</h3>' +
+      '<div class="eq-grid">' + (eq.faction || []).map(equipmentCard).join("") + "</div>" +
+      '<h3 style="font-size:.78rem;letter-spacing:.12em;color:var(--accent-2);margin:1.1rem 0 .2rem">通用装备 · UNIVERSAL</h3>' +
+      '<p style="font-size:.74rem;color:var(--text-dim)">每场战斗同一选项至多选择一次；含“2×”“2 枚”的选项仍只算一次选择。额度按任务包。</p>' +
+      '<ul class="common-list">' + common + "</ul>";
+  }
+
+  function renderErrata() {
+    return '<div class="legend">' +
+      '<span><i style="background:var(--purple)"></i>版本更新</span>' +
+      '<span><i style="background:var(--red)"></i>官方FAQ/勘误</span>' +
+      '<span><i style="background:var(--green)"></i>校注</span>' +
+      "</div>" +
+      '<div class="log-list">' + (TEAM.errata || []).map(function (x) { return errataItem(x, affectedLabel); }).join("") + "</div>";
+  }
+
+  function renderRoster() {
+    var sel = TEAM.selection, ops = TEAM.operatives || [];
+    var leaderRow = ops.filter(function (o) { return o.role === "leader"; }).map(function (o) {
+      return '<div class="pick" data-locked="1"><div class="pname">' + esc(o.name_zh) +
+        "<small>领袖 · 必选</small></div><span class=\"count\">1</span></div>";
+    }).join("");
+    var trooperRows = ops.filter(function (o) { return o.role === "trooper"; }).map(function (o) {
+      var max = o.repeatable ? sel.composition.troopers : 1;
+      return '<div class="pick" data-op="' + esc(o.id) + '" data-max="' + max + '">' +
+        '<div class="pname">' + esc(o.name_zh) + "<small>" + (o.repeatable ? "可重复 · 最多 " + max : "唯一") + "</small></div>" +
+        '<div class="stepper"><button type="button" data-act="dec" aria-label="减少">−</button>' +
+        '<span class="count" data-count="' + esc(o.id) + '">0</span>' +
+        '<button type="button" data-act="inc" aria-label="增加">+</button></div></div>';
+    }).join("");
+    var eq = (TEAM.equipment.faction || []).map(function (e) {
+      return '<button type="button" class="eq-pick" data-eq="' + esc(e.id) + '" aria-pressed="false">' + esc(e.name_zh) + "</button>";
+    }).join("");
+    return '<h3 style="font-size:.78rem;letter-spacing:.12em;color:var(--accent-2);margin:0 0 .5rem">编队工具 · ' +
+        sel.composition.leaders + " 领袖 + " + sel.composition.troopers + " 队员</h3>" +
+      '<div class="roster">' +
+        '<div class="panel"><h3>特工 <span class="hint">点 + / − 选择队员</span></h3>' +
+          '<div class="pick-list">' + leaderRow + trooperRows + "</div>" +
+          '<h3 style="margin-top:.9rem">装备 <span class="hint">最多 4 项（每项一次）</span></h3>' +
+          '<div class="eq-picks">' + eq + "</div>" +
+          '<div class="msgs" id="roster-msgs"></div>' +
+        "</div>" +
+        '<div class="panel"><h3>编队摘要</h3><div class="summary" id="roster-summary"></div>' +
+          '<div class="btn-row"><button type="button" class="btn" id="copy-roster">复制摘要</button>' +
+          '<button type="button" class="btn ghost" id="clear-roster">清空</button></div></div>' +
+      "</div>";
+  }
+
+  /* ── 编队逻辑 ───────────────────────────────────────────────────────── */
+  var roster = { counts: {}, equipment: [] };
+
+  function opById(id) {
+    var out = null;
+    (TEAM.operatives || []).forEach(function (o) { if (o.id === id) out = o; });
+    return out;
+  }
+
+  function rosterTotal() {
+    return Object.keys(roster.counts).reduce(function (n, k) { return n + roster.counts[k]; }, 0);
+  }
+
+  function updateRoster() {
+    var sel = TEAM.selection, total = rosterTotal(), troopers = sel.composition.troopers;
+    var leader = (TEAM.operatives || []).filter(function (o) { return o.role === "leader"; })[0];
+    var lines = [TEAM.meta.name_zh + " · 汉化 " + TEAM.meta.version_zh.label];
+    lines.push("领袖：" + (leader ? leader.name_zh : "—"));
+    var picks = [];
+    (TEAM.operatives || []).forEach(function (o) {
+      var n = roster.counts[o.id] || 0;
+      if (n > 0) picks.push(o.name_zh + " ×" + n);
+    });
+    lines.push("队员：" + (picks.length ? picks.join("、") : "（未选）"));
+    lines.push("装备：" + (roster.equipment.length ? roster.equipment.map(function (id) {
+      var all = (TEAM.equipment.faction || []).concat(TEAM.equipment.common || []);
+      var hit = all.filter(function (e) { return e.id === id; })[0];
+      return hit ? hit.name_zh : id;
+    }).join("、") : "（未选）"));
+    lines.push("版本：汉化 " + TEAM.meta.version_zh.label + " / GW " + (TEAM.meta.version_en ? TEAM.meta.version_en.updated : ""));
+    var sum = $("#roster-summary");
+    if (sum) sum.textContent = lines.join("\n");
+
+    var msgs = [];
+    if (total === troopers) msgs.push({ k: "ok", t: "队员已选满 " + troopers + " 名。" });
+    else if (total < troopers) msgs.push({ k: "warn", t: "还需要选 " + (troopers - total) + " 名队员。" });
+    if (roster.equipment.length > 4) msgs.push({ k: "warn", t: "装备超过 4 项，请减少。" });
+    if (!roster.equipment.length) msgs.push({ k: "", t: "未选择装备；装备额度按任务包（Approved Ops 2025 为 4 项）。" });
+    var box = $("#roster-msgs");
+    if (box) box.innerHTML = msgs.map(function (m) { return '<div class="msg ' + m.k + '">' + esc(m.t) + "</div>"; }).join("");
+
+    $$(".pick[data-op]").forEach(function (row) {
+      var id = row.getAttribute("data-op"), n = roster.counts[id] || 0, max = parseInt(row.getAttribute("data-max"), 10);
+      var count = $('[data-count="' + id + '"]', row);
+      if (count) count.textContent = n;
+      var inc = $('[data-act="inc"]', row);
+      if (inc) inc.disabled = n >= max || total >= troopers;
+      var dec = $('[data-act="dec"]', row);
+      if (dec) dec.disabled = n <= 0;
+    });
+    $$(".eq-pick").forEach(function (b) {
+      var id = b.getAttribute("data-eq"), on = roster.equipment.indexOf(id) !== -1;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.disabled = !on && roster.equipment.length >= 4;
+    });
+  }
+
+  function bindRoster() {
+    var troopers = TEAM.selection.composition.troopers;
+    document.addEventListener("click", function (ev) {
+      var inc = ev.target.closest('[data-act="inc"]');
+      var dec = ev.target.closest('[data-act="dec"]');
+      if (inc || dec) {
+        var row = (inc || dec).closest(".pick[data-op]");
+        var id = row.getAttribute("data-op"), max = parseInt(row.getAttribute("data-max"), 10);
+        var n = roster.counts[id] || 0;
+        if (inc && rosterTotal() < troopers && n < max) roster.counts[id] = n + 1;
+        if (dec && n > 0) roster.counts[id] = n - 1;
+        updateRoster();
+        return;
+      }
+      var eqBtn = ev.target.closest(".eq-pick");
+      if (eqBtn) {
+        var eid = eqBtn.getAttribute("data-eq"), i = roster.equipment.indexOf(eid);
+        if (i >= 0) roster.equipment.splice(i, 1);
+        else if (roster.equipment.length < 4) roster.equipment.push(eid);
+        updateRoster();
+      }
+    });
+  }
+
+  function copyRoster() {
+    var text = ($("#roster-summary") || {}).textContent || "";
+    var done = function () {
+      var b = $("#copy-roster");
+      if (!b) return;
+      b.textContent = "已复制";
+      setTimeout(function () { b.textContent = "复制摘要"; }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+    else { var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); }
+  }
+
+  /* ── 关键词浮层 ─────────────────────────────────────────────────────── */
+  var tip = null, tipFor = null;
+
+  function closeTip() {
+    if (!tip) return;
+    tip.hidden = true;
+    if (tipFor) tipFor.setAttribute("aria-expanded", "false");
+    tipFor = null;
+  }
+
+  var CAT_LABEL = {
+    weapon_rule: "武器规则", concept: "概念", action: "行动",
+    faction_action: "阵营行动", faction_concept: "阵营概念",
+    faction_weapon_rule: "阵营武器规则", faction_rule: "阵营规则"
+  };
+
+  function showTip(btn) {
+    var id = btn.getAttribute("data-kw"), t = TERMS[id];
+    if (!t) return;
+    if (tipFor === btn) { closeTip(); return; }
+    closeTip();
+    tipFor = btn;
+    btn.setAttribute("aria-expanded", "true");
+    var related = (t.related || []).filter(function (r) { return TERMS[r]; })
+      .map(function (r) { return '<button type="button" class="kw" data-kw="' + esc(r) + '">' + esc(TERMS[r].term_zh) + "</button>"; }).join("、");
+    tip.innerHTML =
+      '<div class="tip-head"><b>' + esc(t.term_zh) + "</b>" + (t.term_en ? '<span class="en">' + esc(t.term_en) + "</span>" : "") +
+      '<span class="chip" style="margin-left:auto">' + esc(CAT_LABEL[t.category] || t.category || "") + "</span></div>" +
+      '<p class="tip-short">' + esc(t.short || "") + "</p>" +
+      '<details class="tip-full"><summary>完整条文与来源</summary>' +
+        "<p>" + esc(t.full || "") + "</p>" +
+        '<div class="tip-src"><span class="chip">来源 ' + esc((t.source && t.source.ref) || "") + "</span>" +
+        (t.version ? '<span class="chip">' + esc(t.version) + "</span>" : "") +
+        '<span class="chip">作战术语词典</span></div>' +
+        (related ? '<p style="margin-top:.4rem">相关：' + related + "</p>" : "") +
+      "</details>";
+    tip.hidden = false;
+    positionTip(btn);
+  }
+
+  function positionTip(btn) {
+    if (window.innerWidth <= 640) return; // 手机：底部浮层，CSS 定位
+    var r = btn.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), window.innerWidth - tw - 8);
+    var top = r.bottom + 8;
+    if (top + th > window.innerHeight - 8) top = Math.max(8, r.top - th - 8);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+
+  function bindTips() {
+    document.addEventListener("mouseover", function (ev) {
+      var btn = ev.target.closest(".kw");
+      if (btn && window.matchMedia("(hover: hover)").matches) showTip(btn);
+    });
+    document.addEventListener("mouseout", function (ev) {
+      var btn = ev.target.closest(".kw");
+      if (btn && window.matchMedia("(hover: hover)").matches) closeTip();
+    });
+    document.addEventListener("click", function (ev) {
+      var btn = ev.target.closest(".kw");
+      if (btn) { ev.preventDefault(); showTip(btn); return; }
+      if (tip && !tip.hidden && !ev.target.closest(".kw-tip")) closeTip();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") { closeTip(); closeOverlay(); }
+    });
+    window.addEventListener("scroll", function () { if (tip && !tip.hidden && tipFor) positionTip(tipFor); }, { passive: true });
+  }
+
+  /* ── 原卡灯箱 / 搜索 ────────────────────────────────────────────────── */
+  function openLightbox(name) {
+    var box = $("#lightbox");
+    if (!box) return;
+    $("img", box).src = asset(name);
+    $("p", box).textContent = "官方中文原卡（汉化版内嵌图，仅作对照，不替代规则文本）";
+    box.hidden = false;
+  }
+  function closeOverlay() {
+    ["#lightbox", "#search"].forEach(function (s) { var el = $(s); if (el) el.hidden = true; });
+  }
+
+  var INDEX = [];
+  function buildIndex() {
+    (TEAM.operatives || []).forEach(function (op) {
+      INDEX.push({ kind: "特工", title: op.name_zh + (op.name_en ? " · " + op.name_en : ""), id: "oper-" + op.id, text: (op.abilities || []).map(function (a) { return a.text; }).join(" ") });
+      (op.weapons || []).forEach(function (w) {
+        INDEX.push({ kind: "武器", title: w.name_zh + " · " + (op.name_zh), id: "oper-" + op.id, text: (w.profiles || []).map(function (p) { return (p.rules || []).map(function (r) { return r.text; }).join(" "); }).join(" ") });
+      });
+    });
+    (TEAM.faction_rules || []).forEach(function (r) { INDEX.push({ kind: "规则", title: r.name_zh, id: "rule-" + r.id, text: r.text }); });
+    (TEAM.ploys.strategic || []).forEach(function (p) { INDEX.push({ kind: "战略计谋", title: p.name_zh, id: "ploy-" + p.id, text: p.text }); });
+    (TEAM.ploys.firefight || []).forEach(function (p) { INDEX.push({ kind: "交战计谋", title: p.name_zh, id: "ploy-" + p.id, text: p.text }); });
+    (TEAM.equipment.faction || []).forEach(function (e) { INDEX.push({ kind: "阵营装备", title: e.name_zh, id: "eq-" + e.id, text: e.text || "" }); });
+    (TEAM.equipment.common || []).forEach(function (e) { INDEX.push({ kind: "通用装备", title: e.name_zh, id: "equipment", text: e.limit || "" }); });
+    GLOSSARY.forEach(function (t) { INDEX.push({ kind: "关键词", title: t.term_zh + (t.term_en ? " · " + t.term_en : ""), id: "", text: (t.short || "") + " " + (t.full || ""), kw: t.id }); });
+  }
+
+  function runSearch(q) {
+    var box = $("#search-results");
+    if (!box) return;
+    q = q.trim().toLowerCase();
+    if (!q) { box.innerHTML = ""; return; }
+    var hits = INDEX.filter(function (it) {
+      return (it.title + " " + (it.text || "")).toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 18);
+    box.innerHTML = hits.map(function (it, i) {
+      return '<button type="button" class="sr" data-idx="' + i + '"><span class="k">' + esc(it.kind) + "</span>" +
+        '<span class="t">' + esc(it.title) + "</span></button>";
+    }).join("") || '<div class="msg">没有匹配项。</div>';
+    $$(".sr", box).forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        var it = hits[i];
+        closeOverlay();
+        if (it.kw) {
+          var target = $('.kw[data-kw="' + it.kw + '"]');
+          if (target) { target.scrollIntoView({ block: "center" }); showTip(target); }
+          return;
+        }
+        var el = document.getElementById(it.id);
+        if (el) {
+          el.scrollIntoView({ block: "start" });
+          el.classList.remove("hl");
+          void el.offsetWidth;
+          el.classList.add("hl");
+        }
+      });
+    });
+  }
+
+  function bindChrome() {
+    var tabs = $("#tabs");
+    tabs.innerHTML = SECTIONS.map(function (s, i) {
+      return '<button type="button" data-target="' + s.id + '"' + (i === 0 ? ' aria-current="true"' : "") + ">" + esc(s.zh) + "</button>";
+    }).join("");
+    tabs.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-target]");
+      if (!b) return;
+      var el = document.getElementById(b.getAttribute("data-target"));
+      if (el) el.scrollIntoView({ block: "start" });
+    });
+
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        $$("#tabs button").forEach(function (b) {
+          b.setAttribute("aria-current", b.getAttribute("data-target") === en.target.id ? "true" : "false");
+        });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    SECTIONS.forEach(function (s) { var el = document.getElementById(s.id); if (el) spy.observe(el); });
+
+    $("#search-open").addEventListener("click", function () {
+      var box = $("#search");
+      box.hidden = false;
+      var input = $("#search-input");
+      input.value = "";
+      runSearch("");
+      setTimeout(function () { input.focus(); }, 30);
+    });
+    $("#search-input").addEventListener("input", function (ev) { runSearch(ev.target.value); });
+    $("#search").addEventListener("click", function (ev) { if (ev.target.id === "search") closeOverlay(); });
+    $("#lightbox").addEventListener("click", function (ev) { if (ev.target.id === "lightbox") closeOverlay(); });
+
+    document.addEventListener("click", function (ev) {
+      var cardBtn = ev.target.closest("[data-card]");
+      if (cardBtn) openLightbox(cardBtn.getAttribute("data-card"));
+    });
+
+    var toTop = $("#to-top");
+    window.addEventListener("scroll", function () {
+      toTop.classList.toggle("show", window.scrollY > 600);
+    }, { passive: true });
+    toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+    document.addEventListener("click", function (ev) {
+      if (ev.target.id === "copy-roster") copyRoster();
+      if (ev.target.id === "clear-roster") {
+        roster.counts = {}; roster.equipment = []; updateRoster();
+      }
+    });
+  }
+
+  /* ── 启动 ───────────────────────────────────────────────────────────── */
+  function boot() {
+    var main = $("#main");
+    var html = "";
+    SECTIONS.forEach(function (s) {
+      var body = "";
+      if (s.id === "overview") body = renderOverview();
+      if (s.id === "operatives") body = (TEAM.operatives || []).map(operativeCard).join("");
+      if (s.id === "rules") body = '<div class="rule-grid">' + renderRules() + "</div>";
+      if (s.id === "ploys") body = renderPloys();
+      if (s.id === "equipment") body = renderEquipment();
+      if (s.id === "errata") body = renderErrata();
+      if (s.id === "roster") body = renderRoster();
+      html += '<section class="section" id="' + s.id + '">' + sectionHead(s.zh, s.en, s.id === "operatives" ? "共 " + (TEAM.operatives || []).length + " 张" : "") + body + "</section>";
+    });
+    main.innerHTML = html;
+
+    var tipEl = $("#kw-tip");
+    tip = tipEl;
+
+    var m = TEAM.meta;
+    $("#foot").innerHTML = '<div class="wrap"><div class="cols">' +
+      "<div><h4>数据来源</h4><ul>" +
+        "<li>中文：<code>" + esc(TEAM.sources.zh.file) + "</code>（" + esc(TEAM.sources.zh.version) + "）</li>" +
+        "<li>英文：<code>" + esc(TEAM.sources.en.file) + "</code>（" + esc(TEAM.sources.en.version) + "）</li>" +
+        "<li>核心：<code>" + esc(TEAM.sources.core_rules.file) + "</code>（" + esc(TEAM.sources.core_rules.version) + "）</li>" +
+        "<li>抽取：<code>" + esc(TEAM.sources.extracted_at) + "</code></li>" +
+      "</ul></div>" +
+      "<div><h4>这页做什么</h4><ul>" +
+        "<li>帮新手选人、看装备、查关键词、拼编队。</li>" +
+        "<li>不算骰、不计分、不自动裁决规则。</li>" +
+        "<li>点任意虚线词看解释；点「官方原卡」对原图。</li>" +
+      "</ul></div>" +
+      "<div><h4>版本与免责</h4><ul>" +
+        "<li>汉化 " + esc(m.version_zh.label) + " / GW " + esc(m.version_en ? m.version_en.updated : "") + "</li>" +
+        (NO_ART ? "<li>公开版：不含官方美术，立绘位置以排版占位。</li>" : "<li>官方美术版权归 Games Workshop，仅供个人对局使用。</li>") +
+      "</ul></div></div>" +
+      '<p class="warn">本页是规则整理辅助，<b>不替代官方规则书与官方 FAQ</b>。遇到中英差异或版本冲突，以官方最新英文/任务包为准；正式比赛请与裁判确认。</p></div>';
+
+    bindChrome();
+    bindRoster();
+    bindTips();
+    buildIndex();
+    updateRoster();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
