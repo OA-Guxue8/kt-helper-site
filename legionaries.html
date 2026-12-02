@@ -300,7 +300,6 @@ main { padding-bottom: 4rem; }
 .wpn .mode { font-size: .66rem; color: var(--text-dark-dim); font-weight: 400; margin-left: .1rem; }
 .wpn td.num { text-align: center; font-weight: 600; letter-spacing: .02em; }
 .wpn td.rules { font-size: .74rem; }
-.kw-pending { color: var(--text-dim); border-bottom: 1px dotted var(--text-dim); cursor: help; }
 .op-abilities { margin-top: .6rem; display: grid; gap: .55rem 1.1rem; }
 @media (min-width: 860px) { .op-abilities { grid-template-columns: 1fr 1fr; } }
 .ability h4 { font-size: .84rem; letter-spacing: .02em; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
@@ -605,7 +604,6 @@ main { padding-bottom: 4rem; }
 }
 .md-chip[aria-pressed="true"] { border-color: var(--accent); background: rgba(242, 91, 33, .18); }
 .md-note { font-size: .74rem; color: var(--text-dim); margin-top: .5rem; }
-.md-warn { font-size: .74rem; color: #ff9d7a; margin-top: .35rem; }
 
 /* 打印：只出特工卡 */
 @media print {
@@ -626,7 +624,6 @@ main { padding-bottom: 4rem; }
 :root[data-theme="light"] .md-mark[aria-pressed="true"] { color: #5b2410; }
 :root[data-theme="light"] .msg.warn { color: #8a3a12; }
 :root[data-theme="light"] .msg.ok { color: #1f6b4a; }
-:root[data-theme="light"] .md-warn { color: #a63a10; }
 :root[data-theme="light"] .op-card { border: 1px solid rgba(0, 0, 0, .12); }
 :root[data-theme="light"] .slot, :root[data-theme="light"] .panel { background: var(--bg-2); }
 
@@ -691,10 +688,6 @@ main { padding-bottom: 4rem; }
 .bt-chip.used { border-color: var(--text-dim); opacity: .45; text-decoration: line-through; }
 .bt-chip .mk-badge { margin-left: 0; }
 
-/* ── 计谋「新手看懂」 ─────────────────────────────────────────────── */
-.plain { margin-top: .5rem; padding: .45rem .6rem; border-left: 2px solid var(--accent); background: var(--chip-bg); font-size: .78rem; color: var(--text-soft); }
-.plain span { display: block; font-size: .62rem; letter-spacing: .12em; color: var(--accent-2); text-transform: uppercase; margin-bottom: .15rem; }
-
 /* ── 收纳式次要任务 / 折叠 tips ─────────────────────────────────── */
 .mgroup { border: 1px solid var(--line); background: var(--bg-2); margin-bottom: .6rem; }
 .mgroup summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: .5rem; padding: .6rem .75rem; }
@@ -704,11 +697,6 @@ main { padding-bottom: 4rem; }
 .mgroup summary .mgroup-hint { margin-left: auto; font-size: .68rem; color: var(--text-dim); }
 .mgroup[open] summary { border-bottom: 1px solid var(--line); }
 .mgroup .mission-grid { padding: .7rem; }
-details.plain summary { cursor: pointer; font-size: .64rem; letter-spacing: .1em; color: var(--accent-2); text-transform: uppercase; }
-details.plain[open] summary { margin-bottom: .25rem; }
-.plain-pending, .md-warn { margin-top:.45rem; font-size:.68rem; color:var(--text-dim); border-top:1px dotted var(--line); padding-top:.35rem; }
-.pending-text { margin-top:.35rem; font-size:.68rem; color:var(--text-dim); }
-.pending-text summary { cursor:pointer; color:var(--text-dim); }
 .m-bad { font-size: .62rem; color: #ff9d7a; border: 1px solid rgba(242,91,33,.45); border-radius: 2px; padding: .02rem .3rem; margin-left: .15rem; }
 
 /* ── KT Field Guide · iOS-inspired visual refinement ─────────────────── */
@@ -796,10 +784,6 @@ main { padding-bottom:5rem; }
 .hero h2 .en { font-size:.67rem;letter-spacing:.12em; }
 .chip { border-radius:999px;background:var(--chip-bg); }
 .mini-panel { border-radius:16px;background:var(--bg-2);box-shadow:0 2px 10px rgba(0,0,0,.035); }
-.op-card { border-radius:20px;box-shadow:var(--shadow);margin-bottom:1rem; }
-.op-head { min-height:76px; }
-.op-main { grid-template-columns:minmax(220px,300px) minmax(0,1fr); }
-.op-portrait { border-right:1px solid var(--line); }
 .rule-card,.ploy,.eq,.panel,.md-panel,.mission { border-radius:16px;box-shadow:0 2px 12px rgba(20,20,20,.035); }
 .rule-card { border-left-width:3px; }
 .ploy { border-top-width:2px; }
@@ -816,9 +800,6 @@ main { padding-bottom:5rem; }
 .eq-selects { display:grid;gap:.36rem; }
 .slot-group { gap:.6rem; }
 .summary { border-radius:12px; }
-.plain { border-radius:12px;border-left-width:3px;padding:.7rem .8rem; }
-.pending-text { margin:.5rem 0 .7rem;padding:.42rem .6rem;border-radius:12px;background:var(--chip-bg); }
-.md-warn { border-radius:12px;padding:.62rem .72rem;background:rgba(225,153,54,.08);border:1px solid rgba(225,153,54,.2);color:var(--text-dim); }
 .mgroup { border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(20,20,20,.035); }
 .mgroup summary { min-height:50px;padding:.76rem .9rem; }
 .mission { border-left-width:2px; }
@@ -851,8 +832,6 @@ main { padding-bottom:5rem; }
   .hero h2 { font-size:1.25rem; }
   .hero-grid { margin-top:.65rem; }
   .op-main { grid-template-columns:1fr; }
-  .op-portrait { border-right:0;border-bottom:1px solid var(--line); }
-  .op-portrait img { max-height:250px; }
   .wpn { font-size:.71rem; }
   .wpn thead th { font-size:.6rem; }
   .wpn th:nth-child(1),.wpn td:nth-child(1) { width:34%; }
@@ -884,13 +863,9 @@ main { padding-bottom:5rem; }
 .tabs button { scroll-snap-align:start; }
 .section-head { min-height:30px; }
 .hero-grid { align-items:stretch; }
-.op-card { overflow:clip; }
-.op-portrait img { max-height: min(420px, 58vh); }
 .rule-card,.ploy,.eq,.mission,.md-panel,.panel { box-shadow:0 2px 10px rgba(25,22,18,.035); }
 .foot { border-radius:24px 24px 0 0; }
 @media (min-width:821px) {
-  .section#operatives .op-card { max-width:1080px;margin-inline:auto; }
-  .op-main { grid-template-columns:minmax(230px,320px) minmax(0,1fr); }
   .rule-grid { gap:1rem; }
 }
 @media (max-width:680px) {
@@ -903,9 +878,6 @@ main { padding-bottom:5rem; }
   .mast-meta { gap:.12rem; }
   .section { padding-top:1.05rem; }
   .section-head { margin-bottom:.55rem; }
-  .op-card { margin-inline:-.02rem; }
-  .op-portrait img { max-height:225px; }
-  .op-content { padding:.5rem; }
   .wpn { font-size:.68rem; }
   .wpn thead th { font-size:.56rem; }
   .wpn td.rules { font-size:.62rem; }
@@ -927,6 +899,10 @@ main { padding-bottom:5rem; }
   .foot .cols { gap:.7rem; }
   .to-top { right:.65rem;bottom:calc(.8rem + env(safe-area-inset-bottom)); }
 }
+
+/* 队伍特色模块的交互提示（默认 hidden，由模块 JS 填充后才显示） */
+.md-warn { font-size: .74rem; color: #ff9d7a; margin-top: .35rem; }
+:root[data-theme="light"] .md-warn { color: #a63a10; }
 </style>
 </head>
 <body>
@@ -1011,37 +987,69 @@ window.MISSIONS = {"pack":"认证行动任务包 2025","pack_en":"Approved Ops 2
   var TERMS = {};
   GLOSSARY.forEach(function (t) { TERMS[t.id] = t; });
 
-  // 保护词：武器名等不该被自动标注的词
-  var PAIRS = [];
-  var protect = ["撕裂爪", "镰爪与撕裂爪", "镰爪与粉碎爪"];
-  (TEAM.operatives || []).forEach(function (op) {
-    (op.weapons || []).forEach(function (w) { protect.push(w.name_zh); });
-  });
-  var PROTECT = Array.from(new Set(protect)).sort(function (a, b) { return b.length - a.length; });
-
-  // 术语（含别名），按长度降序，最长匹配优先
-  GLOSSARY.forEach(function (t) {
-    [t.term_zh].concat(t.aliases || []).forEach(function (w) {
-      if (w && w.length >= 2) PAIRS.push({ word: w, id: t.id });
+  /* 术语自动标注。
+     单次从左向右扫描：同一位置优先「保护词」（武器名不该被当术语链走），
+     其次匹配最长的术语；命中后整词跳过，绝不在已插入的标签内部二次替换。
+     —— 早期版本用链式 split/join，只要词典里两个词互为子串（如「毒素」与
+     「毒素指示物」），就会产出嵌套按钮和空标签，这里改成一次性分词。 */
+  var PROTECT_BY_FIRST = (function () {
+    var seen = {}, list = [];
+    (TEAM.operatives || []).forEach(function (op) {
+      (op.weapons || []).forEach(function (w) {
+        if (w.name_zh && !seen[w.name_zh]) { seen[w.name_zh] = 1; list.push(esc(w.name_zh)); }
+      });
     });
-  });
-  PAIRS.sort(function (a, b) { return b.word.length - a.word.length; });
+    list.sort(function (a, b) { return b.length - a.length; });
+    var byFirst = {};
+    list.forEach(function (w) { var c = w.charAt(0); (byFirst[c] = byFirst[c] || []).push(w); });
+    return byFirst;
+  })();
+
+  var TERMS_BY_FIRST = (function () {
+    var seen = {}, list = [];
+    GLOSSARY.forEach(function (t) {
+      [t.term_zh].concat(t.aliases || []).forEach(function (w) {
+        if (!w || String(w).length < 2 || seen[w]) return;
+        seen[w] = 1;
+        list.push({ word: esc(String(w)), id: t.id });
+      });
+    });
+    // 长词优先，保证「毒素指示物」不会被「毒素」先吃掉
+    list.sort(function (a, b) { return b.word.length - a.word.length; });
+    var byFirst = {};
+    list.forEach(function (p) { var c = p.word.charAt(0); (byFirst[c] = byFirst[c] || []).push(p); });
+    return byFirst;
+  })();
 
   function linkify(htmlEscaped) {
-    var out = htmlEscaped;
-    var store = [];
-    PROTECT.forEach(function (w, i) {
-      var e = esc(w);
-      var token = "\u0000P" + i + "\u0000";
-      if (e && out.indexOf(e) !== -1) { out = out.split(e).join(token); store.push([token, esc(w)]); }
-    });
-    PAIRS.forEach(function (p) {
-      var e = esc(p.word);
-      if (!e || out.indexOf(e) === -1) return;
-      out = out.split(e).join('<button type="button" class="kw" data-kw="' + esc(p.id) + '">' + e + "</button>");
-    });
-    store.forEach(function (s) { out = out.split(s[0]).join(s[1]); });
-    return out;
+    var s = htmlEscaped, out = [], i = 0, n = s.length;
+    while (i < n) {
+      var c = s.charAt(i), hit = null, j;
+      var pw = PROTECT_BY_FIRST[c];
+      if (pw) {
+        for (j = 0; j < pw.length; j++) {
+          if (s.substr(i, pw[j].length) === pw[j]) { hit = { word: pw[j], protect: true }; break; }
+        }
+      }
+      if (!hit) {
+        var tw = TERMS_BY_FIRST[c];
+        if (tw) {
+          for (j = 0; j < tw.length; j++) {
+            if (s.substr(i, tw[j].word.length) === tw[j].word) { hit = tw[j]; break; }
+          }
+        }
+      }
+      if (hit) {
+        out.push(hit.protect
+          ? hit.word
+          : '<button type="button" class="kw" data-kw="' + esc(hit.id) + '">' + hit.word + "</button>");
+        i += hit.word.length;
+      } else {
+        out.push(c);
+        i += 1;
+      }
+    }
+    return out.join("");
   }
 
   // 富文本：换行分段，"• " 转列表，"《》" 原样
@@ -1260,8 +1268,7 @@ window.MISSIONS = {"pack":"认证行动任务包 2025","pack_en":"Approved Ops 2
     return '<article class="ploy" id="ploy-' + esc(p.id) + '">' +
       "<h3>" + esc(p.name_zh) + (p.name_en ? '<span class="en">' + esc(p.name_en) + "</span>" : "") +
       mk + '<span class="cp">' + esc(p.cp) + "</span></h3>" +
-      '<div class="ptext">' + rich(p.text) + "</div>" +
-      (p.plain ? '<details class="plain"><summary>新手看懂 ▸</summary>' + rich(p.plain) + "</details>" : "") + "</article>";
+      '<div class="ptext">' + rich(p.text) + "</div></article>";
   }
 
   function equipmentCard(e) {
