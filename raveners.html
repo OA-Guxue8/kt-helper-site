@@ -554,14 +554,6 @@ main { padding-bottom: 4rem; }
 .hl { animation: hl 1.6s ease-out; }
 @keyframes hl { from { box-shadow: 0 0 0 3px var(--accent); } to { box-shadow: 0 0 0 0 rgba(242, 91, 33, 0); } }
 
-/* 打印：能直接出卡 */
-@media print {
-  :root { --bg: #fff; --text: #000; }
-  body { background: #fff; }
-  .mast, .foot, .to-top, .kw-tip, .overlay, .roster, .section-head .note { display: none !important; }
-  .op-card { box-shadow: none; border: 1px solid #000; page-break-inside: avoid; break-inside: avoid; }
-  .section { padding-top: .6rem; }
-}
 
 /* ── 槽位式编队 ───────────────────────────────────────────────────────── */
 .roster-title { font-size: .78rem; letter-spacing: .12em; color: var(--accent-2); margin: 0 0 .5rem; }
@@ -604,17 +596,6 @@ main { padding-bottom: 4rem; }
 }
 .md-chip[aria-pressed="true"] { border-color: var(--accent); background: rgba(242, 91, 33, .18); }
 .md-note { font-size: .74rem; color: var(--text-dim); margin-top: .5rem; }
-
-/* 打印：只出特工卡 */
-@media print {
-  .mast, .foot, .to-top, .roster, .kw-tip, .overlay, .hero, .hero-grid, #team-modules, .section-head { display: none !important; }
-  body { background: #fff !important; color: #000 !important; }
-  .section { padding-top: 0 !important; }
-  .section:not(#operatives) { display: none !important; }
-  .op-card { box-shadow: none !important; border: 1px solid #888; page-break-inside: avoid; break-inside: avoid; margin-bottom: 4mm; }
-  .op-card .op-portrait { background: #f4f4f2 !important; }
-  .op-portrait figcaption, .op-tools .link-btn { display: none !important; }
-}
 
 /* ── 浅色主题细节（保证对比度） ─────────────────────────────────────── */
 :root[data-theme="light"] .btn { color: #7a2c0d; border-color: #c2481a; background: rgba(194, 72, 26, .10); }
@@ -903,6 +884,127 @@ main { padding-bottom:5rem; }
 /* 队伍特色模块的交互提示（默认 hidden，由模块 JS 填充后才显示） */
 .md-warn { font-size: .74rem; color: #ff9d7a; margin-top: .35rem; }
 :root[data-theme="light"] .md-warn { color: #a63a10; }
+
+/* ══ 深浅色一致性修正 ════════════════════════════════════════════════════
+   这些元素原来写死 #fff：暗色主题没毛病，但切到浅色后背景变白，
+   文字就"白字白底"看不见了（点名：关键词浮层的一句话解释）。
+   统一走 --text-strong，主题切换时自动反转。 */
+:root { --text-strong: #ffffff; }
+:root[data-theme="light"] { --text-strong: #1c1c1e; }
+
+.tabs button[aria-current="true"] { color: var(--text-strong); }
+.chip.role { color: var(--text-strong); }
+.mini-panel li b { color: var(--text-strong); }
+.kw-tip .tip-short { color: var(--text-strong); }
+.eq-pick[aria-pressed="true"],
+.md-mark[aria-pressed="true"],
+.bt-tp.on { color: var(--text-strong); }
+
+/* 浮层本身也补一下浅色下的对比：边框、阴影、来源标签 */
+:root[data-theme="light"] .kw-tip {
+  border-color: rgba(165, 72, 34, .38);
+  box-shadow: 0 16px 40px rgba(40, 34, 26, .18);
+}
+:root[data-theme="light"] .kw:hover,
+:root[data-theme="light"] .kw[aria-expanded="true"] { color: #8f3a14; }
+
+/* ══ 打印选择面板 ════════════════════════════════════════════════════════ */
+.print-box { width: min(520px, 100%); }
+.print-box-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
+.print-box-head h2 { font-size: 1.05rem; letter-spacing: -.01em; }
+.print-box-head .icon-btn { margin-left: auto; font-size: 1.15rem; line-height: 1; }
+.print-hint { font-size: .76rem; color: var(--text-dim); margin: 0 0 .7rem; }
+.print-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .6rem; }
+@media (max-width: 520px) { .print-opts { grid-template-columns: 1fr; } }
+.print-opt {
+  display: flex; align-items: center; gap: .5rem; cursor: pointer;
+  padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--chip-bg); font-size: .82rem;
+}
+.print-opt:hover { border-color: rgba(165, 72, 34, .35); }
+.print-opt input { width: 16px; height: 16px; accent-color: var(--accent); flex: 0 0 auto; }
+.print-opt span { display: flex; align-items: baseline; gap: .4rem; min-width: 0; }
+.print-opt em {
+  font-style: normal; font-size: .58rem; letter-spacing: .08em;
+  color: var(--text-dim); text-transform: uppercase;
+}
+.print-actions { display: flex; gap: .5rem; margin-top: .9rem; flex-wrap: wrap; }
+.print-actions .btn:not(.ghost) { margin-left: auto; }
+
+#print-head { display: none; }
+
+/* ══ 打印 ════════════════════════════════════════════════════════════════
+   原则：屏幕上有什么，纸上就能打什么；具体打哪几块由玩家在面板里勾选。
+   未勾选的 <section> 由 JS 打上 .print-skip；第一块可见板块打 .print-first。 */
+@media print {
+  @page { margin: 12mm 10mm; }
+
+  :root {
+    --bg: #fff; --bg-2: #fff; --bg-3: #fff;
+    --text: #000; --text-dim: #333; --text-soft: #000; --text-strong: #000;
+    --line: rgba(0, 0, 0, .35); --chip-bg: #f2f2f2; --slot-bg: #f7f7f7;
+    --paper: #fff; --stage-bg: #f4f4f2; --shadow: none;
+    --mast-bg1: #fff; --mast-bg2: #fff; --tip-bg: #fff;
+    --hero-bg: #fff; --ploy-bg: #fff; --panel-sunk: #fff;
+  }
+  html, body { background: #fff !important; color: #000 !important; }
+
+  /* 交互外壳一律不打 */
+  .mast, .foot, .to-top, .kw-tip, .overlay, .back-home,
+  .op-tools, .btn-row, .msgs { display: none !important; }
+
+  /* 玩家没勾的板块 */
+  .print-skip { display: none !important; }
+
+  /* 打印页眉：队名 / 版本 / 打印范围 / 免责 */
+  #print-head { display: block !important; margin: 0 0 6mm; padding-bottom: 3mm; border-bottom: 2px solid #000; }
+  #print-head .ph-main { display: flex; align-items: baseline; gap: 6mm; flex-wrap: wrap; }
+  #print-head .ph-name { font-size: 15pt; font-weight: 700; letter-spacing: .02em; }
+  #print-head .ph-name .en { font-size: 8pt; letter-spacing: .16em; margin-left: 2mm; font-weight: 400; }
+  #print-head .ph-meta { font-size: 8pt; color: #333; }
+  #print-head .ph-sub { font-size: 8pt; margin-top: 1.5mm; }
+  #print-head .ph-note { font-size: 7pt; color: #555; margin-top: 1mm; }
+
+  /* 板块分页：第一块紧接页眉，其余另起一页 */
+  .section { padding: 0 !important; break-before: page; page-break-before: always; }
+  .section.print-first { break-before: auto; page-break-before: auto; }
+  .section-head { display: flex !important; border-bottom: 1.5px solid #000; margin: 0 0 3mm; padding-bottom: 1.5mm; }
+  .section-head .note { display: inline !important; }
+
+  /* 关键词：纸上没有浮层，去掉虚线和强调色 */
+  .kw { color: inherit !important; border-bottom: 0 !important; }
+
+  /* 卡片：去阴影/圆角，换细边，避免跨页截断 */
+  .op-card, .rule-card, .ploy, .eq, .mission, .panel, .md-panel, .mini-panel, .hero,
+  .slot, .summary {
+    background: #fff !important; box-shadow: none !important;
+    border: 1px solid #999 !important; border-radius: 0 !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  }
+  .hero { padding: 4mm !important; }
+  .op-card, .rule-card, .ploy, .eq, .mission, .panel, .md-panel, .slot {
+    break-inside: avoid; page-break-inside: avoid; margin-bottom: 4mm;
+  }
+
+  /* 官方数据卡的黑头黑脚在纸上保留（这是它的识别特征） */
+  .op-head, .op-foot { background: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .op-head *, .op-id h3, .stat b, .stat .unit, .op-kws, .base-badge, .op-kws li { color: #fff !important; }
+  .op-portrait { background: #f4f4f2 !important; }
+  .op-portrait figcaption { display: none !important; }
+
+  /* 表格：黑字细线 */
+  .wpn tbody td { background: #fff !important; border-bottom: 1px solid #ccc !important; }
+  .wpn thead th { border-bottom: 1px solid #000 !important; }
+
+  /* 编队里的控件：打印时当纯文本 */
+  select, input {
+    border: 0 !important; background: transparent !important; color: #000 !important;
+    -webkit-appearance: none; appearance: none; padding: 0 !important; font: inherit;
+  }
+  details > summary { list-style: none; }
+  a { color: #000 !important; text-decoration: none; }
+  img { max-width: 100% !important; }
+}
 </style>
 </head>
 <body>
@@ -930,6 +1032,9 @@ main { padding-bottom:5rem; }
   </div>
 </header>
 
+<!-- 只在打印时出现：队名/版本/来源声明，模仿官方模板的页眉（必须在 main 之前，否则会打到末尾）-->
+<div id="print-head" aria-hidden="true"></div>
+
 <main class="wrap" id="main"></main>
 
 <footer class="foot" id="foot"></footer>
@@ -950,8 +1055,24 @@ main { padding-bottom:5rem; }
   </div>
 </div>
 
-<button class="to-top" id="to-top" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<!-- 打印选择：像官方模板那样把所有板块都列出来，由玩家勾选要打哪几页 -->
+<div class="overlay" id="print-menu" hidden>
+  <div class="overlay-box print-box" role="dialog" aria-label="打印选项">
+    <div class="print-box-head">
+      <h2>打印 / 导出 PDF</h2>
+      <button class="icon-btn" id="print-cancel" type="button" aria-label="关闭">×</button>
+    </div>
+    <p class="print-hint">勾选要打印的板块。打印时可在系统对话框里选「另存为 PDF」。</p>
+    <div class="print-opts" id="print-opts"></div>
+    <div class="print-actions">
+      <button type="button" class="btn ghost" id="print-all">全选</button>
+      <button type="button" class="btn ghost" id="print-none">清空</button>
+      <button type="button" class="btn" id="print-go">开始打印</button>
+    </div>
+  </div>
+</div>
 
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
 <script>
 window.TEAM = {"schema_version":"0.1","meta":{"slug":"raveners","name_zh":"蛇虫","name_en":"Raveners","subtitle_zh":"隧道中的隐秘袭者","faction_group":"泰伦虫族","prototype":["渗透","搜索与摧毁"],"base_keywords":["蛇虫","大吞噬者","泰伦虫族"],"version_zh":{"label":"v11.2","updated":"2026-09-23"},"version_en":{"label":"2026-10-28","updated":"2026-10-28"},"notes":"数据源：汉化版正文（文字层 + 内嵌官方中文卡图）为主；数值与官方英文版逐项对照。计谋 CP 未在汉化版正文标注，按总规 KT-CORE-081「计谋通常消耗 1CP」显示。 本页英文来源为本机GW官方PDF快照（），不是当前线上版本保证；规则证据缺少en_check字段的正文/计谋/能力当前按待核处理。","rule_review":{"status":"pending_current_gw","checked_at":"2026-12-03","note":"指定本地GW英文PDF快照用于逐条核对；未证明其为当前官网/App最新活文档。发布前需再核下载页/FAQ。"}},"selection":{"composition":{"leaders":1,"troopers":4,"note":"1 名蛇虫王虫 + 4 名从下方列表中选择的蛇虫特工"},"option_groups":[],"restrictions":[{"kind":"unique_team","text":"除武士特工外，每一名特工只能被纳入您的杀戮小队一次。","operatives":["ravener-felltalon","ravener-tremorscythe","ravener-venomspitter","ravener-wrecker"],"source":{"kind":"rule","ref":"zh:p1"}},{"kind":"repeatable","text":"武士特工可以重复编入，用来补满 4 名队员。","operatives":["ravener-warrior"],"source":{"kind":"rule","ref":"zh:p1"}}]},"operatives":[{"id":"ravener-prime","name_zh":"蛇虫王虫","name_en":"Ravener Prime","role":"leader","unique":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"5+","wounds":19},"weapons":[{"id":"tail-blade","name_zh":"尾刃","name_en":"Tail blade","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"撕裂","glossary_id":"KT-WE-016","text":"撕裂","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}},{"term":"安静","glossary_id":"KT-WE-020","text":"安静","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]},{"id":"scything-talons-rending-claws","name_zh":"镰爪与撕裂爪","name_en":"Scything talons & rending claws","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[{"term":"撕裂","glossary_id":"KT-WE-016","text":"撕裂","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]}],"abilities":[{"name_zh":"掠食神经头冠","name_en":"Neuropredatory Crest","text":"每当判断对一个标识的控制权时，如果有争夺那个目标的敌方特工中，有至少一个位于此特工的 3\" 内，将争夺那个目标的敌方特工的 APL 总和，视为比原本低 1 点。请注意，这并非对 APL 属性的修正效果，因此任何修正效果能与本规则叠加。\n每当一名敌方特工位于此特工的 3\" 内时：\n• 您的对手让那名特工执行拾取标识或任务行动时，必须消耗额外 1AP。\n• 您的对手不能为那名特工重掷攻击骰或防御骰。","source":{"kind":"rule","ref":"zh:p7"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p7","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"},"plain_status":"pending_gw_source_review"},{"name_zh":"突触链接","name_en":"Synaptic Link","timing":"战略计划","text":"如果此特工没有残废：掷一枚 D6，将掷骰结果与当前的转折点数对比，若结果：\n• 大于等于当前转折点数 ×2：您获得 1CP。\n• 小于当前转折点数：对此特工造成掷骰结果数量的伤害。\n• 其他结果：无效。","source":{"kind":"rule","ref":"zh:p7"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p7","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"},"plain_status":"pending_gw_source_review"}],"keywords":["蛇虫","大吞噬者","泰伦虫族","队长","王虫"],"art":"art-ravener-prime.jpeg","official_card_image":"card-ravener-prime.jpeg","source":{"kind":"rule","ref":"zh:p7"},"fullbody":"fullbody-ravener-prime.webp"},{"id":"ravener-felltalon","name_zh":"毒爪蛇虫","name_en":"Ravener Felltalon","role":"trooper","unique":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"5+","wounds":18},"weapons":[{"id":"pincer-tail","name_zh":"螯尾","name_en":"Pincer tail","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"安静","glossary_id":"KT-WE-020","text":"安静","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]},{"id":"toxic-glands","name_zh":"毒囊","name_en":"Toxic glands","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"6\"","rules":[{"term":"安静","glossary_id":"KT-WE-020","text":"安静","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}},{"term":"中毒","glossary_id":"RAV-POISON","text":"中毒*","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]},{"id":"toxic-scythes","name_zh":"剧毒镰爪","name_en":"Toxic scythes","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[{"term":"致命5+","glossary_id":"KT-WE-010","text":"致命 5+","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}},{"term":"震荡","glossary_id":"KT-WE-019","text":"震荡","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}},{"term":"中毒","glossary_id":"RAV-POISON","text":"中毒*","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]}],"abilities":[{"name_zh":"剧毒扑袭","name_en":"Toxic Lunge","timing":"1AP","text":"选择一个位于此特工 2\" 内且可见的敌方特工。若有敌方特工位于这名特工的控制范围内，则您不能选择不处于控制范围内的敌方特工。或者，如果该特工在地下，那么选择一个在己方隧道上的敌方特工。对那名敌方特工造成 D3+2 点伤害，随后那名特工获得一枚己方中毒指示物（如果特工还没有获得一枚中毒指示物的话）。\n此特工可以在地下时执行本行动（本规则的优先度高于常规的「钻地」规则）。","source":{"kind":"rule","ref":"zh:p7"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p7","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"},"plain_status":"pending_gw_source_review"}],"keywords":["蛇虫","大吞噬者","泰伦虫族","毒爪"],"art":"art-ravener-felltalon.jpeg","official_card_image":"card-ravener-felltalon.jpeg","source":{"kind":"rule","ref":"zh:p7"},"fullbody":"fullbody-ravener-felltalon.webp"},{"id":"ravener-tremorscythe","name_zh":"颤镰蛇虫","name_en":"Ravener Tremorscythe","role":"trooper","unique":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"5+","wounds":18},"weapons":[{"id":"pincer-tail","name_zh":"螯尾","name_en":"Pincer tail","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"安静","glossary_id":"KT-WE-020","text":"安静","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]},{"id":"scything-talons-rending-claws","name_zh":"镰爪与撕裂爪","name_en":"Scything talons & rending claws","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[{"term":"撕裂","glossary_id":"KT-WE-016","text":"撕裂","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]}],"abilities":[{"name_zh":"地底伏击","name_en":"Subterranean Ambush","text":"每个转折点限一次，在一名敌方特工执行了一次移动超过 2\"、并在己方隧道的 2\" 内结束移动的行动后，如果此特工在地下，且就绪或尚未在本转折点中反应时，您可以打断那名敌方特工的激活或反应，来使用本规则。\n如使用，激活该特工或使用该特工进行反应（根据情况而定），但在它的激活/反应期间，此特工必须对那名敌方特工射击或近战，直到此特工做了为止（如果做不到，那么此特工的激活/反应取消，视为此规则没有被使用）。在完成此特工的激活或反应后，继续那名敌方特工的激活或反应（若可能）。","source":{"kind":"rule","ref":"zh:p8"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p8","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"},"plain_status":"pending_gw_source_review"},{"name_zh":"超感官猎手","name_en":"Hypersensory Hunter","text":"如果此特工在一次激活或反应期间执行过钻地行动，那么此特工在那次激活或反应期间，可以在拥有隐匿命令时执行冲锋行动。","source":{"kind":"rule","ref":"zh:p8"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p8","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"},"plain_status":"pending_gw_source_review"}],"keywords":["蛇虫","大吞噬者","泰伦虫族","颤镰"],"art":"art-ravener-tremorscythe.jpeg","official_card_image":"card-ravener-tremorscythe.jpeg","source":{"kind":"rule","ref":"zh:p8"},"fullbody":"fullbody-ravener-tremorscythe.webp"},{"id":"ravener-venomspitter","name_zh":"喷毒蛇虫","name_en":"Ravener Venomspitter","role":"trooper","unique":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"5+","wounds":18},"weapons":[{"id":"pincer-tail","name_zh":"螯尾","name_en":"Pincer tail","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"安静","glossary_id":"KT-WE-020","text":"安静","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]},{"id":"venom-bolt","name_zh":"毒镖","name_en":"Venom bolt","kind":"ranged","profiles":[{"label":"爆炸","atk":4,"hit":"3+","dmg":"3/5","range":"8\"","rules":[{"term":"爆炸2\"","glossary_id":"KT-WE-004","text":"爆炸 2\"","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}},{"term":"中毒","glossary_id":"RAV-POISON","text":"中毒*","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]},{"label":"集中","atk":4,"hit":"3+","dmg":"4/5","range":"8\"","rules":[{"term":"穿刺1","glossary_id":"KT-WE-012","text":"穿刺 1","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}},{"term":"中毒","glossary_id":"RAV-POISON","text":"中毒*","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]},{"id":"scything-talons","name_zh":"镰爪","name_en":"Scything talons","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[]}]}],"abilities":[{"name_zh":"膨胀背部囊体","name_en":"Distend Dorsal Sac","timing":"1AP","text":"直到此特工使用其毒镖射击为止、直到此特工再次执行本行动、或者执行了钻地行动为止（以先触发的条件为准），其毒镖的所有武器属性都会拥有「致命 5+」武器规则、攻击属性增加 1 点，并将「范围 8\"」武器规则移除。","source":{"kind":"rule","ref":"zh:p9"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p9","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"},"plain_status":"pending_gw_source_review"}],"keywords":["蛇虫","大吞噬者","泰伦虫族","喷毒"],"art":"art-ravener-venomspitter.jpeg","official_card_image":"card-ravener-venomspitter.jpeg","source":{"kind":"rule","ref":"zh:p9"},"fullbody":"fullbody-ravener-venomspitter.webp"},{"id":"ravener-warrior","name_zh":"蛇虫武士","name_en":"Ravener Warrior","role":"trooper","unique":false,"repeatable":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"5+","wounds":18},"weapons":[{"id":"pincer-tail","name_zh":"螯尾","name_en":"Pincer tail","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"安静","glossary_id":"KT-WE-020","text":"安静","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]},{"id":"scything-talons","name_zh":"镰爪","name_en":"Scything talons","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[]}]}],"abilities":[{"name_zh":"本能行动","name_en":"Instinctive Behaviour","text":"每当此特工对一名受伤的特工，或在当前转折点中曾执行过后撤行动的敌方特工射击、近战或反击时，此特工的所有武器拥有「致命 5+」武器规则。","source":{"kind":"rule","ref":"zh:p10"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p10","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"},"plain_status":"pending_gw_source_review"}],"keywords":["蛇虫","大吞噬者","泰伦虫族","武士"],"art":"art-ravener-warrior.jpeg","official_card_image":"card-ravener-warrior.jpeg","source":{"kind":"rule","ref":"zh:p10"},"fullbody":"fullbody-ravener-warrior.webp"},{"id":"ravener-wrecker","name_zh":"破袭蛇虫","name_en":"Ravener Wrecker","role":"trooper","unique":true,"base_mm":40,"stats":{"apl":3,"move":"7\"","save":"4+","wounds":18},"weapons":[{"id":"bone-mace","name_zh":"坚骨槌","name_en":"Bone mace","kind":"ranged","profiles":[{"atk":4,"hit":"3+","dmg":"3/4","range":"3\"","rules":[{"term":"穿刺1","glossary_id":"KT-WE-012","text":"穿刺 1","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}},{"term":"安静","glossary_id":"KT-WE-020","text":"安静","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]},{"id":"scything-talons-crushing-claws","name_zh":"镰爪与粉碎爪","name_en":"Scything talons & crushing claws","kind":"melee","profiles":[{"atk":5,"hit":"3+","dmg":"4/5","rules":[{"term":"粉碎","glossary_id":"RAV-CRUSH","text":"粉碎*","rule_evidence":{"status":"pending","authority":"gw_core_rule","document":"GW Kill Team Core Book (full text not present in local project)","checked_at":"2026-12-03","note":"ID仅为项目词典候选。英文队伍PDF列出关键词，但不包含其完整核心定义；未取得GW英文核心规则全文，故不显示词条释义。","version":"2026-10-28"}}]}]}],"abilities":[{"name_zh":"加固甲壳","name_en":"Reinforced Carapace","text":"大于等于 4 点的普通或暴击伤害属性对此特工造成的伤害减少 1 点。","source":{"kind":"rule","ref":"zh:p9"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p9","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"},"plain_status":"pending_gw_source_review"}],"keywords":["蛇虫","大吞噬者","泰伦虫族","破袭"],"art":"art-ravener-wrecker.jpeg","official_card_image":"card-ravener-wrecker.jpeg","source":{"kind":"rule","ref":"zh:p9"},"fullbody":"fullbody-ravener-wrecker.webp"}],"faction_rules":[{"id":"aod-burrow","name_zh":"钻地","name_en":"Burrow","timing":"1AP","text":"所有己方蛇虫特工都可执行以下独特行动。\n如果此特工在地下：将此特工部署在您的隧道上的一个可以被放置的位置（此特工不再在地下，可以被部署在敌方特工的控制范围内）。直到那次激活或反应结束，此特工的移动属性减少 2\"。\n或者，作为上述效果的替代，如果此特工在杀戮区内，并且在您的隧道上：将其移出杀戮区，特工现在在地下。\n限制：一名特工不能在携带标识时执行本行动，不能在不位于地下或者不位于己方隧道的情况下执行本行动。","source":{"kind":"rule","ref":"zh:p2"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p2","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"},"plain_status":"pending_gw_source_review"},{"id":"aod-predatory-instinct","name_zh":"掠食本能","name_en":"Predatory Instinct","text":"在每一名己方蛇虫特工的激活期间，该特工可执行两次近战行动。\n无论拥有什么命令，每一名己方蛇虫特工都可进行反应。在反应时：您可以先更改该特工的命令，或者，仅更改特工的命令并不执行行动（若选择后者，该特工依旧视作在该转折点中进行过反应）；在那次反应期间，如果该特工没有执行任务行动，那么特工可以执行一次无消耗的钻地行动。","source":{"kind":"rule","ref":"zh:p3"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p3","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"},"plain_status":"pending_gw_source_review"}],"tactics":[],"ploys":{"strategic":[{"id":"rav-strat-death-from-below","name_zh":"掘地突袭","name_en":"Death From Below","cp":"1CP","text":"每当一个己方蛇虫特工近战时：\n• 如果该特工在那次激活或反应期间，曾经执行过钻地行动，那么其近战武器拥有「平衡」武器规则。\n• 如果该特工在您的隧道上，那么其近战武器拥有「无休」武器规则。","source":{"kind":"rule","ref":"zh:p5"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p5","checked_at":"2026-12-03","note":"本地GW英文快照存在；该条尚未登记逐条英文原句/页码并经二次审核，不能标verified。"},"plain_status":"pending_gw_source_review"},{"id":"rav-strat-whipcord-emergence","name_zh":"极速现身","name_en":"Whipcord Emergence","cp":"1CP","text":"每当一名特工对己方蛇虫特工射击时：\n• 如果该己方特工在该转折点期间，曾经执行过钻地行动，您可以重掷一枚您的防御骰。\n• 如果该特工在您的隧道上，那么您可以重掷任意一个结果的任何防御骰（例如任意结果为 2 的防御骰）。","source":{"kind":"rule","ref":"zh:p5"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p5","checked_at":"2026-12-03","note":"本地GW英文快照存在；该条尚未登记逐条英文原句/页码并经二次审核，不能标verified。"},"plain_status":"pending_gw_source_review"},{"id":"rav-strat-writhe-out-of-sight","name_zh":"钻出视线","name_en":"Writhe Out of Sight","cp":"1CP","text":"选择一名在杀戮区内的己方蛇虫特工。该特工可立即执行一次无消耗的钻地行动。如果该特工位于您隧道的 2\" 内，该特工可立刻执行一次无消耗的后撤或转移行动，然后再立即执行一次无消耗的钻地行动。","source":{"kind":"rule","ref":"zh:p5"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p5","checked_at":"2026-12-03","note":"本地GW英文快照存在；该条尚未登记逐条英文原句/页码并经二次审核，不能标verified。"},"plain_status":"pending_gw_source_review"},{"id":"rav-strat-tunnel-lurkers","name_zh":"隧道潜伏","name_en":"Tunnel Lurkers","cp":"1CP","text":"每当一名己方蛇虫特工在己方隧道上时，只要该特工不位于活跃特工的 2\" 内，该特工拥有掩护。将该掩护视为轻型地形提供的掩护（因此会受对应规则的效果，例如「追踪轻型」和制高点地形）。","source":{"kind":"rule","ref":"zh:p5"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p5","checked_at":"2026-12-03","note":"本地GW英文快照存在；该条尚未登记逐条英文原句/页码并经二次审核，不能标verified。"},"plain_status":"pending_gw_source_review"}],"firefight":[{"id":"rav-ff-slithering-evasion","name_zh":"蛇身闪避","name_en":"Slithering Evasion","cp":"1CP","text":"在一名己方蛇虫特工的激活或反应期间，在其执行一次行动之前或之后，使用本交战计谋。在那次激活或反应期间，那名特工：\n• 执行后撤行动时，可少消耗 1AP。\n• 在敌方特工的控制范围内时，可执行冲锋行动，并且可以在执行冲锋时，移动离开那名敌方特工的控制范围（但是仍需遵守那次移动的常规要求）。","source":{"kind":"rule","ref":"zh:p6"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p6","checked_at":"2026-12-03","note":"本地GW英文快照存在；该条尚未登记逐条英文原句/页码并经二次审核，不能标verified。"},"plain_status":"pending_gw_source_review"},{"id":"rav-ff-subterranean-horror","name_zh":"地下恐惧","name_en":"Subterranean Horror","cp":"1CP","text":"在一名敌方特工执行近战行动时，并将一个在己方隧道上的己方蛇虫特工作为近战对象时，使用本交战计谋。在那次流程的结算攻击骰步骤中，您先结算第一枚攻击骰（即，防御方先结算，而不是攻击方）。","source":{"kind":"rule","ref":"zh:p6"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p6","checked_at":"2026-12-03","note":"本地GW英文快照存在；该条尚未登记逐条英文原句/页码并经二次审核，不能标verified。"},"plain_status":"pending_gw_source_review"},{"id":"rav-ff-burrowing-strike","name_zh":"钻地攻击","name_en":"Burrowing Strike","cp":"1CP","text":"在一名己方蛇虫特工执行钻地行动时，使用本交战计谋。在将那名特工被移出杀戮区之前，或者在那名特工部署到己方隧道上之后，对位于其控制范围内的每一名敌方特工，造成 D3+1 点伤害（分别掷骰）。您不能在战略阶段中使用本计谋，也不能在毒爪特工执行剧毒扑袭行动的激活或反应期间使用本计谋（反之亦然）。","source":{"kind":"rule","ref":"zh:p6"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p6","checked_at":"2026-12-03","note":"本地GW英文快照存在；该条尚未登记逐条英文原句/页码并经二次审核，不能标verified。"},"plain_status":"pending_gw_source_review"},{"id":"rav-ff-death-frenzy","name_zh":"死亡狂暴","name_en":"Death Frenzy","cp":"1CP","text":"在一名己方蛇虫特工被残废时，使用本交战计谋。在将那名特工被移出杀戮区之前，对位于其控制范围内的每一名敌方特工造成 D3 点伤害（分别掷骰）。如果那名己方特工是喷毒特工，并且他受到膨胀背部囊体行动效果的影响，则改为造成 2D3 点伤害。","source":{"kind":"rule","ref":"zh:p6"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p6","checked_at":"2026-12-03","note":"本地GW英文快照存在；该条尚未登记逐条英文原句/页码并经二次审核，不能标verified。"},"plain_status":"pending_gw_source_review"}]},"equipment":{"faction":[{"id":"eq-chromatospore","name_zh":"变色孢子迷彩","name_en":"Chromatospore Camouflage","limit":"被动","text":"每当一名特工对一名己方蛇虫特工射击时，如果您可以保留任何掩护豁免，那么您可以保留额外一个掩护豁免。本效果不能与制高点地形所提供的强化版掩护豁免效果叠加。","source":{"kind":"rule","ref":"zh:p4"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p4","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"}},{"id":"eq-acid-blood","name_zh":"酸血","name_en":"Acid Blood","limit":"被动","text":"每当一名己方蛇虫特工近战或反击时，每当一枚攻击骰对其造成伤害时，掷一枚 D6：每次 5+，对那次流程中的那名敌方特工造成 1 点伤害。","source":{"kind":"rule","ref":"zh:p4"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p4","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"}},{"id":"eq-metamorphic-flesh","name_zh":"畸变血肉","name_en":"Metamorphic Flesh","limit":"每次激活","text":"每当一名己方蛇虫特工被激活时，那名特工回复最多 D3 点失去的耐伤。","source":{"kind":"rule","ref":"zh:p4"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p4","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"}},{"id":"eq-heightened-senses","name_zh":"敏锐感官","name_en":"Heightened Senses","limit":"每场战斗一次","text":"每场战斗限一次，在决定先手权的拼骰后，如果一名己方蛇虫特工在地下，且一名敌方特工位于您隧道的 5\" 内，您可以重掷您的骰子。","source":{"kind":"rule","ref":"zh:p4"},"rule_evidence":{"status":"pending","authority":"gw_team_rule","document":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","version":"2026-10-28","page":"zh:p4","checked_at":"2026-12-03","note":"本机有此版本英文PDF快照；网页/条文尚未生成逐条可回查引文审核记录。"}}],"common":[{"id":"common-ammo","name_zh":"1× 弹药储备","limit":"每场每选项一次"},{"id":"common-razor","name_zh":"1× 铁丝网","limit":"每场每选项一次"},{"id":"common-comms","name_zh":"1× 通讯装置","limit":"每场每选项一次"},{"id":"common-mine","name_zh":"1× 地雷","limit":"每场每选项一次"},{"id":"common-light-cover","name_zh":"2× 轻型掩体","limit":"每场每选项一次"},{"id":"common-heavy-cover","name_zh":"1× 重型掩体","limit":"每场每选项一次"},{"id":"common-ladder","name_zh":"2× 爬梯","limit":"每场每选项一次"},{"id":"common-movable","name_zh":"1× 可移动掩体","limit":"每场每选项一次"},{"id":"common-grenade-smoke","name_zh":"功能型手雷：2 枚烟雾","limit":"每场每选项一次"},{"id":"common-grenade-shock","name_zh":"功能型手雷：2 枚震荡","limit":"每场每选项一次"},{"id":"common-grenade-mixed","name_zh":"功能型手雷：1 枚烟雾 + 1 枚震荡","limit":"每场每选项一次"},{"id":"common-frag","name_zh":"爆破型手雷：2 枚破片","limit":"每场每选项一次"},{"id":"common-krak","name_zh":"爆破型手雷：2 枚穿甲","limit":"每场每选项一次"},{"id":"common-frag-krak","name_zh":"爆破型手雷：1 枚破片 + 1 枚穿甲","limit":"每场每选项一次"},{"id":"common-demo","name_zh":"破拆炸药","limit":"每场每选项一次"}]},"errata":[{"version":"V11.1","kind":"update","text":"耐伤属性改为：蛇虫王虫 19；毒爪 / 颤镰 / 喷毒 / 破袭 / 武士均为 18。","affected":["ravener-prime","ravener-felltalon","ravener-tremorscythe","ravener-venomspitter","ravener-wrecker","ravener-warrior"],"source":{"kind":"update","ref":"zh:p7-p10"}},{"version":"V11.2","kind":"official_faq","text":"勘误：GWC「镰爪与撕裂爪」武器遗漏「撕裂」武器规则。","affected":["ravener-tremorscythe","ravener-prime"],"source":{"kind":"official_faq","ref":"zh:p8"}},{"version":"V1.5","kind":"update","text":"钻地：增加了行动的限制（不能携带标识时执行；必须位于地下或己方隧道上）。","affected":["aod-burrow"],"source":{"kind":"update","ref":"zh:p2"}},{"version":"V1.5","kind":"official_faq","text":"FAQ：在结算植入战术行动的第二胜利点规则时，位于地下的蛇虫特工算作「位于杀戮区中」。其他战术行动（例如监视）依旧要求这些特工位于杀戮区内。","affected":["aod-burrow"],"source":{"kind":"official_faq","ref":"zh:p2"}},{"version":"WCW","kind":"update","text":"隧道：删除了「（在杀戮区：绞架暗渊中，这个距离可以穿过墙壁地形进行测量）」。","affected":["RAV-TUNNEL"],"source":{"kind":"update","ref":"zh:p2"}},{"version":"V1.5","kind":"update","text":"颤镰：增加了「撕裂」武器规则。","affected":["ravener-tremorscythe"],"source":{"kind":"update","ref":"zh:p8"}},{"version":"V1.5","kind":"update","text":"喷毒：膨胀背部囊体增加了生效条件（用毒镖射击 / 再次执行本行动 / 执行钻地行动，先触发者为准）。","affected":["ravener-venomspitter"],"source":{"kind":"update","ref":"zh:p9"}},{"version":"V11.1","kind":"update","text":"极速现身：第二点修改（重掷任意一个结果的任何防御骰）。","affected":["rav-strat-whipcord-emergence"],"source":{"kind":"update","ref":"zh:p5"}},{"version":"1.4","kind":"update","text":"蛇身闪避：增加了时机的说明。","affected":["rav-ff-slithering-evasion"],"source":{"kind":"update","ref":"zh:p6"}},{"version":"校注","kind":"translator_note","text":"隧道：GWC 把「完全位于己方降落区」错译为「杀戮区」；0 号标识需要紧贴己方部署区边缘地面上，不包含两侧。另：隧道标记本体也属于隧道，GWC 翻译遗漏。","affected":["RAV-TUNNEL"],"source":{"kind":"translator_note","ref":"zh:p2"}},{"version":"校注","kind":"translator_note","text":"毒爪·剧毒扑袭：GWC 错译，选择特工是「或者」，不是「除此之外」；此外，若有敌方特工位于控制范围内，则只能选择控制范围内的敌方特工作为目标。","affected":["ravener-felltalon"],"source":{"kind":"translator_note","ref":"zh:p7"}},{"version":"校注","kind":"translator_note","text":"变色孢子迷彩：GWC 错译，把「可以保留」翻成了「保留了」。","affected":["eq-chromatospore"],"source":{"kind":"translator_note","ref":"zh:p4"}},{"version":"校注","kind":"translator_note","text":"敏锐感官：此处指的是重投拼骰的骰子。","affected":["eq-heightened-senses"],"source":{"kind":"translator_note","ref":"zh:p4"}},{"version":"页注","kind":"translator_note","text":"计谋 CP：汉化版正文未标注计谋费用，本页按总规「计谋通常消耗 1CP」显示；实战以任务包/官方 App 为准。","affected":["rav-strat-death-from-below","rav-ff-slithering-evasion"],"source":{"kind":"translator_note","ref":"KT-CORE-081"}}],"sources":{"zh":{"file":"蛇虫 官中修订版 v11.2.pdf","pdf_pages":11,"version":"v11.2（2026-09-23 勘误 / 2026-08-26 更新）"},"en":{"file":"eng_28-10_kill_team_team_rules_raveners-h8bosc0ksi-2kdh46uw2b.pdf","pdf_pages":15,"version":"2026-10-28","authority":"gw_team_rule","checked_at":"2026-12-03","note":"本机已读取的GW官方英文PDF快照；不代表2026-12-01之后官网/APP未有更新。请发布前核对当前GW下载页。","sha256":"7f98dde609ba0ab3600f4863b6345327ea7e4bef84adaad7c3050a64b336fa32","status":"local_gw_snapshot_read","page_count":15,"checked_urls":["https://www.warhammer-community.com/en-gb/downloads/kill-team/"],"live_current_verified":false,"manifest_sha256":"7f98dde609ba0ab3600f4863b6345327ea7e4bef84adaad7c3050a64b336fa32","manifest_version_excerpt":"","manifest_page_count":15},"core_rules":{"file":"中文AI精校KT总规纯文字版本.md","version":"v0.1 核验草案（2026-10-15）"},"app_shots":[],"extracted_at":"2026-12-03","extractor":"tools/extract_team.py + AI 人工校对"},"features":{"equipment":{"slots":4,"pool":["faction","common"],"note":"专属与通用装备合计选择，同一选项每局限选一次；额度按任务包（Approved Ops 2025 为 4 项）。"},"modules":["rav-tunnel"]}};
 window.GLOSSARY = [{"id":"KT-WE-002","term_zh":"精准","term_en":"Accurate","aliases":["精准1","精准2","精准x","Accurate"],"category":"weapon_rule","short":"可不掷最多x枚攻击骰，直接作为普通成功保留。","full":"可不掷其中最多x枚攻击骰，直接作为普通成功保留。武器有多个精准x时，可改为把它们视作一个精准2。\n\nFAQ：掷骰前自动保留的成功（如精准、掩护豁免）不能重掷，也没有骰面数值。","source":{"kind":"rule","ref":"总规 KT-WE-002 / zh:p91,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-003","term_zh":"平衡","term_en":"Balanced","aliases":["Balanced"],"category":"weapon_rule","short":"可重掷自己的一枚攻击骰。","full":"可重掷自己的一枚攻击骰。不能因此重掷同一枚已重掷的骰。","source":{"kind":"rule","ref":"总规 KT-WE-003 / zh:p91,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-004","term_zh":"爆炸","term_en":"Blast","aliases":["爆炸1\"","爆炸2\"","爆炸3\"","Blast"],"category":"weapon_rule","short":"主要目标x\"内且对主要目标可见的其他特工均受额外射击（含己方）。","full":"正常选择的目标为主要目标。先射击主要目标，再以自选顺序射击每一个次要目标，每次独立掷骰。主要目标x\"内且对主要目标可见的其他特工均为次要目标。这些特工均为有效目标，无论是否隐匿。次要目标包含己方特工。\n\n次要目标的掩护及遮挡沿用主要目标判定：主要目标有则有、没有则没有。","source":{"kind":"rule","ref":"总规 KT-WE-004 / zh:p91-92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-005","term_zh":"残暴","term_en":"Brutal","aliases":["Brutal"],"category":"weapon_rule","short":"对手只能用关键成功格挡。","full":"对手只能用关键成功格挡。","source":{"kind":"rule","ref":"总规 KT-WE-005 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-006","term_zh":"无休","term_en":"Ceaseless","aliases":["Ceaseless"],"category":"weapon_rule","short":"选一个骰面值，可重掷任意数量该结果的攻击骰。","full":"选择一个掷骰结果数值，可重掷任意数量具有该结果的自己的攻击骰；例如选择2，可重掷结果为2的攻击骰，而无需把所有2都重掷。不能选择多个不同数值。","source":{"kind":"rule","ref":"总规 KT-WE-006 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-007","term_zh":"毁灭","term_en":"Devastating","aliases":["毁灭1","毁灭2","毁灭3","毁灭4","毁灭x","Devastating"],"category":"weapon_rule","short":"每保留一个关键成功，立即对目标造成x点额外伤害。","full":"每保留一个关键成功，立即对本武器目标造成x点伤害。若规则含距离（如1\"毁灭x），则目标及其距离内、对目标可见的每名其他特工均受x点伤害，包括己方特工。造成毁灭伤害不舍弃该关键成功。","source":{"kind":"rule","ref":"总规 KT-WE-007 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-008","term_zh":"重型","term_en":"Heavy","aliases":["Heavy","重型（仅限冲刺）","重型（仅限转移）"],"category":"weapon_rule","short":"同一激活/反应内移动过就不能用，用过就不能再移动。","full":"特工在同一激活或反应中已经移动，就不能使用此武器；已经使用此武器，也不能在该激活或反应中再移动。重型（仅限x）中x为移动行动时，只允许进行该种移动。此规则不阻止执行戒备行动。","source":{"kind":"rule","ref":"总规 KT-WE-008 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-009","term_zh":"过热","term_en":"Hot","aliases":["Hot"],"category":"weapon_rule","short":"使用后掷D6，低于命中属性数值则受到骰值×2的伤害。","full":"特工使用本武器后掷1枚D6。结果小于本武器命中属性的数值时，该特工受到等于掷骰结果×2的伤害。若一次行动多次使用该武器（如爆炸），只进行一次过热D6掷骰。","source":{"kind":"rule","ref":"总规 KT-WE-009 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-010","term_zh":"致命","term_en":"Lethal","aliases":["致命5+","致命4+","致命3+","Lethal"],"category":"weapon_rule","short":"骰面数值≥x的成功视为关键成功（如致命5+）。","full":"数值大于或等于x的成功是关键成功，例如致命5+。仍须先是成功，不能使未达到命中要求的骰仅因满足x就成为成功。","source":{"kind":"rule","ref":"总规 KT-WE-010 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-011","term_zh":"有限","term_en":"Limited","aliases":["有限1","有限2","有限x","Limited"],"category":"weapon_rule","short":"战斗中该特工只能使用此武器x次，之后不再拥有。","full":"某特工在战斗中使用本武器x次后，不再拥有该武器。一次行动中因爆炸等多次使用，计一次。","source":{"kind":"rule","ref":"总规 KT-WE-011 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-012","term_zh":"穿刺","term_en":"Piercing","aliases":["穿刺1","穿刺2","穿刺3","关键穿刺1","关键穿刺2","Piercing","Piercing Crits"],"category":"weapon_rule","short":"防御方拿取的防御骰减少x枚。关键穿刺x仅在攻击方有关键成功时生效。","full":"防御方拿取的防御骰减少x枚。关键穿刺x仅在攻击方保留任何关键成功时生效。掩护豁免从实际拿取的防御骰中保留。","source":{"kind":"rule","ref":"总规 KT-WE-012 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-013","term_zh":"重击","term_en":"Punishing","aliases":["Punishing"],"category":"weapon_rule","short":"若保留任何关键成功，可将一次失败作为普通成功保留。","full":"若保留任何关键成功，可将一次失败作为普通成功保留，而非舍弃。严重制造的关键成功不触发重击。","source":{"kind":"rule","ref":"总规 KT-WE-013 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-014","term_zh":"范围","term_en":"Range","aliases":["Range x"],"category":"weapon_rule","short":"仅活跃特工x\"内的特工可成为有效目标。","full":"仅活跃特工x\"内的特工可成为有效目标，例如范围9\"。","source":{"kind":"rule","ref":"总规 KT-WE-014 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-015","term_zh":"毫不留情","term_en":"Relentless","aliases":["Relentless"],"category":"weapon_rule","short":"可重掷任意数量自己的攻击骰（同一枚骰不能重掷两次）。","full":"可重掷任意数量自己的攻击骰。仍不得将同一枚骰重掷超过一次。","source":{"kind":"rule","ref":"总规 KT-WE-015 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-016","term_zh":"撕裂","term_en":"Rending","aliases":["Rending"],"category":"weapon_rule","short":"若保留任何关键成功，可将一次普通成功改为关键成功保留。","full":"若保留任何关键成功，可将一次普通成功改为关键成功保留。此处不能把已由精准保留的普通成功再次保留。严重带来的关键成功不能触发撕裂。","source":{"kind":"rule","ref":"总规 KT-WE-016 / zh:p92,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-017","term_zh":"集中","term_en":"Saturate","aliases":["Saturate"],"category":"weapon_rule","short":"防御方不能保留掩护豁免。","full":"防御方不能保留掩护豁免。不能把它改为目标没有掩护或因此必定是有效目标。","source":{"kind":"rule","ref":"总规 KT-WE-017 / zh:p93,p96"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-017B","term_zh":"追踪轻型","term_en":"Seek Light","aliases":["Seek Light","追踪","Seek"],"category":"weapon_rule","short":"选择有效目标时，特工不能从轻型地形获得掩护。","full":"仅在选择有效目标时，特工不能从轻型地形获得掩护（追踪轻型）。这可以令原本受轻型掩护的可见特工成为有效目标，但不会移除其掩护豁免。","source":{"kind":"rule","ref":"总规 KT-WE-017 / zh:p93,p96"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-018","term_zh":"严重","term_en":"Severe","aliases":["Severe"],"category":"weapon_rule","short":"未保留任何关键成功时，可将一次普通成功改为关键成功。","full":"未保留任何关键成功时，可将自己一次普通成功改为关键成功。毁灭及关键穿刺仍生效，但重击和撕裂不生效。严重明确允许改变已保留骰。","source":{"kind":"rule","ref":"总规 KT-WE-018 / zh:p93,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-019","term_zh":"震荡","term_en":"Shock","aliases":["Shock"],"category":"weapon_rule","short":"每次结算流程中，第一次用关键成功出击时，舍弃对手一枚未结算的普通成功。","full":"每次结算流程中，第一次用关键成功出击时，舍弃对手一枚未结算普通成功；若没有普通成功，则舍弃一枚未结算关键成功。必须是出击，不能以关键成功格挡触发。","source":{"kind":"rule","ref":"总规 KT-WE-019 / zh:p93,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-020","term_zh":"安静","term_en":"Silent","aliases":["Silent"],"category":"weapon_rule","short":"持隐匿命令时仍可用该武器执行射击行动。","full":"特工拥有隐匿命令时仍可用该武器执行射击行动。只豁免命令条件，不自动免除控制范围、AP、目标或行动次数条件。","source":{"kind":"rule","ref":"总规 KT-WE-020 / zh:p93,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-021","term_zh":"晕眩","term_en":"Stun","aliases":["Stun"],"category":"weapon_rule","short":"若保留任何关键成功，目标APL减少1，持续至其下一次激活结束。","full":"若保留任何关键成功，令本武器所针对特工的APL减少1，持续至该目标下一次激活结束。","source":{"kind":"rule","ref":"总规 KT-WE-021 / zh:p93,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-WE-022","term_zh":"洪流","term_en":"Torrent","aliases":["洪流1\"","洪流2\"","洪流3\"","Torrent"],"category":"weapon_rule","short":"可额外选择主要目标x\"内的其他有效目标（不能在己方控制范围内），分别射击。","full":"正常选择一个有效目标为主要目标，再选择任意数量其他有效目标为次要目标；次要目标须在主要目标x\"内，且不在己方特工控制范围内。用该武器对所有这些目标射击，结算顺序自选，每个目标分别掷骰。","source":{"kind":"rule","ref":"总规 KT-WE-022 / zh:p93,p95"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-078","term_zh":"掩护","term_en":"Cover","aliases":["掩体","有掩护"],"category":"concept","short":"自己控制范围里有挡视线的地形 = 有掩护，防御时能多留一个掩护豁免。","full":"相对于另一名特工判断时，目标若有造成阻碍的地形位于自身控制范围内，即有掩护；若目标位于该另一特工 2 英寸内，则不能有掩护。通常隐匿且有掩护的目标不可选；交战且有掩护的目标可被选并可用掩护豁免。","source":{"kind":"rule","ref":"KT-CORE-078"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-080","term_zh":"有效目标","term_en":"Valid target","aliases":["可选目标"],"category":"concept","short":"能被打的目标：交战且可见，或隐匿但可见且没有掩护。","full":"有效目标通常要求：交战且可见，或隐匿且可见而无掩护。其他引用“有效目标”的规则也可能使用该定义，但还要读取该规则额外条件。不得把“看得见”直接当作已通过全部选目标检查。","source":{"kind":"rule","ref":"KT-CORE-080"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-079","term_zh":"遮挡","term_en":"Obscured","aliases":["被遮挡"],"category":"concept","short":"被重型地形挡住：攻击方得舍弃一个成功，关键成功只能当普通成功留。","full":"目标受到重型地形阻碍时被遮挡，但位于射击者或目标任一方 1 英寸内的阻碍重型部分不产生该遮挡。遮挡的射击效果是舍弃一个成功，以及将关键成功作为普通成功保留且不能改回关键成功。它不等于目标不可见，也不直接等于目标不是有效目标。","source":{"kind":"rule","ref":"KT-CORE-079"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-023","term_zh":"转移","term_en":"Reposition","aliases":["Reposition"],"category":"action","short":"1AP。正常移动，最多走移动属性的距离，通常不能进敌方控制范围。","full":"条件：特工不在敌方特工控制范围内；同一次激活中未执行后撤或冲锋。效果：将特工移动至可放置的位置，总移动上限为其移动属性。路线通常不得进入或经过敌方控制范围。","source":{"kind":"rule","ref":"KT-CORE-023"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-024","term_zh":"冲刺","term_en":"Dash","aliases":["Dash"],"category":"action","short":"1AP。只走 3\" 以内的小移动，不能攀爬。","full":"条件：特工不在敌方控制范围内；同一次激活中未冲锋。效果：按转移移动规则，但用最多 3 英寸替代移动属性上限。不能攀爬；可以跳落或跳跃，仍须满足全部条件。","source":{"kind":"rule","ref":"KT-CORE-024"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-025","term_zh":"后撤","term_en":"Fall Back","aliases":["Fall Back"],"category":"action","short":"2AP。从敌方控制范围里脱身，结束位置不能在敌方控制范围内。","full":"条件：须有敌方特工位于该特工控制范围内；同一次激活中未执行转移或冲锋。效果：按转移规则移动，但可在敌方控制范围内移动；结束时不能在敌方控制范围内。","source":{"kind":"rule","ref":"KT-CORE-025"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-026","term_zh":"冲锋","term_en":"Charge","aliases":["Charge"],"category":"action","short":"1AP。移动属性 +2\"，但必须在敌方控制范围内结束；隐匿命令不能冲。","full":"条件：不能持隐匿命令；不能已处于敌方控制范围内；同一次激活中未执行转移、冲刺或后撤。效果：按转移移动规则，移动上限额外增加 2 英寸。可在敌方控制范围内移动，但必须在敌方控制范围内结束。","source":{"kind":"rule","ref":"KT-CORE-026"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-028","term_zh":"拾取标识","term_en":"Pick Up Marker","aliases":["拾取"],"category":"action","short":"1AP。把能拾取的标识抱起来；不能在敌方控制范围内，也不能已携带标识。","full":"条件：所选标识须被相关规则允许拾取，且由活跃特工控制；特工不能在敌方控制范围内，且不能已经携带一个标识。效果：移除该标识，改为由该特工携带。","source":{"kind":"rule","ref":"KT-CORE-028"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-081","term_zh":"计谋费用","term_en":"CP cost","aliases":["1CP"],"category":"concept","short":"计谋通常 1CP；每个转折点同一个计谋只能用一次（指挥重掷例外）。","full":"计谋通常消耗 1CP，除非明确另定。每位玩家每转折点同一个计谋至多使用一次，“指挥重掷”例外。战略计谋属于战略计划，在战略阶段计划步骤使用；交战计谋在交战阶段按其自身触发文字使用。","source":{"kind":"rule","ref":"KT-CORE-081"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-031","term_zh":"射击","term_en":"Shoot","aliases":["Shoot"],"category":"action","short":"1AP。不能持隐匿命令、不能身处敌方控制范围内（除非有例外）。","full":"条件：不能持隐匿命令；不能处于敌方控制范围内，除非有明确例外。按选择武器、选择有效目标、掷攻击骰等六步执行；武器规则可能使一次行动包含多个射击序列。","source":{"kind":"rule","ref":"KT-CORE-031"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"KT-CORE-033","term_zh":"隐藏/交战命令","term_en":"Conceal / Engage","aliases":["隐匿命令","交战命令","命令"],"category":"concept","short":"隐匿＝躲（要可见且无掩护才能被打）；交战＝打（可见即可被选）。","full":"目标持交战命令：须对射击者可见。目标持隐匿命令：须对射击者可见且没有掩护；制高点等规则可能改变本项。两特工相距 2 英寸内时，目标不能拥有相对于射击者的掩护。","source":{"kind":"rule","ref":"KT-CORE-033"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"RAV-BURROW","term_zh":"钻地","term_en":"Burrow","aliases":["Burrow","钻地行动"],"category":"faction_action","short":"1AP 独特行动。藏到地下，或从地下回到隧道上（回来时移动 -2\"）。","full":"如果此特工在地下：将此特工部署在您的隧道上的一个可以被放置的位置（此特工不再在地下，可以被部署在敌方特工的控制范围内）。直到那次激活或反应结束，此特工的移动属性减少 2\"。\n或者，如果此特工在杀戮区内，并且在您的隧道上：将其移出杀戮区，特工现在在地下。\n限制：一名特工不能在携带标识时执行本行动，不能在不位于地下或者不位于己方隧道的情况下执行本行动。","source":{"kind":"rule","ref":"zh:p2"},"rule_evidence":{"status":"pending","authority":"translated_reference","checked_at":"2026-12-03","note":"本队摘要未附GW英文原文定位，待逐条核证。"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"RAV-TUNNEL","term_zh":"隧道","term_en":"Tunnel","aliases":["TUNNEL","隧道标识"],"category":"faction_concept","short":"0–4 号隧道标识之间的区域就是你的隧道；钻地、伏击、计谋全都依赖它。","full":"在部署特工步骤结束时，将一个编号为“0”的己方隧道标识放在杀戮区地面上、完全位于己方降落区内、且与己方杀戮区边缘接触。在前四个转折点中，作为一个战略计划，您可以将下一个标号的隧道标识放在杀戮区地面上、完全位于上一个隧道标识 5\" 内的位置（0、1、2、3、4）。放置五个后不能再放。\n您的隧道标记，以及您的隧道标识之间的区域，按数字排序构成您的隧道。","source":{"kind":"rule","ref":"zh:p2"},"rule_evidence":{"status":"pending","authority":"translated_reference","checked_at":"2026-12-03","note":"本队摘要未附GW英文原文定位，待逐条核证。"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"RAV-UNDERGROUND","term_zh":"地下","term_en":"Underground","aliases":["在地下"],"category":"faction_concept","short":"部署在地下的特工不在杀戮区里：只能钻地，但可以照常激活和反应；战斗结束会被残废。","full":"在战斗开始前部署时，您的前两名特工必须照常部署；此外的其他己方蛇虫特工可部署在地下（放在一边而不是杀戮区中）。在地下时只能执行钻地行动。在战斗结束时，每一名在地下的己方蛇虫特工会被残废。","source":{"kind":"rule","ref":"zh:p2"},"rule_evidence":{"status":"pending","authority":"translated_reference","checked_at":"2026-12-03","note":"本队摘要未附GW英文原文定位，待逐条核证。"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"RAV-POISON","term_zh":"中毒","term_en":"Poison","aliases":["中毒指示物"],"category":"faction_weapon_rule","short":"带*的武器：用关键成功造成伤害后给目标上毒；中毒者每次激活先吃 D3 伤害。","full":"在结算攻击骰步骤中，如果您用任何关键成功造成了伤害，那么本武器的目标特工获得一枚己方中毒指示物（如果特工还没有获得一枚中毒指示物的话）。每当一名拥有己方中毒指示物的特工被激活时，对其造成 D3 点伤害。","source":{"kind":"rule","ref":"zh:p7"},"rule_evidence":{"status":"pending","authority":"translated_reference","checked_at":"2026-12-03","note":"本队摘要未附GW英文原文定位，待逐条核证。"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"RAV-CRUSH","term_zh":"粉碎","term_en":"Crush","aliases":["Crush"],"category":"faction_weapon_rule","short":"出击时拼骰：目标耐伤≤9 时你 +1；赢了按双方结果差值追加伤害（最多 3）。","full":"每当您出击时，您与您的对手拼骰。如果该武器攻击对象的耐伤属性小于等于 9 点，那么您的掷骰结果增加 1 点。如果您拼骰获胜，那么对那名敌方特工造成双方拼骰结果数值差值的额外伤害（最多额外造成 3 点伤害）。","source":{"kind":"rule","ref":"zh:p9"},"rule_evidence":{"status":"pending","authority":"translated_reference","checked_at":"2026-12-03","note":"本队摘要未附GW英文原文定位，待逐条核证。"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"},{"id":"RAV-PREDATORY","term_zh":"掠食本能","term_en":"Predatory Instinct","aliases":["两次近战"],"category":"faction_rule","short":"每次激活可以近战两次；任何命令都能反应；反应时可先改命令再（不）行动。","full":"在每一名己方蛇虫特工的激活期间，该特工可执行两次近战行动。\n无论拥有什么命令，每一名己方蛇虫特工都可进行反应。在反应时：您可以先更改该特工的命令，或者，仅更改特工的命令并不执行行动（若选择后者，该特工依旧视作在该转折点中进行过反应）；在那次反应期间，如果该特工没有执行任务行动，那么特工可以执行一次无消耗的钻地行动。","source":{"kind":"rule","ref":"zh:p3"},"rule_evidence":{"status":"pending","authority":"translated_reference","checked_at":"2026-12-03","note":"本队摘要未附GW英文原文定位，待逐条核证。"},"evidence_status":"pending_official_source_review","evidence_note":"旧词条没有可机器核验的 GW 英文文件/版本/页码记录，不能宣称已由GW原文核证。"}];
@@ -1427,7 +1548,150 @@ window.MISSIONS = {"pack":"认证行动任务包 2025","pack_en":"Approved Ops 2
       try { localStorage.setItem(FONT_KEY, next); } catch (e) {}
     });
     var pb = $("#print-deck");
-    if (pb) pb.addEventListener("click", function () { window.print(); });
+    if (pb) pb.addEventListener("click", openPrintMenu);
+  }
+
+  /* ── 打印：板块自选（像官方模板那样全都可选）─────────────────────────
+     旧版打印 CSS 直接把"非特工板块"全部 display:none，所以只能出数据卡。
+     现在改成：打印前给未勾选的 <section> 加 .print-skip，由 @media print 隐藏。
+     Ctrl+P 同样生效（beforeprint 里重新套一次过滤）。 */
+  var PRINT_KEY = "kt-print-sections";
+  var printPick = {};
+
+  function printSections() { return allSections(); }
+
+  function loadPrintPick() {
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(PRINT_KEY) || "null"); } catch (e) {}
+    if (!p || typeof p !== "object") p = {};
+    printSections().forEach(function (s) {
+      if (typeof p[s.id] !== "boolean") p[s.id] = true;   // 默认全选
+    });
+    return p;
+  }
+  function savePrintPick() {
+    try { localStorage.setItem(PRINT_KEY, JSON.stringify(printPick)); } catch (e) {}
+  }
+
+  function renderPrintOpts() {
+    var box = $("#print-opts");
+    if (!box) return;
+    box.innerHTML = printSections().map(function (s) {
+      return '<label class="print-opt"><input type="checkbox" data-print-sec="' + esc(s.id) + '"' +
+        (printPick[s.id] ? " checked" : "") + "><span>" + esc(s.zh) +
+        '<em>' + esc(s.en) + "</em></span></label>";
+    }).join("");
+    Array.prototype.forEach.call(box.querySelectorAll("[data-print-sec]"), function (cb) {
+      cb.addEventListener("change", function () {
+        printPick[cb.getAttribute("data-print-sec")] = cb.checked;
+        savePrintPick();
+      });
+    });
+  }
+
+  function openPrintMenu() {
+    printPick = loadPrintPick();
+    renderPrintOpts();
+    var m = $("#print-menu");
+    if (m) m.hidden = false;
+  }
+  function closePrintMenu() {
+    var m = $("#print-menu");
+    if (m) m.hidden = true;
+  }
+
+  function applyPrintFilter() {
+    var firstMarked = false;
+    printSections().forEach(function (s) {
+      var el = document.getElementById(s.id);
+      if (!el) return;
+      var on = printPick[s.id] !== false;
+      el.classList.toggle("print-skip", !on);
+      // 第一块可见板块紧接打印页眉，不要另起一页（否则开头会多一张空白）
+      el.classList.toggle("print-first", on && !firstMarked);
+      if (on) firstMarked = true;
+    });
+  }
+  function clearPrintFilter() {
+    printSections().forEach(function (s) {
+      var el = document.getElementById(s.id);
+      if (el) el.classList.remove("print-skip", "print-first");
+    });
+  }
+
+  // 打印前把折叠内容全部展开（CSS 无法强制打开 <details>），打印后还原
+  var printOpenedDetails = [];
+  function openAllDetailsForPrint() {
+    printOpenedDetails = [];
+    Array.prototype.forEach.call(document.querySelectorAll("details:not([open])"), function (d) {
+      d.open = true;
+      printOpenedDetails.push(d);
+    });
+  }
+  function restoreDetailsAfterPrint() {
+    printOpenedDetails.forEach(function (d) { d.open = false; });
+    printOpenedDetails = [];
+  }
+
+  function buildPrintHead() {
+    var head = $("#print-head");
+    if (!head) return;
+    var m = TEAM.meta || {};
+    var picked = printSections()
+      .filter(function (s) { return printPick[s.id] !== false; })
+      .map(function (s) { return s.zh; }).join(" · ");
+    var ver = (m.version_zh || {}).label || "";
+    var gw = (m.version_en || {}).updated || "";
+    head.innerHTML =
+      '<div class="ph-main">' +
+        '<div class="ph-name">' + esc(m.name_zh || "") +
+          (m.name_en ? '<span class="en">' + esc(m.name_en) + "</span>" : "") + "</div>" +
+        '<div class="ph-meta">' +
+          ((m.prototype || []).length ? esc(m.prototype.join(" · ")) + "　" : "") +
+          (ver ? "汉化 " + esc(ver) : "") +
+          (gw ? "　GW " + esc(gw) : "") +
+        "</div>" +
+      "</div>" +
+      '<div class="ph-sub">打印内容：' + esc(picked || "（未选板块）") + "</div>" +
+      '<div class="ph-note">非官方玩家自建工具 · 仅供个人对局查阅 · 规则以官方最新文件为准</div>';
+  }
+
+  function goPrint() {
+    closePrintMenu();
+    buildPrintHead();
+    openAllDetailsForPrint();
+    applyPrintFilter();
+    window.print();
+  }
+
+  function bindPrint() {
+    printPick = loadPrintPick();
+    var m = $("#print-menu");
+    if (m) m.addEventListener("click", function (ev) { if (ev.target.id === "print-menu") closePrintMenu(); });
+    var go = $("#print-go");
+    if (go) go.addEventListener("click", goPrint);
+    var cancel = $("#print-cancel");
+    if (cancel) cancel.addEventListener("click", closePrintMenu);
+    var all = $("#print-all");
+    if (all) all.addEventListener("click", function () {
+      printSections().forEach(function (s) { printPick[s.id] = true; });
+      savePrintPick(); renderPrintOpts();
+    });
+    var none = $("#print-none");
+    if (none) none.addEventListener("click", function () {
+      printSections().forEach(function (s) { printPick[s.id] = false; });
+      savePrintPick(); renderPrintOpts();
+    });
+    // 浏览器自带打印（Ctrl+P）也按当前勾选执行
+    window.addEventListener("beforeprint", function () {
+      buildPrintHead();
+      openAllDetailsForPrint();
+      applyPrintFilter();
+    });
+    window.addEventListener("afterprint", function () {
+      clearPrintFilter();
+      restoreDetailsAfterPrint();
+    });
   }
 
   /* ── 队伍特色模块 ───────────────────────────────────────────────────── */
@@ -1847,7 +2111,7 @@ window.MISSIONS = {"pack":"认证行动任务包 2025","pack_en":"Approved Ops 2
     box.hidden = false;
   }
   function closeOverlay() {
-    ["#lightbox", "#search"].forEach(function (s) { var el = $(s); if (el) el.hidden = true; });
+    ["#lightbox", "#search", "#print-menu"].forEach(function (s) { var el = $(s); if (el) el.hidden = true; });
   }
 
   var INDEX = [];
@@ -2072,6 +2336,7 @@ window.MISSIONS = {"pack":"认证行动任务包 2025","pack_en":"Approved Ops 2
     bindChrome();
     bindRoster();
     bindTips();
+    bindPrint();
     buildIndex();
     loadRoster();
     refreshRoster();
