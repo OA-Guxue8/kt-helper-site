@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="《人工汉化小队规则大全》与《杀戮小队 三版 官中修订版 v12.0》人工汉化 PDF 的美化阅读版：正文逐字取自 PDF，非官方。">
+<meta name="description" content="《人工汉化小队规则大全》人工汉化 PDF 的美化阅读版：正文逐字取自 PDF，非官方。">
 <meta name="generator" content="kt-helper v2（非官方阅读版）">
 <title>杀戮小队 人工汉化规则大全｜人工汉化规则美化阅读版</title>
 <script>try{var t=localStorage.getItem("kt2:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var f=localStorage.getItem("kt2:font");if(f==="sm"||f==="lg")document.documentElement.setAttribute("data-font",f);}catch(e){}</script>
 <style>
 /* ==========================================================================
    kt-helper v2 · 人工汉化规则美化阅读版
-   单文件站样式：队伍页 / 核心规则页 / 总目录通用
+   单文件站样式：队伍页 / 总目录通用；含 A4 纵向/横向打印排版
    ========================================================================== */
 
 /* ---------- 主题变量（浅色默认） ---------- */
@@ -44,6 +44,7 @@
   --orange:#b05a1e;
   --ref-bg:#f2ecdd;
   --ref-line:#c8a558;
+  --ref-red:#b42318;
   --shadow:0 10px 30px rgba(64,48,20,.09);
   --shadow-sm:0 2px 10px rgba(64,48,20,.07);
   --radius:18px;
@@ -79,6 +80,7 @@
   --orange:#e9a066;
   --ref-bg:#282419;
   --ref-line:#a9873f;
+  --ref-red:#e88374;
   --shadow:0 10px 30px rgba(0,0,0,.4);
   --shadow-sm:0 2px 10px rgba(0,0,0,.35);
 }
@@ -111,6 +113,7 @@
     --orange:#e9a066;
     --ref-bg:#282419;
     --ref-line:#a9873f;
+    --ref-red:#e88374;
     --shadow:0 10px 30px rgba(0,0,0,.4);
     --shadow-sm:0 2px 10px rgba(0,0,0,.35);
   }
@@ -200,9 +203,8 @@ main{padding:1.8rem 0 3rem;min-height:60vh}
 .sec-head{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;padding-bottom:.55rem;border-bottom:2px solid var(--line-2)}
 .sec-num{font-family:var(--font-mono);font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.1em;border:1px solid var(--line-2);border-radius:999px;padding:.06rem .5rem;line-height:1.7}
 .sec-head h2{margin:0;font-size:1.42rem;letter-spacing:-.01em;font-weight:800}
-.sec-title-en{margin-left:auto;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
 .sec-note{color:var(--ink-3);font-size:.8rem;margin:-.5rem 0 1rem}
-@media (max-width:680px){.sec{margin-bottom:2.1rem}.sec-head h2{font-size:1.22rem}.sec-title-en{display:none}}
+@media (max-width:680px){.sec{margin-bottom:2.1rem}.sec-head h2{font-size:1.22rem}}
 
 /* 卡片 */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
@@ -238,7 +240,12 @@ details.cover-fold[open]>summary::after{transform:rotate(180deg)}
 .blk-faq{background:var(--red-bg);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 26%,transparent);border-left:4px solid var(--red);font-size:.94rem;line-height:1.78}
 .blk-update{background:var(--purple-bg);color:var(--purple);border:1px solid color-mix(in srgb,var(--purple) 26%,transparent);border-left:4px solid var(--purple);font-size:.92rem;line-height:1.75}
 .blk-warn{background:var(--red-bg);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 34%,transparent);border-left:4px solid var(--red);font-weight:600;font-size:.94rem;line-height:1.78}
-.blk-ref{background:var(--ref-bg);border:1px solid color-mix(in srgb,var(--ref-line) 30%,transparent);border-left:4px solid var(--ref-line);color:var(--ink-2);font-size:.875rem;line-height:1.72;padding:.5rem .75rem}
+.blk-ref{background:color-mix(in srgb,var(--ref-red) 5%,transparent);border:1px solid color-mix(in srgb,var(--ref-red) 18%,transparent);border-left:4px solid var(--ref-red);color:var(--ink);font-size:.95rem;line-height:1.78;padding:.5rem .75rem;border-radius:0 10px 10px 0}
+/* 条目末尾的「规则说明」分组：ref 原文完整展示（不折叠、不 tooltip、打印可见） */
+.rules-note{margin:1rem 0 .1rem;padding:.15rem 0 .1rem .85rem;border-left:3px solid var(--ref-red);background:color-mix(in srgb,var(--ref-red) 4%,transparent);border-radius:0 10px 10px 0;break-inside:avoid;page-break-inside:avoid}
+.rules-note-title{margin:.45rem 0 .2rem;font-size:.8rem;font-weight:800;letter-spacing:.12em;color:var(--ref-red)}
+.rules-note-body .blk-ref{background:transparent;border:none;border-radius:0;padding:.16rem 0;font-size:.95rem;line-height:1.75;color:var(--ink)}
+.rules-note-body .blk-ref + .blk-ref{border-top:1px dashed color-mix(in srgb,var(--ref-red) 22%,transparent);margin-top:.15rem;padding-top:.4rem}
 /* 行内颜色（与 PDF 颜色语义一致） */
 .rn{color:var(--ok)}
 .rr{color:var(--red)}
@@ -288,9 +295,10 @@ details.cover-fold[open]>summary::after{transform:rotate(180deg)}
 .btn.accent:hover{background:var(--accent-2)}
 .btn.small{padding:.26rem .6rem;font-size:.72rem;border-radius:8px}
 .record-flex{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
-.record-table-wrap{flex:1 1 calc(50% - .5rem);min-width:min(100%,340px)}
-.record-table-wrap.full{flex:1 1 100%}
-@media (max-width:820px){.record-table-wrap{flex:1 1 100%}}
+.record-col{flex:1 1 calc(50% - .5rem);min-width:min(100%,340px);display:flex;flex-direction:column;gap:1rem}
+.record-col.full{flex:1 1 100%}
+.record-table-wrap{width:100%}
+@media (max-width:820px){.record-col{flex:1 1 100%}}
 .record-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.86rem}
 .record-table thead th{background:var(--card-2);border-bottom:1px solid var(--line-2);padding:.5rem .55rem;font-size:.74rem;letter-spacing:.08em;color:var(--ink-2);text-align:center;font-weight:700}
 .record-table thead th:first-child{text-align:left;letter-spacing:.04em}
@@ -339,43 +347,8 @@ details.cover-fold[open]>summary::after{transform:rotate(180deg)}
 .team-card .tc-meta{margin-top:.7rem;padding-top:.55rem;border-top:1px dashed var(--line-2);display:flex;gap:.8rem;flex-wrap:wrap;font-size:.7rem;color:var(--ink-3);letter-spacing:.02em}
 .team-card .tc-meta b{color:var(--ink-2);font-weight:650}
 .team-card.hide{display:none}
-.core-card{grid-column:1/-1;display:flex;align-items:center;gap:1rem;background:linear-gradient(135deg,var(--head-2),var(--head));border:1px solid var(--head-2);color:var(--head-ink);border-radius:var(--radius);padding:1.25rem 1.4rem;box-shadow:var(--shadow);transition:transform .15s}
-.core-card:hover{transform:translateY(-2px);text-decoration:none}
-.core-card .cc-badge{flex:0 0 auto;width:3.2rem;height:3.2rem;border-radius:14px;background:rgba(224,112,63,.2);border:1px solid rgba(224,112,63,.5);display:grid;place-items:center;color:#f0b48f;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
-.core-card .cc-body{min-width:0}
-.core-card .cc-title{display:block;margin:0;font-size:1.16rem;font-weight:800;color:var(--head-ink);line-height:1.4}
-.core-card .cc-sub{display:block;margin:.2rem 0 0;font-size:.78rem;color:var(--head-dim);line-height:1.6}
-.core-card .cc-go{margin-left:auto;flex:0 0 auto;color:#f0b48f;font-size:.78rem;font-weight:700;letter-spacing:.05em}
 .idx-empty{border:1px dashed var(--line-2);border-radius:16px;padding:2rem 1rem;text-align:center;color:var(--ink-3);font-size:.86rem}
-@media (max-width:680px){.core-card{flex-wrap:wrap}.core-card .cc-go{margin-left:0}.idx-hero{padding:1.7rem 0 1.4rem}}
-
-/* ---------- 核心规则页 ---------- */
-.core-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:2rem;align-items:start}
-.toc{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem .9rem 1rem;box-shadow:var(--shadow-sm);font-size:.8rem;scrollbar-width:thin}
-.toc-title{display:flex;align-items:center;justify-content:space-between;font-size:.68rem;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase;font-weight:700;margin:0 0 .5rem;padding:0 .3rem}
-.toc ul{list-style:none;margin:0;padding:0}
-.toc li{margin:0}
-.toc a{display:block;padding:.24rem .45rem;border-radius:7px;color:var(--ink-2);line-height:1.5}
-.toc a:hover{background:var(--card-2);color:var(--ink);text-decoration:none}
-.toc a.on{background:var(--accent-soft);color:var(--accent-2);font-weight:700}
-.toc .lvl2 a{padding-left:1.15rem;font-size:.78rem;color:var(--ink-3)}
-.toc .lvl2 a.on{color:var(--accent-2)}
-.toc .lvl3 a{padding-left:1.85rem;font-size:.75rem;color:var(--ink-3)}
-.core-sections{min-width:0}
-.core-sec{scroll-margin-top:84px;margin-bottom:2.4rem}
-.core-sec .sec-head h2{font-size:1.28rem}
-.core-sec .sec-head{border-bottom:1px solid var(--line-2)}
-.core-page .mast{padding:1.7rem 0 1.5rem}
-.toc-mobile{display:none}
-@media (max-width:900px){
-  .core-layout{display:block}
-  .toc{display:none}
-  .toc-mobile{display:block;position:static;max-height:none;margin-bottom:1.2rem}
-  .toc-mobile>summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;align-items:center;gap:.5rem;padding:.2rem .1rem}
-  .toc-mobile>summary::-webkit-details-marker{display:none}
-  .toc-mobile>summary::after{content:"▾";margin-left:auto;color:var(--ink-3);transition:transform .15s}
-  .toc-mobile[open]>summary::after{transform:rotate(180deg)}
-}
+@media (max-width:680px){.idx-hero{padding:1.7rem 0 1.4rem}}
 
 /* ---------- 搜索 / 打印 / 放大 覆盖层 ---------- */
 .overlay{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:6vh 1rem 1rem;background:rgba(20,17,12,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -398,6 +371,12 @@ details.cover-fold[open]>summary::after{transform:rotate(180deg)}
 .sr-empty{color:var(--ink-3);font-size:.84rem;padding:1.1rem;text-align:center}
 .search-tip{font-size:.68rem;color:var(--ink-3);padding:.5rem 1.1rem;border-top:1px solid var(--line);letter-spacing:.02em}
 /* 打印面板 */
+.print-orient{display:flex;align-items:center;gap:.5rem;padding:.7rem 1.1rem .6rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.print-orient-label{font-size:.72rem;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;font-weight:700;margin-right:.15rem}
+.seg{position:relative;display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:999px;padding:.32rem .85rem;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--ink-2);background:var(--card);user-select:none}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-2)}
+.seg:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .print-opts{overflow:auto;padding:.5rem .8rem .8rem;scrollbar-width:thin}
 .print-opt{display:flex;align-items:center;gap:.6rem;padding:.52rem .55rem;border-bottom:1px dashed var(--line);cursor:pointer}
 .print-opt:last-child{border-bottom:none}
@@ -425,36 +404,125 @@ mark.jump{background:color-mix(in srgb,var(--accent) 32%,transparent);color:var(
 
 /* ---------- 打印 ---------- */
 #print-head{display:none}
+/* A4 纵向/横向由打印菜单选择；JS 会在 <head> 注入 @page 覆盖（默认纵向） */
 @media print{
-  @page{margin:13mm 12mm}
-  :root{--bg:#fff;--card:#fff;--ink:#111;--ink-2:#333;--line:#ccc;--line-2:#bbb}
-  html{font-size:10.5pt}
-  body{background:#fff;color:#111;line-height:1.6}
+  @page{size:A4 portrait;margin:12mm}
+  /* 打印永远用浅色（用户可能在深色主题下打印；变量必须覆盖 data-theme） */
+  html,html[data-theme="auto"],html[data-theme="light"],html[data-theme="dark"]{
+    --bg:#fff !important;--bg-2:#fff !important;--card:#fff !important;--card-2:#fff !important;
+    --ink:#111 !important;--ink-2:#333 !important;--ink-3:#555 !important;
+    --line:#ccc !important;--line-2:#bbb !important;
+    --head:#111 !important;--head-2:#111 !important;--head-ink:#111 !important;--head-dim:#333 !important;
+    --accent:#8a3416 !important;--accent-2:#8a3416 !important;--accent-soft:#f6ece7 !important;
+    --ok:#1e5a26 !important;--ok-bg:#f0f7ef !important;
+    --red:#8f1f17 !important;--red-bg:#fbeeed !important;
+    --purple:#4c2e8f !important;--purple-bg:#f2eefb !important;
+    --orange:#8a4a12 !important;--ref-red:#b42318 !important;--ref-line:#b42318 !important;
+    --shadow:none !important;--shadow-sm:none !important;color-scheme:light !important;
+  }
+  html{font-size:9.2pt}
+  body{background:#fff !important;color:#111 !important;line-height:1.5}
+  /* 打印前强制还原一切动效/透明度/变换，避免“发虚/半透明”页 */
+  *,*::before,*::after{animation:none !important;transition:none !important;transform:none !important;
+    filter:none !important;opacity:1 !important;box-shadow:none !important}
   .mast,.nav,.tools,.skip,.foot,.to-top,.overlay,#search,#print-menu,.lightbox,.record-actions,.record-hint,.search-tip{display:none !important}
   main{padding:0}
   .wrap{width:100%;max-width:none}
-  .sec{break-before:page;page-break-before:always;margin:0 0 1rem;scroll-margin-top:0}
+  .sec{break-before:page;page-break-before:always;margin:0 0 .5rem;scroll-margin-top:0}
   .sec.print-first{break-before:auto;page-break-before:auto}
   .sec.print-skip{display:none !important}
-  #print-head{display:block !important;margin:0 0 10mm;padding:0 0 6px;border-bottom:1.5px solid #333}
+  /* 页眉：只在第一页（浏览器打印无法可靠地为每页自定义页眉/页脚，见打印菜单说明） */
+  #print-head{display:block !important;margin:0 0 5mm;padding:0 0 4px;border-bottom:1.5px solid #333}
   #print-head .ph-title{font-size:15pt;font-weight:800;margin:0;line-height:1.3}
   #print-head .ph-title .ph-en{font-size:8pt;letter-spacing:.12em;color:#555;margin-left:6px}
-  #print-head .ph-meta{font-size:8.5pt;color:#333;margin:2px 0 0}
-  #print-head .ph-legal{font-size:7.6pt;color:#666;margin:3px 0 0}
-  .card,.panel,.op,.item{box-shadow:none !important;border:1px solid #ccc !important;break-inside:avoid;page-break-inside:avoid;background:#fff !important}
-  .op{break-inside:avoid}
-  .blk-note,.blk-faq,.blk-update,.blk-warn,.blk-ref{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #print-head .ph-meta{font-size:8.2pt;color:#333;margin:2px 0 0}
+  #print-head .ph-legal{font-size:7.4pt;color:#666;margin:3px 0 0}
+  /* 卡片 / 图片 / 标注 / 规则说明 / 记录表：不跨页切开 */
+  .ov-block,.intro-blocks,.item,.op-card,.op-kw,.blk-fig,.blk-note,.blk-faq,.blk-update,.blk-warn,.blk-ref,.rules-note,.rules-note-body,.record-table-wrap,.record-table{break-inside:avoid;page-break-inside:avoid}
+  .blk-p,.blk-li,.blk-h2,.blk-h3{break-inside:avoid;page-break-inside:avoid}
+  /* 标题跟着下一段；卡头/卡图与正文同页开始 */
+  .sec-head,.item-head,.op-head,.op-media,.blk-h2,.blk-h3,.rules-note-title{break-after:avoid;page-break-after:avoid}
+  .op-body-refs{break-before:auto;page-break-before:auto}
+  /* 特工卡整组不拆页；用紧凑打印字号/行距/卡图高度保证单卡一页 */
+  .op{break-inside:avoid !important;page-break-inside:avoid !important;overflow:visible !important}
+  .op-start{break-inside:avoid;page-break-inside:avoid}
+  .op-head{padding:1.6mm 3mm 1.2mm}
+  .op-head h3{font-size:10pt}
+  .op-idx{font-size:7pt;padding:0 .3em}
+  .op-media{padding:1.8mm 3mm 0}
+  .op-body{padding:1.6mm 3mm 2.2mm}
+  .op .blk-p{font-size:8.7pt;line-height:1.5;margin:.22em 0}
+  .op .blk-li{font-size:8.7pt;line-height:1.5;margin:.12em 0}
+  .op .blk-h2{font-size:9.6pt;margin:.5em 0 .2em}
+  .op .blk-h3{font-size:9.2pt;margin:.45em 0 .18em}
+  .op .blk-note,.op .blk-faq,.op .blk-update,.op .blk-warn{font-size:8.2pt;line-height:1.45;padding:.35rem .5rem;margin:.4em 0}
+  .op .rules-note{margin:.6rem 0 0;padding:.1rem 0 .05rem .6rem}
+  .op .rules-note-title{font-size:7.4pt;margin:.25rem 0 .1rem}
+  .op .rules-note-body .blk-ref{font-size:8.4pt;line-height:1.48;padding:.1rem 0}
+  .op-card img{max-height:50mm !important}
+  .op-kw img{max-height:6.5mm !important;width:auto !important}
+  /* 列表在打印时改成正常块流，分页更稳定 */
+  .item-list,.op-list{display:block !important}
+  .op-start .op-body-start{padding-top:2mm}
+  /* 记录表：打印时用两列瀑布（multicol）分页，整张表不被切开 */
+  .record-flex{display:block !important;column-count:2;column-gap:4mm}
+  .record-table-wrap{display:block !important;width:100% !important;min-width:0 !important;margin:0 0 3.5mm}
+  /* 去掉屏幕阴影/圆角，保留边框 */
+  .card,.panel,.op,.item{box-shadow:none !important;background:#fff !important}
+  .card{border:1px solid #ccc !important}
+  .panel{border:none !important;padding:0;border-radius:0}
+  .item{border-radius:8px !important;padding:4mm 4.5mm 3.5mm !important;margin:0 0 3.5mm}
+  .op{border-radius:8px !important;margin:0 0 4.5mm}
+  .op-head{background:#fff !important}
+  .op-media{background:#fff !important;padding:3mm 4mm 0}
+  .op-body{padding:3mm 4mm 4mm}
+  .op-card img,.op-kw img,.blk-fig img{box-shadow:none !important;border:1px solid #bbb !important;background:#fff !important}
+  .op-card img{max-height:62mm;width:auto;max-width:100%;margin:0 auto}
+  .op-kw img{max-width:100%}
+  .blk-fig img{max-height:110mm;width:auto;max-width:100%}
+  /* 标注块颜色（打印保留语义色） */
+  .blk-note,.blk-faq,.blk-update,.blk-warn,.blk-ref,.rules-note{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .blk-note{background:#f0f7ef !important;color:#1e5a26 !important}
   .blk-faq,.blk-warn{background:#fbeeed !important;color:#8f1f17 !important}
   .blk-update{background:#f2eefb !important;color:#4c2e8f !important}
-  .blk-ref{background:#f6f2e6 !important;color:#333 !important}
-  .op-card img,.op-kw img,.blk-fig img{box-shadow:none !important;border:1px solid #bbb !important}
-  .op-media{background:#fff !important}
-  .op-head{background:#fff !important}
-  .record-table{font-size:8.5pt}
+  .blk-ref{background:#fdf3f2 !important;color:#111 !important;border-left-color:#b42318 !important}
+  .rules-note{background:#fdf3f2 !important;border-left-color:#b42318 !important}
+  .rules-note-body .blk-ref{background:transparent !important;border:none !important}
+  .rules-note-title{color:#b42318 !important}
+  /* 记录表：紧凑排版，整套记录尽量控制在一页内（避免只溢出一小角的稀疏页） */
+  /* 记录表：两列均衡分栏（构建时按行数分好），整表不拆页；记录板块独占一页 */
+  .record-flex{display:flex !important;flex-wrap:nowrap !important;gap:4mm !important;align-items:flex-start !important}
+  .record-col{flex:1 1 0 !important;min-width:0 !important;display:block !important}
+  .record-col.full{flex:1 1 100% !important}
+  .record-table-wrap{margin:0 0 1.5mm !important;display:block !important;width:100% !important}
+  .record-table{font-size:6.7pt !important;border-radius:0 !important}
+  .record-table thead th{padding:.6px 2px !important;font-size:6pt !important}
+  .record-table tbody th,.record-table tbody td{padding:.5px 2px !important;line-height:1.08 !important}
+  .record-table .grp th{padding:.8px 2px !important;font-size:6.4pt !important}
+  .record-table .row-label{max-width:none !important;line-height:1.08 !important}
   .record-table .cell input{background:#fff !important;border:1px solid #999 !important;color:#000 !important}
+  .record-table .cell input[type="checkbox"]{width:2.8mm !important;height:2.8mm !important;padding:0 !important}
+  .record-table .cell input[type="text"],.record-table .cell input[type="number"]{font-size:6.6pt !important;padding:0 1px !important;min-width:0 !important;line-height:1.15 !important}
+  .record-table .cell{width:2.9rem !important}
   .record-table thead th{background:#eee !important}
-  .blockquote{break-inside:avoid}
+  /* 打印方向：横向时装备/计谋用两列卡片网格，其余整行 */
+  html[data-print-orient="landscape"] .item-list{column-count:2;column-gap:6mm;display:block}
+  html[data-print-orient="landscape"] .item{break-inside:avoid;page-break-inside:avoid;display:block;width:100%}
+  /* 特工卡是宽幅卡图 + 长正文，横向仍保持整行，避免窄栏把卡图/规则说明切到两页 */
+  html[data-print-orient="landscape"] .op-card img{max-height:34mm !important}
+  html[data-print-orient="landscape"] .op-kw img{max-height:5mm !important}
+  html[data-print-orient="landscape"] .op-head{padding:1.2mm 3mm 1mm}
+  html[data-print-orient="landscape"] .op-head h3{font-size:9.4pt}
+  html[data-print-orient="landscape"] .op-media{padding:1.2mm 3mm 0}
+  html[data-print-orient="landscape"] .op-body{padding:1.1mm 3mm 1.5mm}
+  html[data-print-orient="landscape"] .op .blk-p{font-size:8pt;line-height:1.34;margin:.14em 0}
+  html[data-print-orient="landscape"] .op .blk-li{font-size:8pt;line-height:1.34;margin:.08em 0}
+  html[data-print-orient="landscape"] .op .blk-note,html[data-print-orient="landscape"] .op .blk-faq,
+  html[data-print-orient="landscape"] .op .blk-update,html[data-print-orient="landscape"] .op .blk-warn{font-size:7.6pt;line-height:1.3;padding:.25rem .4rem;margin:.28em 0}
+  html[data-print-orient="landscape"] .op .rules-note{margin:.35rem 0 0;padding-left:.5rem}
+  html[data-print-orient="landscape"] .op .rules-note-title{font-size:7pt;margin:.15rem 0 .05rem}
+  html[data-print-orient="landscape"] .op .rules-note-body .blk-ref{font-size:7.7pt;line-height:1.32;padding:.06rem 0}
+  html[data-print-orient="landscape"] .blk-fig img{max-height:85mm}
   a[href]::after{content:""}
 }
 /* 减少动态效果 */
@@ -463,15 +531,9 @@ mark.jump{background:color-mix(in srgb,var(--accent) 32%,transparent);color:var(
 }
 html{scroll-behavior:smooth}
 
-/* ---------- 补充：来源页码 / 核心规则层级 / 目录无链接项 ---------- */
+/* ---------- 来源页码 ---------- */
 .sec-page{margin-left:auto;font-family:var(--font-mono);font-size:.66rem;color:var(--ink-3);letter-spacing:.04em;white-space:nowrap}
 @media (max-width:680px){.sec-page{display:none}}
-.core-sec.lvl2{margin-bottom:1.7rem}
-.core-sec.lvl2 .sec-head h2,.core-sec.lvl3 .sec-head h2{font-size:1.02rem}
-.core-sec.lvl2 .sec-head,.core-sec.lvl3 .sec-head{border-bottom:1px solid var(--line)}
-.toc .lvl1>a{font-weight:600;color:var(--ink)}
-.toc-plain{display:block;padding:.24rem .45rem;color:var(--ink-3);font-size:.79rem;line-height:1.5}
-.toc .lvl2 .toc-plain{padding-left:1.15rem;font-size:.75rem}
 .team-card[style]{cursor:default}
 
 /* ---------- 补充：主题图标显隐 ---------- */
@@ -495,32 +557,19 @@ html[data-theme="dark"] .th-dark{display:inline}
   .tool-btn{min-width:2.3rem;height:2.3rem;padding:0 .45rem}
 }
 
-/* ---------- 补充：核心规则页打印不强制每节分页 ---------- */
-@media print{
-  body[data-page="core"] .sec{break-before:auto !important;page-break-before:auto !important;margin-bottom:.8rem}
-  body[data-page="core"] .panel{break-inside:auto !important;page-break-inside:auto !important;padding:.35rem .5rem}
-  body[data-page="core"] .blk-fig img{max-height:105mm;width:auto}
-  body[data-page="core"] .blk-p{font-size:9.6pt;line-height:1.55}
-  body[data-page="core"] .blk-h2{font-size:11pt}
-  body[data-page="core"] .blk-h3{font-size:10.2pt}
-  body[data-page="core"] .blk-li{font-size:9.6pt;line-height:1.55}
-  body[data-page="core"] .blk-note,body[data-page="core"] .blk-faq,body[data-page="core"] .blk-update,
-  body[data-page="core"] .blk-warn{font-size:9pt;line-height:1.5}
-  body[data-page="core"] .blk-ref{font-size:8.6pt;line-height:1.45}
-  .toc,.toc-mobile,.idx-toolbar,.mast-top .tools{display:none !important}
-}
+
 
 </style>
 </head>
 <body data-page="index">
 <a class="skip" href="#main">跳到正文</a>
-<header class="mast"><div class="wrap"><div class="mast-top"><span class="home-link" aria-hidden="true">人工汉化规则 · 美化阅读版</span><div class="tools" role="group" aria-label="阅读设置"><button class="tool-btn" id="theme-btn" type="button" title="深浅色" aria-label="切换深浅色"><svg class="th-ico th-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg><svg class="th-ico th-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg><svg class="th-ico th-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="tb-label">跟随系统</span></button><button class="tool-btn" id="font-btn" type="button" title="字号" aria-label="切换字号"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 10 4h2l6 16"/><path d="M6.5 14h9"/></svg><span class="tb-label">标准</span></button></div></div><div class="idx-hero"><p class="en">KILL TEAM · 第三版 · 人工汉化</p><h1>杀戮小队 人工汉化规则大全</h1><p>《人工汉化小队规则大全》与《杀戮小队 三版 官中修订版 v12.0》这两批人工汉化 PDF 的美化阅读版：正文逐字取自 PDF，仅做排版、导航、搜索、打印与记录表。</p><div class="idx-toolbar"><label class="idx-filter" for="idx-filter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/></svg><input id="idx-filter" type="search" placeholder="筛选队伍：中文名 / 英文名 / 副标题" aria-label="筛选队伍" autocomplete="off" spellcheck="false"></label><span class="idx-count" id="idx-count">48 支</span></div></div></div></header>
+<header class="mast"><div class="wrap"><div class="mast-top"><span class="home-link" aria-hidden="true">人工汉化规则 · 美化阅读版</span><div class="tools" role="group" aria-label="阅读设置"><button class="tool-btn" id="theme-btn" type="button" title="深浅色" aria-label="切换深浅色"><svg class="th-ico th-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg><svg class="th-ico th-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg><svg class="th-ico th-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="tb-label">跟随系统</span></button><button class="tool-btn" id="font-btn" type="button" title="字号" aria-label="切换字号"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 10 4h2l6 16"/><path d="M6.5 14h9"/></svg><span class="tb-label">标准</span></button></div></div><div class="idx-hero"><p class="en">KILL TEAM · 第三版 · 人工汉化</p><h1>杀戮小队 人工汉化规则大全</h1><p>《人工汉化小队规则大全》人工汉化 PDF 的美化阅读版：正文逐字取自 PDF，仅做排版、导航、搜索、打印与记录表。当前维护 5 支样例队伍。</p><div class="idx-toolbar"><label class="idx-filter" for="idx-filter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/></svg><input id="idx-filter" type="search" placeholder="筛选队伍：中文名 / 英文名 / 副标题" aria-label="筛选队伍" autocomplete="off" spellcheck="false"></label><span class="idx-count" id="idx-count">5 支</span></div></div></div></header>
 <main id="main" class="wrap">
-<div class="grid" id="idx-grid"><a class="core-card" href="./core-rules.html"><span class="cc-badge">总规</span><span class="cc-body"><span class="cc-title">核心规则 · v12.0</span><span class="cc-sub">目录 83 条 · 115 页 · 人工汉化《杀戮小队 三版 官中修订版 v12.0.pdf》</span></span><span class="cc-go">打开 →</span></a><a class="team-card" href="./xv26-stealth-battlesuit.html" data-team data-text="XV26 隐形战斗服 XV26 STEALTH BATTLESUIT 融于环境的隐形杀手"><div class="tc-top"><span class="tc-name">XV26 隐形战斗服</span><span class="tc-en">XV26 STEALTH BATTLESUIT</span><span class="tc-ver">v1.3</span></div><p class="tc-sub">融于环境的隐形杀手</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./scout-squad.html" data-team data-text="侦查小队 SCOUT SQUAD 星际战士新进者"><div class="tc-top"><span class="tc-name">侦查小队</span><span class="tc-en">SCOUT SQUAD</span><span class="tc-ver">v11.4</span></div><p class="tc-sub">星际战士新进者</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>6</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./legionaries.html" data-team data-text="军团 LEGIONARY 混沌星际战士老兵"><div class="tc-top"><span class="tc-name">军团</span><span class="tc-en">LEGIONARY</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">混沌星际战士老兵</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>10</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./canoptek-circle.html" data-team data-text="冥工之环 CANOPTEK CIRCLE 幽冥中的造物巧匠"><div class="tc-top"><span class="tc-name">冥工之环</span><span class="tc-en">CANOPTEK CIRCLE</span><span class="tc-ver">v11.4</span></div><p class="tc-sub">幽冥中的造物巧匠</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>5</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./sanctifier.html" data-team data-text="净化者 SANCTIFIER 帝国虔诚的布道者"><div class="tc-top"><span class="tc-name">净化者</span><span class="tc-en">SANCTIFIER</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">帝国虔诚的布道者</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./blades-of-khaine.html" data-team data-text="凯恩之刃 BLADES OF KHAINE 艾达灵族支派武士"><div class="tc-top"><span class="tc-name">凯恩之刃</span><span class="tc-en">BLADES OF KHAINE</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">艾达灵族支派武士</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>6</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./kasrkin.html" data-team data-text="卡舍津 KASRKIN 卡迪亚特种部队"><div class="tc-top"><span class="tc-name">卡舍津</span><span class="tc-en">KASRKIN</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">卡迪亚特种部队</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./nemesis-claw.html" data-team data-text="复仇之爪 NEMESIS CLAW 午夜领主混沌星际战士"><div class="tc-top"><span class="tc-name">复仇之爪</span><span class="tc-en">NEMESIS CLAW</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">午夜领主混沌星际战士</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./inquisitorial-agent.html" data-team data-text="审判庭特勤 INQUISITORIAL AGENT 帝国审判庭特许特工"><div class="tc-top"><span class="tc-name">审判庭特勤</span><span class="tc-en">INQUISITORIAL AGENT</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">帝国审判庭特许特工</p><div class="tc-meta"><span>人工汉化 · <b>20</b> 页</span><span>特工 <b>18</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./murderwing.html" data-team data-text="屠戮之翼 MURDERWING 天空中的屠杀制造者"><div class="tc-top"><span class="tc-name">屠戮之翼</span><span class="tc-en">MURDERWING</span><span class="tc-ver">v1.4</span></div><p class="tc-sub">天空中的屠杀制造者</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./imperial-navy-breacher.html" data-team data-text="帝国海军跳帮队 IMPERIAL NAVY BREACHER 虚空登舰专家"><div class="tc-top"><span class="tc-name">帝国海军跳帮队</span><span class="tc-en">IMPERIAL NAVY BREACHER</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">虚空登舰专家</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./exaction-squad.html" data-team data-text="强征小队 EXACTION SQUAD 法务部执行部队"><div class="tc-top"><span class="tc-name">强征小队</span><span class="tc-en">EXACTION SQUAD</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">法务部执行部队</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./phobos-strike-team.html" data-team data-text="恐惧突袭小队 PHOBOS STRIKE TEAM 星际战士先锋专家"><div class="tc-top"><span class="tc-name">恐惧突袭小队</span><span class="tc-en">PHOBOS STRIKE TEAM</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">星际战士先锋专家</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>13</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./fellgor-ravager.html" data-team data-text="恶角兽掠夺者 FELLGOR RAVAGER 混沌野兽人战队"><div class="tc-top"><span class="tc-name">恶角兽掠夺者</span><span class="tc-en">FELLGOR RAVAGER</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">混沌野兽人战队</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./battleclade.html" data-team data-text="战斗支队 BATTLECLADE 欧姆尼赛亚的机械奴仆"><div class="tc-top"><span class="tc-name">战斗支队</span><span class="tc-en">BATTLECLADE</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">欧姆尼赛亚的机械奴仆</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./hand-of-the-archon.html" data-team data-text="执政官之手 HAND OF THE ARCHON 黑暗灵族阴谋团猎队"><div class="tc-top"><span class="tc-name">执政官之手</span><span class="tc-en">HAND OF THE ARCHON</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">黑暗灵族阴谋团猎队</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./pathfinder.html" data-team data-text="探路者 PATHFINDER 钛帝国侦查专家"><div class="tc-top"><span class="tc-name">探路者</span><span class="tc-en">PATHFINDER</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">钛帝国侦查专家</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>16</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./brood-brother.html" data-team data-text="族群裔兵 BROOD BROTHER 基因窃取者教派精英保镖"><div class="tc-top"><span class="tc-name">族群裔兵</span><span class="tc-en">BROOD BROTHER</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">基因窃取者教派精英保镖</p><div class="tc-meta"><span>人工汉化 · <b>16</b> 页</span><span>特工 <b>15</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./mandrakes.html" data-team data-text="曼德拉 MANDRAKES 黑暗灵族的怪异梦魇"><div class="tc-top"><span class="tc-name">曼德拉</span><span class="tc-en">MANDRAKES</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">黑暗灵族的怪异梦魇</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>6</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./warp-coven.html" data-team data-text="次元密会 WARP COVEN 千子巫师及其仆从"><div class="tc-top"><span class="tc-name">次元密会</span><span class="tc-en">WARP COVEN</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">千子巫师及其仆从</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>10</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./death-korps.html" data-team data-text="死亡军团 DEATH KORPS 克里格兵团老兵卫士"><div class="tc-top"><span class="tc-name">死亡军团</span><span class="tc-en">DEATH KORPS</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">克里格兵团老兵卫士</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./angels-of-death.html" data-team data-text="死亡天使 ANGEL OF DEATH 星际战士打击小队"><div class="tc-top"><span class="tc-name">死亡天使</span><span class="tc-en">ANGEL OF DEATH</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">星际战士打击小队</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./deathwatch.html" data-team data-text="死亡守望 DEATHWATCH 战团精英组成的杀戮小队"><div class="tc-top"><span class="tc-name">死亡守望</span><span class="tc-en">DEATHWATCH</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">战团精英组成的杀戮小队</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./celestian-insidiant.html" data-team data-text="洁天使隐伏者 CELESTIAN INSIDIANT 帝皇的虔诚女儿"><div class="tc-top"><span class="tc-name">洁天使隐伏者</span><span class="tc-en">CELESTIAN INSIDIANT</span><span class="tc-ver">v1.3</span></div><p class="tc-sub">帝皇的虔诚女儿</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./goremongers.html" data-team data-text="洒血狂 Goremongers 崇尚放血鬼的血神奴仆"><div class="tc-top"><span class="tc-name">洒血狂</span><span class="tc-en">Goremongers</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">崇尚放血鬼的血神奴仆</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./exodite-dragon-master.html" data-team data-text="流亡驭龙师 EXODITE DRAGON MASTER 流亡的致命三角"><div class="tc-top"><span class="tc-name">流亡驭龙师</span><span class="tc-en">EXODITE DRAGON MASTER</span><span class="tc-ver">v1.0</span></div><p class="tc-sub">流亡的致命三角</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>5</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./blooded.html" data-team data-text="浴血者 BLOODED 崇拜混沌的变节者卫士"><div class="tc-top"><span class="tc-name">浴血者</span><span class="tc-en">BLOODED</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">崇拜混沌的变节者卫士</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>13</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./chaos-cult.html" data-team data-text="混沌教派 CHAOS CULT 毁灭之力的扭曲信徒"><div class="tc-top"><span class="tc-name">混沌教派</span><span class="tc-en">CHAOS CULT</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">毁灭之力的扭曲信徒</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./hearthkyn-salvager.html" data-team data-text="炉心打捞者 HEARTHKYN SALVAGER 沃坦联盟精英荒舟行者"><div class="tc-top"><span class="tc-name">炉心打捞者</span><span class="tc-en">HEARTHKYN SALVAGER</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">沃坦联盟精英荒舟行者</p><div class="tc-meta"><span>人工汉化 · <b>16</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./kommando.html" data-team data-text="特种兵 KOMMANDO 欧克蛮人渗透暴徒"><div class="tc-top"><span class="tc-name">特种兵</span><span class="tc-en">KOMMANDO</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">欧克蛮人渗透暴徒</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./wolf-scout.html" data-team data-text="狼侦查 WOLF SCOUT 风暴中的隐秘猎手"><div class="tc-top"><span class="tc-name">狼侦查</span><span class="tc-en">WOLF SCOUT</span><span class="tc-ver">v2.3</span></div><p class="tc-sub">风暴中的隐秘猎手</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./hunter-clade.html" data-team data-text="猎手支队 HUNTER CLADE 机械修会护教军精英小队"><div class="tc-top"><span class="tc-name">猎手支队</span><span class="tc-en">HUNTER CLADE</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">机械修会护教军精英小队</p><div class="tc-meta"><span>人工汉化 · <b>17</b> 页</span><span>特工 <b>14</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./plague-marines.html" data-team data-text="瘟疫战士 PLAGUE MARINE 死亡守卫受选战士"><div class="tc-top"><span class="tc-name">瘟疫战士</span><span class="tc-en">PLAGUE MARINE</span><span class="tc-ver">v11.5</span></div><p class="tc-sub">死亡守卫受选战士</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./gellerpox-infected.html" data-team data-text="盖勒痘魔 GELLERPOX INFECTED 亚空间腐化纳垢仆役"><div class="tc-top"><span class="tc-name">盖勒痘魔</span><span class="tc-en">GELLERPOX INFECTED</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">亚空间腐化纳垢仆役</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./wrecka-krew.html" data-team data-text="破坏专队 WRECKA KREW 欧克蛮人毁灭小子和坦克破坏者暴徒"><div class="tc-top"><span class="tc-name">破坏专队</span><span class="tc-en">WRECKA KREW</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">欧克蛮人毁灭小子和坦克破坏者暴徒</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./hierotek-circle.html" data-team data-text="神圣技师之环 HIEROTEK CIRCLE 太空死灵墓穴技师及随从"><div class="tc-top"><span class="tc-name">神圣技师之环</span><span class="tc-en">HIEROTEK CIRCLE</span><span class="tc-ver">v11.5</span></div><p class="tc-sub">太空死灵墓穴技师及随从</p><div class="tc-meta"><span>人工汉化 · <b>16</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./vespid-stingwing.html" data-team data-text="胡蜂尖翼 VESPID STINGWING 钛帝国异形辅助军"><div class="tc-top"><span class="tc-name">胡蜂尖翼</span><span class="tc-en">VESPID STINGWING</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">钛帝国异形辅助军</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./elucidian-starstriders.html" data-team data-text="艾露西亚星行者 ELUCIDIAN STARSTRIDERS 行商随从"><div class="tc-top"><span class="tc-name">艾露西亚星行者</span><span class="tc-en">ELUCIDIAN STARSTRIDERS</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">行商随从</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./ratlings.html" data-team data-text="莱特林 RATLINGS 星界军亚人神射手"><div class="tc-top"><span class="tc-name">莱特林</span><span class="tc-en">RATLINGS</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">星界军亚人神射手</p><div class="tc-meta"><span>人工汉化 · <b>15</b> 页</span><span>特工 <b>14</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./corsair-voidscarred.html" data-team data-text="虚空创痕海盗 CORSAIR VOIDSCARRED 艾达灵族虚空海盗"><div class="tc-top"><span class="tc-name">虚空创痕海盗</span><span class="tc-en">CORSAIR VOIDSCARRED</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">艾达灵族虚空海盗</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./void-dancer-troupe.html" data-team data-text="虚空舞者剧团 VOID-DANCER TROUPE 灵族丑角"><div class="tc-top"><span class="tc-name">虚空舞者剧团</span><span class="tc-en">VOID-DANCER TROUPE</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">灵族丑角</p><div class="tc-meta"><span>人工汉化 · <b>10</b> 页</span><span>特工 <b>4</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./wyrmblade.html" data-team data-text="虫刃 WYRMBLADE 基因窃取者教派叛乱者"><div class="tc-top"><span class="tc-name">虫刃</span><span class="tc-en">WYRMBLADE</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">基因窃取者教派叛乱者</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./raveners.html" data-team data-text="蛇虫 RAVENERS 隧道中的隐秘袭者"><div class="tc-top"><span class="tc-name">蛇虫</span><span class="tc-en">RAVENERS</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">隧道中的隐秘袭者</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>6</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./novitiates.html" data-team data-text="见习修女 NOVITIATES 修女会有志者"><div class="tc-top"><span class="tc-name">见习修女</span><span class="tc-en">NOVITIATES</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">修女会有志者</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./farstalker-kinband.html" data-team data-text="远猎者族团 FARSTALKER KINBAND 克鲁特佣兵船员"><div class="tc-top"><span class="tc-name">远猎者族团</span><span class="tc-en">FARSTALKER KINBAND</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">克鲁特佣兵船员</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./hernkyn-yaegir.html" data-team data-text="远行者猎手 HERNKYN YAEGIR 沃坦联盟先锋特种兵"><div class="tc-top"><span class="tc-name">远行者猎手</span><span class="tc-en">HERNKYN YAEGIR</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">沃坦联盟先锋特种兵</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./tempestus-aquilon.html" data-team data-text="风暴飞鹰 TEMPESTUS AQUILON 星界军精英伞兵"><div class="tc-top"><span class="tc-name">风暴飞鹰</span><span class="tc-en">TEMPESTUS AQUILON</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">星界军精英伞兵</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./spectre-squad.html" data-team data-text="魅影小队 SPECTRE SQUAD 星界军精锐侦察渗透部队"><div class="tc-top"><span class="tc-name">魅影小队</span><span class="tc-en">SPECTRE SQUAD</span><span class="tc-ver">v1.1</span></div><p class="tc-sub">星界军精锐侦察渗透部队</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a></div><div class="idx-empty" id="idx-empty" style="display:none">没有匹配的队伍，换个关键词试试。</div>
+<div class="grid" id="idx-grid"><a class="team-card" href="./angels-of-death.html" data-team data-text="死亡天使 ANGEL OF DEATH 星际战士打击小队"><div class="tc-top"><span class="tc-name">死亡天使</span><span class="tc-en">ANGEL OF DEATH</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">星际战士打击小队</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./exaction-squad.html" data-team data-text="强征小队 EXACTION SQUAD 法务部执行部队"><div class="tc-top"><span class="tc-name">强征小队</span><span class="tc-en">EXACTION SQUAD</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">法务部执行部队</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./legionaries.html" data-team data-text="军团 LEGIONARY 混沌星际战士老兵"><div class="tc-top"><span class="tc-name">军团</span><span class="tc-en">LEGIONARY</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">混沌星际战士老兵</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>10</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./plague-marines.html" data-team data-text="瘟疫战士 PLAGUE MARINE 死亡守卫受选战士"><div class="tc-top"><span class="tc-name">瘟疫战士</span><span class="tc-en">PLAGUE MARINE</span><span class="tc-ver">v11.5</span></div><p class="tc-sub">死亡守卫受选战士</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./raveners.html" data-team data-text="蛇虫 RAVENERS 隧道中的隐秘袭者"><div class="tc-top"><span class="tc-name">蛇虫</span><span class="tc-en">RAVENERS</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">隧道中的隐秘袭者</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>6</b></span><span>计谋 <b>8</b></span></div></a></div><div class="idx-empty" id="idx-empty" style="display:none">没有匹配的队伍，换个关键词试试。</div>
 </main>
 <footer class="foot"><div class="wrap">
 <p class="lead-legal">非官方阅读版 · 内容逐字取自人工汉化 PDF · 版权归 Games Workshop · 正式比赛以官方规则为准</p>
-<p>本站是《人工汉化小队规则大全》（已收录 48 支小队）与《杀戮小队 三版 官中修订版 v12.0》人工汉化 PDF 的美化阅读版：所有规则正文、卡图与插图均逐字/原样取自对应 PDF 的结构化抽取结果，未作改写、解释、翻译或补写。</p><p>核心规则入口：<a href="./core-rules.html">核心规则</a> · 队伍页均为单文件，可离线打开或直接分享。</p>
+<p>本站是《人工汉化小队规则大全》（当前收录 5 支样例队伍）的美化阅读版：所有规则正文、卡图与插图均逐字/原样取自对应 PDF 的结构化抽取结果，未作改写、解释、翻译或补写。</p><p>每支队伍页都是单文件，可离线打开或直接分享；页脚注明非官方与版权归属。</p>
 <p>《战锤 40,000：杀戮小队》及相关名称、美术版权归 Games Workshop 所有；人工汉化文本版权归原汉化者所有。本站为玩家自建的非盈利阅读页，如版权方有异议请联系删除。</p>
 <p class="build-stamp">由 kt-helper v2 从 JSON 构建 · 单文件离线可用 · 不引用任何外部资源</p>
 </div></footer>
@@ -552,6 +601,33 @@ html[data-theme="dark"] .th-dark{display:inline}
   function lower(s) { return norm(s).toLowerCase(); }
 
   var PAGE = window.PAGE || { kind: "site", slug: "site", printUnits: [] };
+
+  /* ---------------- 打印纸张方向（A4 纵向 / 横向） ----------------
+     @page 的 size 无法用普通 CSS 选择器切换，这里在 <head> 注入打印样式；
+     选择结果存 localStorage，打印前（beforeprint）与页面初始化时都会套用。 */
+  var ORIENT_KEY = "kt2:print-orient";
+  var currentOrient = lsGet(ORIENT_KEY, "portrait") === "landscape" ? "landscape" : "portrait";
+  var orientStyle = doc.createElement("style");
+  orientStyle.id = "kt2-print-orient";
+  doc.head.appendChild(orientStyle);
+
+  function applyPrintOrientation(o) {
+    currentOrient = o === "landscape" ? "landscape" : "portrait";
+    root.setAttribute("data-print-orient", currentOrient);
+    orientStyle.textContent = "@media print{@page{size:A4 " + currentOrient + ";margin:"
+      + (currentOrient === "landscape" ? "10mm" : "12mm") + "}}";
+    var p = byId("orient-portrait");
+    var l = byId("orient-landscape");
+    if (p) p.checked = currentOrient === "portrait";
+    if (l) l.checked = currentOrient === "landscape";
+    var pl = byId("orient-portrait-label");
+    var ll = byId("orient-landscape-label");
+    if (pl) pl.classList.toggle("on", currentOrient === "portrait");
+    if (ll) ll.classList.toggle("on", currentOrient === "landscape");
+    var hint = byId("ph-orient");
+    if (hint) hint.textContent = currentOrient === "landscape" ? "A4 横向" : "A4 纵向";
+  }
+  applyPrintOrientation(currentOrient);
 
   /* ---------------- 主题 ---------------- */
   var THEMES = ["auto", "light", "dark"];
@@ -884,10 +960,16 @@ html[data-theme="dark"] .th-dark{display:inline}
       });
     }
 
-    function open() { sel = load(); renderMenu(); menu.hidden = false; }
+    function open() { sel = load(); renderMenu(); applyPrintOrientation(currentOrient); menu.hidden = false; }
     function close() { menu.hidden = true; }
     sel = load();
     renderMenu();
+    on(byId("orient-portrait"), "change", function () {
+      if (this.checked) { applyPrintOrientation("portrait"); lsSet(ORIENT_KEY, "portrait"); }
+    });
+    on(byId("orient-landscape"), "change", function () {
+      if (this.checked) { applyPrintOrientation("landscape"); lsSet(ORIENT_KEY, "landscape"); }
+    });
 
     on(openBtn, "click", open);
     on(closeBtn, "click", close);
@@ -895,11 +977,15 @@ html[data-theme="dark"] .th-dark{display:inline}
     on(all, "click", function () { sel = defaults(); save(); renderMenu(); });
     on(none, "click", function () { sel = []; save(); renderMenu(); });
     on(go, "click", function () {
+      applyPrintOrientation(currentOrient);
       apply();
       close();
       setTimeout(function () { try { window.print(); } catch (e) {} }, 60);
     });
-    on(window, "beforeprint", apply);
+    on(window, "beforeprint", function () {
+      applyPrintOrientation(currentOrient);
+      apply();
+    });
     on(doc, "keydown", function (e) { if (e.key === "Escape" && !menu.hidden) close(); });
   });
 
@@ -990,17 +1076,6 @@ html[data-theme="dark"] .th-dark{display:inline}
     apply();
   });
 
-  /* ---------------- 核心规则页：目录折叠、锚点 ---------------- */
-  safe(function () {
-    var toc = byId("toc-mobile");
-    if (toc) {
-      on(toc, "click", function (e) {
-        var a = e.target;
-        while (a && a !== toc && a.tagName !== "A") a = a.parentNode;
-        if (a && a.tagName === "A") toc.removeAttribute("open");
-      });
-    }
-  });
 })();
 
 </script>
