@@ -1,127 +1,1008 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-theme="auto" data-font="md">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="Kill Team 第三版队伍数据卡与编队辅助（非官方，自建工具）">
-<title>Kill Team 队伍辅助 · 总目录</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="《人工汉化小队规则大全》与《杀戮小队 三版 官中修订版 v12.0》人工汉化 PDF 的美化阅读版：正文逐字取自 PDF，非官方。">
+<meta name="generator" content="kt-helper v2（非官方阅读版）">
+<title>杀戮小队 人工汉化规则大全｜人工汉化规则美化阅读版</title>
+<script>try{var t=localStorage.getItem("kt2:theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var f=localStorage.getItem("kt2:font");if(f==="sm"||f==="lg")document.documentElement.setAttribute("data-font",f);}catch(e){}</script>
 <style>
-*{ -webkit-tap-highlight-color:transparent }
-button,a{touch-action:manipulation}
-:focus-visible{outline:3px solid rgba(165,72,34,.42);outline-offset:3px}
-:root{--bg:#f2f2f7;--bg2:rgba(255,255,255,.82);--paper:#faf8f4;--ink:#1c1c1e;--accent:#a54822;--accent2:#9a421d;--text:#1c1c1e;--dim:#6e6e73;--line:rgba(60,60,67,.14);
---sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;--mono:"Cascadia Mono",Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 var(--sans);letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
-.wrap{width:min(100% - 1.6rem,1080px);margin-inline:auto}
-header{border-bottom:1px solid var(--line);background:rgba(248,247,244,.91);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);padding:2rem 0 1.4rem}
-h1{margin:0;font-size:1.7rem;letter-spacing:-.035em;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
-h1 .en{font-size:.72rem;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
-.lead{margin:.5rem 0 0;color:var(--dim);font-size:.86rem;max-width:58rem}
-.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.9rem}
-.chip{font-size:.7rem;letter-spacing:.04em;padding:.18rem .55rem;border:1px solid var(--line);border-radius:999px;color:var(--dim);background:rgba(255,255,255,.54)}
-.chip.a{color:var(--accent2);border-color:rgba(165,72,34,.25);background:rgba(165,72,34,.08)}
-main{padding:1.5rem 0 2.5rem}
-h2{font-size:.76rem;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin:0 0 .8rem;display:flex;align-items:center;gap:.6rem}
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
-.grid{display:grid;gap:.75rem}
-@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
-.team{display:block;text-decoration:none;color:inherit;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;box-shadow:0 7px 24px rgba(27,25,20,.055);transition:transform .15s,border-color .15s}
-.team:hover{transform:translateY(-2px);border-color:rgba(165,72,34,.34)}
-.team .top{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
-.team b{font-size:1.12rem;letter-spacing:-.02em}
-.team .en{font-size:.62rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase}
-.team .ver{margin-left:auto;font-size:.63rem;color:var(--dim);border:1px solid var(--line);padding:.1rem .4rem;border-radius:999px}
-.team .source{margin-top:.35rem;color:var(--dim);font-size:.63rem;letter-spacing:.015em}
-.team p{margin:.45rem 0 0;color:var(--dim);font-size:.8rem}
-.stats{display:flex;gap:.75rem;margin-top:.62rem;font-size:.7rem;color:var(--dim);flex-wrap:wrap}
-.stats b{color:var(--ink);font-weight:650}
-.go{margin-top:.7rem;font-size:.72rem;color:var(--accent2);letter-spacing:.025em;font-weight:650}
-.empty{border:1px dashed var(--line);border-radius:16px;padding:1.4rem;color:var(--dim);font-size:.84rem;text-align:center;background:var(--bg2)}
-footer{border-top:1px solid var(--line);background:#282c28;padding:1.3rem 0 2rem;color:#e4e2dc;font-size:.72rem}
-footer code{font-family:var(--mono);color:#cfcabf}.legal{margin-bottom:.9rem;max-width:60rem}.legal h3{font-size:.68rem;letter-spacing:.12em;color:#d6a589;font-weight:700;margin:0 0 .4rem}.legal p{margin:.25rem 0}.legal b{color:#fff}.src{opacity:.75}
-@media(max-width:600px){header{padding:1.45rem 0 1rem}h1{font-size:1.36rem}.lead{font-size:.8rem}.team{padding:.85rem;border-radius:15px}.team .top{gap:.35rem}.team .ver{margin-left:0}.stats{gap:.55rem}footer{padding-bottom:calc(1.6rem + env(safe-area-inset-bottom))}}
+/* ==========================================================================
+   kt-helper v2 · 人工汉化规则美化阅读版
+   单文件站样式：队伍页 / 核心规则页 / 总目录通用
+   ========================================================================== */
+
+/* ---------- 主题变量（浅色默认） ---------- */
+:root{
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font-mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+  --bg:#f3efe6;
+  --bg-2:#ebe5d9;
+  --card:#fffdf8;
+  --card-2:#faf6ed;
+  --ink:#221f19;
+  --ink-2:#554e42;
+  --ink-3:#867d6d;
+  --line:#e3dccd;
+  --line-2:#d2c9b6;
+  --accent:#b3471f;
+  --accent-2:#8d3415;
+  --accent-soft:#f7e8dd;
+  --gold:#95762a;
+  --head:#1b1814;
+  --head-2:#27221a;
+  --head-ink:#f5efe2;
+  --head-dim:#b5aa95;
+  --ok:#2c7437;
+  --ok-bg:#eef6ec;
+  --red:#ae2b22;
+  --red-bg:#fbeeed;
+  --purple:#6440ad;
+  --purple-bg:#f2eefb;
+  --orange:#b05a1e;
+  --ref-bg:#f2ecdd;
+  --ref-line:#c8a558;
+  --shadow:0 10px 30px rgba(64,48,20,.09);
+  --shadow-sm:0 2px 10px rgba(64,48,20,.07);
+  --radius:18px;
+  --radius-sm:11px;
+  --wrap:1020px;
+  --ts:16px;
+}
+/* 深色（手动切换） */
+:root[data-theme="dark"]{
+  --bg:#14130f;
+  --bg-2:#1a1812;
+  --card:#211f17;
+  --card-2:#26231a;
+  --ink:#eee7d7;
+  --ink-2:#c1b7a3;
+  --ink-3:#918873;
+  --line:#34312a;
+  --line-2:#4b463b;
+  --accent:#e0703f;
+  --accent-2:#f18d5b;
+  --accent-soft:#34251c;
+  --gold:#cba45a;
+  --head:#0e0d0b;
+  --head-2:#181610;
+  --head-ink:#f5efe2;
+  --head-dim:#a99e8a;
+  --ok:#80cf8c;
+  --ok-bg:#1b2a1c;
+  --red:#f19388;
+  --red-bg:#2f1b19;
+  --purple:#b99ef2;
+  --purple-bg:#241e33;
+  --orange:#e9a066;
+  --ref-bg:#282419;
+  --ref-line:#a9873f;
+  --shadow:0 10px 30px rgba(0,0,0,.4);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+}
+/* 深色（跟随系统） */
+@media (prefers-color-scheme: dark){
+  :root[data-theme="auto"]{
+    --bg:#14130f;
+    --bg-2:#1a1812;
+    --card:#211f17;
+    --card-2:#26231a;
+    --ink:#eee7d7;
+    --ink-2:#c1b7a3;
+    --ink-3:#918873;
+    --line:#34312a;
+    --line-2:#4b463b;
+    --accent:#e0703f;
+    --accent-2:#f18d5b;
+    --accent-soft:#34251c;
+    --gold:#cba45a;
+    --head:#0e0d0b;
+    --head-2:#181610;
+    --head-ink:#f5efe2;
+    --head-dim:#a99e8a;
+    --ok:#80cf8c;
+    --ok-bg:#1b2a1c;
+    --red:#f19388;
+    --red-bg:#2f1b19;
+    --purple:#b99ef2;
+    --purple-bg:#241e33;
+    --orange:#e9a066;
+    --ref-bg:#282419;
+    --ref-line:#a9873f;
+    --shadow:0 10px 30px rgba(0,0,0,.4);
+    --shadow-sm:0 2px 10px rgba(0,0,0,.35);
+  }
+}
+
+/* 字号三档（缩放 rem，整体略缩放） */
+html{font-size:16px}
+html[data-font="sm"]{font-size:14.8px}
+html[data-font="lg"]{font-size:17.4px}
+
+/* ---------- 基础 ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:1rem;
+  line-height:1.78;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;height:auto}
+a{color:var(--accent-2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+.wrap{width:min(100% - 2.4rem,var(--wrap));margin-inline:auto}
+@media (max-width:680px){.wrap{width:min(100% - 1.5rem,var(--wrap))}}
+.skip{position:fixed;left:8px;top:-60px;z-index:200;background:var(--accent);color:#fff;padding:.5rem .9rem;border-radius:10px;transition:top .15s}
+.skip:focus{top:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+::selection{background:var(--accent);color:#fff}
+
+/* ---------- 顶部大标题（hero） ---------- */
+.mast{
+  background:
+    radial-gradient(1200px 420px at 12% -10%, rgba(179,71,31,.34), transparent 62%),
+    radial-gradient(900px 380px at 96% 0%, rgba(149,118,42,.22), transparent 60%),
+    linear-gradient(160deg,var(--head-2),var(--head));
+  color:var(--head-ink);
+  border-bottom:3px solid var(--accent);
+  padding:1.9rem 0 1.7rem;
+}
+.mast-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.15rem}
+.home-link{display:inline-flex;align-items:center;gap:.4rem;color:var(--head-dim);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(245,239,226,.22);padding:.34rem .7rem;border-radius:999px;transition:color .15s,border-color .15s}
+.home-link:hover{color:var(--head-ink);border-color:rgba(245,239,226,.5);text-decoration:none}
+.hero-eyebrow{margin:0 0 .35rem;font-size:.66rem;letter-spacing:.26em;color:var(--accent);text-transform:uppercase;font-weight:700}
+.team-name{margin:0;font-size:clamp(1.85rem,4.6vw,3rem);line-height:1.12;letter-spacing:-.02em;font-weight:800;color:var(--head-ink);display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap}
+.team-en{font-size:.24em;letter-spacing:.2em;color:var(--head-dim);font-weight:600;text-transform:uppercase}
+.team-sub{margin:.4rem 0 0;color:var(--head-dim);font-size:.98rem;letter-spacing:.02em}
+.mast-meta{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.72rem;line-height:1.5;padding:.2rem .62rem;border-radius:999px;border:1px solid rgba(245,239,226,.24);color:var(--head-dim);letter-spacing:.02em}
+.chip.ver{border-color:rgba(224,112,63,.55);color:#f0b48f;background:rgba(179,71,31,.2);font-weight:700;letter-spacing:.06em}
+.chip.src{max-width:100%}
+.chip.src b{color:var(--head-ink);font-weight:600}
+/* 工具按钮 */
+.tools{display:flex;gap:.4rem;align-items:center}
+.tool-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.36rem;
+  min-width:2.5rem;height:2.5rem;padding:0 .58rem;
+  background:rgba(245,239,226,.07);color:var(--head-ink);
+  border:1px solid rgba(245,239,226,.22);border-radius:12px;
+  font-size:.76rem;letter-spacing:.02em;cursor:pointer;
+  transition:background .15s,border-color .15s,transform .1s;
+}
+.tool-btn:hover{background:rgba(245,239,226,.16);border-color:rgba(245,239,226,.42)}
+.tool-btn:active{transform:translateY(1px)}
+.tool-btn svg{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tool-btn .tb-label{display:none}
+@media (min-width:760px){.tool-btn .tb-label{display:inline}}
+
+/* ---------- 板块导航 ---------- */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.nav-in{display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:.35rem 0}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:.34rem;padding:.5rem .72rem;border-radius:9px;color:var(--ink-2);font-size:.86rem;font-weight:600;white-space:nowrap;letter-spacing:.01em}
+.nav a .n{font-size:.62rem;letter-spacing:.08em;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.nav a:hover{background:var(--card-2);color:var(--ink);text-decoration:none}
+.nav a.on{color:var(--accent-2);background:var(--accent-soft)}
+.nav a.on .n{color:var(--accent-2)}
+
+/* ---------- 主内容区 ---------- */
+main{padding:1.8rem 0 3rem;min-height:60vh}
+.sec{margin:0 0 2.8rem;scroll-margin-top:84px}
+.sec-head{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;padding-bottom:.55rem;border-bottom:2px solid var(--line-2)}
+.sec-num{font-family:var(--font-mono);font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.1em;border:1px solid var(--line-2);border-radius:999px;padding:.06rem .5rem;line-height:1.7}
+.sec-head h2{margin:0;font-size:1.42rem;letter-spacing:-.01em;font-weight:800}
+.sec-title-en{margin-left:auto;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.sec-note{color:var(--ink-3);font-size:.8rem;margin:-.5rem 0 1rem}
+@media (max-width:680px){.sec{margin-bottom:2.1rem}.sec-head h2{font-size:1.22rem}.sec-title-en{display:none}}
+
+/* 卡片 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.25rem 1.35rem}
+@media (max-width:680px){.panel{padding:.95rem .95rem;border-radius:14px}}
+
+/* 概览子卡 */
+.ov-block{margin-bottom:1.1rem}
+.ov-block:last-child{margin-bottom:0}
+.ov-card-head{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.55rem}
+.ov-card-head h3{margin:0;font-size:1.06rem;font-weight:800;letter-spacing:.01em}
+.ov-card-head .tag{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:.05rem .46rem}
+details.cover-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:.6rem;margin-bottom:.55rem}
+details.cover-fold>summary::-webkit-details-marker{display:none}
+details.cover-fold>summary h3{margin:0;font-size:1.06rem;font-weight:800}
+details.cover-fold>summary .tag{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:.05rem .46rem}
+details.cover-fold>summary::after{content:"▾";margin-left:auto;color:var(--ink-3);transition:transform .15s}
+details.cover-fold[open]>summary::after{transform:rotate(180deg)}
+
+/* ---------- 正文块 ---------- */
+.blocks>*:first-child{margin-top:0}
+.blocks>*:last-child{margin-bottom:0}
+.blk-p{margin:.58em 0;line-height:1.88;color:var(--ink);overflow-wrap:anywhere}
+.blk-h2{margin:1.35em 0 .5em;font-size:1.12rem;font-weight:800;color:var(--ink);letter-spacing:.01em;padding-left:.62rem;border-left:3px solid var(--accent);line-height:1.45}
+.blk-h2:first-child{margin-top:0}
+.blk-h3{margin:1.25em 0 .45em;font-size:1rem;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.blk-h3:first-child{margin-top:0}
+.blk-ul{margin:.5em 0 .7em;padding-left:1.35em}
+.blk-li{margin:.22em 0;line-height:1.8;overflow-wrap:anywhere}
+.blk-li.lv2{margin-left:1.15em;list-style:circle;color:var(--ink-2)}
+.blk-note,.blk-faq,.blk-update,.blk-warn,.blk-ref{border-radius:10px;padding:.62rem .82rem;margin:.7em 0;overflow-wrap:anywhere;position:relative}
+.blk-note{background:var(--ok-bg);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 26%,transparent);border-left:4px solid var(--ok);font-size:.94rem;line-height:1.78}
+.blk-faq{background:var(--red-bg);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 26%,transparent);border-left:4px solid var(--red);font-size:.94rem;line-height:1.78}
+.blk-update{background:var(--purple-bg);color:var(--purple);border:1px solid color-mix(in srgb,var(--purple) 26%,transparent);border-left:4px solid var(--purple);font-size:.92rem;line-height:1.75}
+.blk-warn{background:var(--red-bg);color:var(--red);border:1px solid color-mix(in srgb,var(--red) 34%,transparent);border-left:4px solid var(--red);font-weight:600;font-size:.94rem;line-height:1.78}
+.blk-ref{background:var(--ref-bg);border:1px solid color-mix(in srgb,var(--ref-line) 30%,transparent);border-left:4px solid var(--ref-line);color:var(--ink-2);font-size:.875rem;line-height:1.72;padding:.5rem .75rem}
+/* 行内颜色（与 PDF 颜色语义一致） */
+.rn{color:var(--ok)}
+.rr{color:var(--red)}
+.ru{color:var(--purple)}
+.ra{color:var(--orange);font-weight:600}
+.rb{font-weight:700}
+.ri{font-style:italic}
+
+/* 图片 */
+.blk-fig{margin:.9rem auto;text-align:center}
+.blk-fig img{border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow-sm);background:var(--card-2);cursor:zoom-in}
+.blk-fig figcaption{font-size:.72rem;color:var(--ink-3);margin-top:.35rem}
+.img-missing{display:block;border:1px dashed var(--line-2);border-radius:10px;padding:.8rem;color:var(--ink-3);font-size:.78rem;font-family:var(--font-mono);text-align:center}
+
+/* ---------- 条目卡（装备 / 计谋） ---------- */
+.item-list{display:flex;flex-direction:column;gap:.9rem}
+.item{padding:1.05rem 1.2rem 1.15rem}
+.item-head{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .45rem}
+.item-head h3{margin:0;font-size:1.08rem;font-weight:800;letter-spacing:.01em;color:var(--ink)}
+.item-idx{font-family:var(--font-mono);font-size:.66rem;color:var(--accent);border:1px solid var(--line-2);border-radius:6px;padding:0 .32rem;line-height:1.6;flex:0 0 auto}
+.item-page{margin-left:auto;font-size:.64rem;color:var(--ink-3);font-family:var(--font-mono);letter-spacing:.04em;white-space:nowrap}
+@media (max-width:680px){.item{padding:.85rem .9rem}.item-head{flex-wrap:wrap}.item-head h3{width:100%}}
+
+/* ---------- 特工卡 ---------- */
+.op-list{display:flex;flex-direction:column;gap:1.15rem}
+.op{overflow:hidden;scroll-margin-top:88px}
+.op-head{display:flex;align-items:center;gap:.6rem;padding:.85rem 1.1rem .7rem;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--card-2))}
+.op-head h3{margin:0;font-size:1.14rem;font-weight:800;letter-spacing:.01em}
+.op-idx{font-family:var(--font-mono);font-size:.66rem;color:var(--head-ink);background:var(--accent);border-radius:6px;padding:.1rem .42rem;letter-spacing:.06em;flex:0 0 auto}
+.op-body{padding:.95rem 1.1rem 1.05rem}
+.op-media{padding:1rem 1.1rem 0;background:var(--card-2);border-bottom:1px solid var(--line)}
+.op-card{margin:0 0 .7rem;text-align:center}
+.op-card img{display:block;width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow-sm);background:#0d0c0a;cursor:zoom-in}
+.op-kw{margin:0 0 .95rem;text-align:center}
+.op-kw img{display:block;width:min(100%,720px);margin:0 auto;border-radius:8px;border:1px solid var(--line);background:#0d0c0a;cursor:zoom-in}
+@media (max-width:680px){.op-head{padding:.7rem .8rem}.op-body{padding:.8rem .8rem .9rem}.op-media{padding:.7rem .8rem 0}}
+
+/* 内联 intro */
+.intro-blocks{margin-bottom:1rem}
+
+/* ---------- 比赛记录表 ---------- */
+.record-hint{color:var(--ink-3);font-size:.8rem;margin:-.4rem 0 1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.record-actions{display:flex;gap:.45rem;margin-left:auto;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:10px;padding:.42rem .85rem;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--card-2);border-color:var(--accent)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.accent:hover{background:var(--accent-2)}
+.btn.small{padding:.26rem .6rem;font-size:.72rem;border-radius:8px}
+.record-flex{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.record-table-wrap{flex:1 1 calc(50% - .5rem);min-width:min(100%,340px)}
+.record-table-wrap.full{flex:1 1 100%}
+@media (max-width:820px){.record-table-wrap{flex:1 1 100%}}
+.record-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.86rem}
+.record-table thead th{background:var(--card-2);border-bottom:1px solid var(--line-2);padding:.5rem .55rem;font-size:.74rem;letter-spacing:.08em;color:var(--ink-2);text-align:center;font-weight:700}
+.record-table thead th:first-child{text-align:left;letter-spacing:.04em}
+.record-table tbody th,.record-table tbody td{border-bottom:1px solid var(--line);padding:.32rem .55rem;vertical-align:middle}
+.record-table tbody tr:last-child th,.record-table tbody tr:last-child td{border-bottom:none}
+.record-table .grp th{background:var(--accent-soft);color:var(--accent-2);text-align:left;font-size:.8rem;letter-spacing:.02em;font-weight:800;padding:.45rem .55rem}
+.record-table .row-label{text-align:left;font-weight:500;color:var(--ink);line-height:1.55;max-width:15rem;overflow-wrap:anywhere}
+.record-table td.cell{width:5.2rem;text-align:center}
+.record-table .cell input[type="checkbox"]{width:1.05rem;height:1.05rem;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+.record-table .cell input[type="text"],.record-table .cell input[type="number"]{width:100%;min-width:3.2rem;border:1px solid var(--line-2);border-radius:7px;background:var(--bg-2);color:var(--ink);padding:.22rem .35rem;font-family:inherit;font-size:.85rem;text-align:center}
+.record-table .cell input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+.record-table .cell input[type="number"]::-webkit-outer-spin-button,.record-table .cell input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.record-table .cell input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.record-table .img-row td{text-align:center;padding:.6rem}
+.record-table .img-row img{max-height:220px;cursor:zoom-in;border-radius:8px}
+@media (max-width:680px){.record-table{font-size:.8rem}.record-table .row-label{max-width:none}.record-table td.cell{width:3.6rem}.record-table tbody th,.record-table tbody td{padding:.3rem .4rem}}
+
+/* ---------- 页脚 ---------- */
+.foot{border-top:1px solid var(--line);background:var(--bg-2);padding:1.8rem 0 2.4rem;color:var(--ink-2);font-size:.78rem;line-height:1.85}
+.foot .lead-legal{font-size:.85rem;color:var(--ink);border-left:3px solid var(--accent);padding-left:.8rem;margin:0 0 .85rem;font-weight:600}
+.foot p{margin:.32rem 0}
+.foot .links{margin-top:.9rem;display:flex;gap:1rem;flex-wrap:wrap}
+.foot .links a{color:var(--accent-2);font-weight:600}
+.foot .build-stamp{color:var(--ink-3);font-size:.7rem;margin-top:.8rem;font-family:var(--font-mono)}
+
+/* ---------- 总目录 ---------- */
+.idx-hero{padding:2.4rem 0 2rem;text-align:left}
+.idx-hero h1{font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.15;margin:0;font-weight:850;letter-spacing:-.02em}
+.idx-hero .en{display:block;font-size:.7rem;letter-spacing:.3em;color:var(--accent);margin-bottom:.55rem;text-transform:uppercase;font-weight:700}
+.idx-hero p{margin:.65rem 0 0;color:var(--head-dim);font-size:.9rem;max-width:46rem}
+.idx-toolbar{display:flex;gap:.6rem;align-items:center;margin:1.1rem 0 0;flex-wrap:wrap}
+.idx-filter{flex:1 1 240px;max-width:340px;display:flex;align-items:center;gap:.5rem;background:rgba(245,239,226,.08);border:1px solid rgba(245,239,226,.26);border-radius:12px;padding:.45rem .7rem}
+.idx-filter svg{width:1rem;height:1rem;flex:0 0 auto;stroke:var(--head-dim);fill:none;stroke-width:2;stroke-linecap:round}
+.idx-filter input{flex:1;background:transparent;border:none;color:var(--head-ink);font-family:inherit;font-size:.86rem;outline:none;min-width:0}
+.idx-filter input::placeholder{color:var(--head-dim)}
+.idx-count{color:var(--head-dim);font-size:.74rem;letter-spacing:.06em;font-family:var(--font-mono)}
+.idx-tools{display:flex;gap:.4rem;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:.85rem}
+.team-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.05rem 1.15rem;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s;min-height:100%}
+.team-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow);text-decoration:none}
+.team-card .tc-top{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.team-card .tc-name{font-size:1.24rem;font-weight:800;letter-spacing:.01em}
+.team-card .tc-en{font-size:.62rem;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;font-weight:700}
+.team-card .tc-ver{margin-left:auto;font-size:.64rem;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:.06rem .5rem;letter-spacing:.04em;white-space:nowrap}
+.team-card .tc-sub{margin:.45rem 0 0;color:var(--ink-2);font-size:.84rem;line-height:1.6;flex:1}
+.team-card .tc-meta{margin-top:.7rem;padding-top:.55rem;border-top:1px dashed var(--line-2);display:flex;gap:.8rem;flex-wrap:wrap;font-size:.7rem;color:var(--ink-3);letter-spacing:.02em}
+.team-card .tc-meta b{color:var(--ink-2);font-weight:650}
+.team-card.hide{display:none}
+.core-card{grid-column:1/-1;display:flex;align-items:center;gap:1rem;background:linear-gradient(135deg,var(--head-2),var(--head));border:1px solid var(--head-2);color:var(--head-ink);border-radius:var(--radius);padding:1.25rem 1.4rem;box-shadow:var(--shadow);transition:transform .15s}
+.core-card:hover{transform:translateY(-2px);text-decoration:none}
+.core-card .cc-badge{flex:0 0 auto;width:3.2rem;height:3.2rem;border-radius:14px;background:rgba(224,112,63,.2);border:1px solid rgba(224,112,63,.5);display:grid;place-items:center;color:#f0b48f;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+.core-card .cc-body{min-width:0}
+.core-card .cc-title{display:block;margin:0;font-size:1.16rem;font-weight:800;color:var(--head-ink);line-height:1.4}
+.core-card .cc-sub{display:block;margin:.2rem 0 0;font-size:.78rem;color:var(--head-dim);line-height:1.6}
+.core-card .cc-go{margin-left:auto;flex:0 0 auto;color:#f0b48f;font-size:.78rem;font-weight:700;letter-spacing:.05em}
+.idx-empty{border:1px dashed var(--line-2);border-radius:16px;padding:2rem 1rem;text-align:center;color:var(--ink-3);font-size:.86rem}
+@media (max-width:680px){.core-card{flex-wrap:wrap}.core-card .cc-go{margin-left:0}.idx-hero{padding:1.7rem 0 1.4rem}}
+
+/* ---------- 核心规则页 ---------- */
+.core-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:2rem;align-items:start}
+.toc{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem .9rem 1rem;box-shadow:var(--shadow-sm);font-size:.8rem;scrollbar-width:thin}
+.toc-title{display:flex;align-items:center;justify-content:space-between;font-size:.68rem;letter-spacing:.2em;color:var(--ink-3);text-transform:uppercase;font-weight:700;margin:0 0 .5rem;padding:0 .3rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:.24rem .45rem;border-radius:7px;color:var(--ink-2);line-height:1.5}
+.toc a:hover{background:var(--card-2);color:var(--ink);text-decoration:none}
+.toc a.on{background:var(--accent-soft);color:var(--accent-2);font-weight:700}
+.toc .lvl2 a{padding-left:1.15rem;font-size:.78rem;color:var(--ink-3)}
+.toc .lvl2 a.on{color:var(--accent-2)}
+.toc .lvl3 a{padding-left:1.85rem;font-size:.75rem;color:var(--ink-3)}
+.core-sections{min-width:0}
+.core-sec{scroll-margin-top:84px;margin-bottom:2.4rem}
+.core-sec .sec-head h2{font-size:1.28rem}
+.core-sec .sec-head{border-bottom:1px solid var(--line-2)}
+.core-page .mast{padding:1.7rem 0 1.5rem}
+.toc-mobile{display:none}
+@media (max-width:900px){
+  .core-layout{display:block}
+  .toc{display:none}
+  .toc-mobile{display:block;position:static;max-height:none;margin-bottom:1.2rem}
+  .toc-mobile>summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;align-items:center;gap:.5rem;padding:.2rem .1rem}
+  .toc-mobile>summary::-webkit-details-marker{display:none}
+  .toc-mobile>summary::after{content:"▾";margin-left:auto;color:var(--ink-3);transition:transform .15s}
+  .toc-mobile[open]>summary::after{transform:rotate(180deg)}
+}
+
+/* ---------- 搜索 / 打印 / 放大 覆盖层 ---------- */
+.overlay{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:6vh 1rem 1rem;background:rgba(20,17,12,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.overlay[hidden]{display:none}
+.ov-box{width:min(100%,660px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column;max-height:82vh}
+.ov-head{display:flex;align-items:center;gap:.6rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line);background:var(--card-2)}
+.ov-head h2{margin:0;font-size:.98rem;font-weight:800}
+.ov-close{margin-left:auto;border:none;background:transparent;color:var(--ink-2);font-size:1.35rem;line-height:1;cursor:pointer;border-radius:8px;width:2rem;height:2rem}
+.ov-close:hover{background:var(--line);color:var(--ink)}
+.search-input{width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-family:inherit;font-size:1.02rem;padding:.95rem 1.1rem;outline:none}
+.search-input::placeholder{color:var(--ink-3)}
+.search-results{overflow:auto;padding:.4rem .45rem .7rem;scrollbar-width:thin}
+.sr-item{display:block;width:100%;text-align:left;border:none;background:transparent;color:var(--ink);padding:.55rem .7rem;border-radius:10px;cursor:pointer;font-family:inherit;font-size:.86rem}
+.sr-item:hover,.sr-item.active{background:var(--accent-soft)}
+.sr-meta{display:flex;gap:.5rem;align-items:baseline;font-size:.64rem;color:var(--ink-3);letter-spacing:.04em;margin-bottom:.15rem}
+.sr-kind{color:var(--accent-2);font-weight:700;letter-spacing:.06em}
+.sr-title{font-weight:700;color:var(--ink);font-size:.9rem;margin-bottom:.1rem;display:block;line-height:1.5}
+.sr-text{color:var(--ink-2);line-height:1.6;font-size:.82rem;overflow-wrap:anywhere}
+.sr-text mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--ink);border-radius:3px;padding:0 .12em}
+.sr-empty{color:var(--ink-3);font-size:.84rem;padding:1.1rem;text-align:center}
+.search-tip{font-size:.68rem;color:var(--ink-3);padding:.5rem 1.1rem;border-top:1px solid var(--line);letter-spacing:.02em}
+/* 打印面板 */
+.print-opts{overflow:auto;padding:.5rem .8rem .8rem;scrollbar-width:thin}
+.print-opt{display:flex;align-items:center;gap:.6rem;padding:.52rem .55rem;border-bottom:1px dashed var(--line);cursor:pointer}
+.print-opt:last-child{border-bottom:none}
+.print-opt input{width:1.15rem;height:1.15rem;accent-color:var(--accent);cursor:pointer;flex:0 0 auto}
+.print-opt .po-label{font-size:.9rem;font-weight:600}
+.print-opt .po-num{font-family:var(--font-mono);font-size:.66rem;color:var(--ink-3);margin-right:.15rem}
+.print-opt .po-empty{margin-left:auto;font-size:.68rem;color:var(--ink-3)}
+.print-opt.disabled{opacity:.45}
+.ov-actions{display:flex;gap:.5rem;padding:.8rem 1.1rem;border-top:1px solid var(--line);background:var(--card-2);flex-wrap:wrap}
+.ov-actions .spacer{flex:1}
+/* 图片放大 */
+.lightbox{background:rgba(10,9,7,.86);align-items:center;padding:1rem}
+.lightbox .lb-box{max-width:min(96vw,1200px);max-height:92vh;overflow:auto;display:block;background:transparent;border:none;box-shadow:none}
+.lightbox img{max-width:100%;max-height:88vh;border-radius:10px;display:block;margin:0 auto}
+.lightbox .lb-close{position:fixed;top:.8rem;right:.9rem;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;width:2.6rem;height:2.6rem;font-size:1.4rem;cursor:pointer;z-index:2}
+/* 回到顶部 */
+.to-top{position:fixed;right:1rem;bottom:1.1rem;z-index:60;width:2.75rem;height:2.75rem;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;display:none;align-items:center;justify-content:center}
+.to-top.show{display:inline-flex}
+.to-top svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:680px){.to-top{right:.7rem;bottom:.8rem}}
+/* 命中闪一下 */
+.flash{animation:flash-hit 1.5s ease-out}
+@keyframes flash-hit{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 75%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+mark.jump{background:color-mix(in srgb,var(--accent) 32%,transparent);color:var(--ink);border-radius:3px}
+
+/* ---------- 打印 ---------- */
+#print-head{display:none}
+@media print{
+  @page{margin:13mm 12mm}
+  :root{--bg:#fff;--card:#fff;--ink:#111;--ink-2:#333;--line:#ccc;--line-2:#bbb}
+  html{font-size:10.5pt}
+  body{background:#fff;color:#111;line-height:1.6}
+  .mast,.nav,.tools,.skip,.foot,.to-top,.overlay,#search,#print-menu,.lightbox,.record-actions,.record-hint,.search-tip{display:none !important}
+  main{padding:0}
+  .wrap{width:100%;max-width:none}
+  .sec{break-before:page;page-break-before:always;margin:0 0 1rem;scroll-margin-top:0}
+  .sec.print-first{break-before:auto;page-break-before:auto}
+  .sec.print-skip{display:none !important}
+  #print-head{display:block !important;margin:0 0 10mm;padding:0 0 6px;border-bottom:1.5px solid #333}
+  #print-head .ph-title{font-size:15pt;font-weight:800;margin:0;line-height:1.3}
+  #print-head .ph-title .ph-en{font-size:8pt;letter-spacing:.12em;color:#555;margin-left:6px}
+  #print-head .ph-meta{font-size:8.5pt;color:#333;margin:2px 0 0}
+  #print-head .ph-legal{font-size:7.6pt;color:#666;margin:3px 0 0}
+  .card,.panel,.op,.item{box-shadow:none !important;border:1px solid #ccc !important;break-inside:avoid;page-break-inside:avoid;background:#fff !important}
+  .op{break-inside:avoid}
+  .blk-note,.blk-faq,.blk-update,.blk-warn,.blk-ref{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .blk-note{background:#f0f7ef !important;color:#1e5a26 !important}
+  .blk-faq,.blk-warn{background:#fbeeed !important;color:#8f1f17 !important}
+  .blk-update{background:#f2eefb !important;color:#4c2e8f !important}
+  .blk-ref{background:#f6f2e6 !important;color:#333 !important}
+  .op-card img,.op-kw img,.blk-fig img{box-shadow:none !important;border:1px solid #bbb !important}
+  .op-media{background:#fff !important}
+  .op-head{background:#fff !important}
+  .record-table{font-size:8.5pt}
+  .record-table .cell input{background:#fff !important;border:1px solid #999 !important;color:#000 !important}
+  .record-table thead th{background:#eee !important}
+  .blockquote{break-inside:avoid}
+  a[href]::after{content:""}
+}
+/* 减少动态效果 */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+html{scroll-behavior:smooth}
+
+/* ---------- 补充：来源页码 / 核心规则层级 / 目录无链接项 ---------- */
+.sec-page{margin-left:auto;font-family:var(--font-mono);font-size:.66rem;color:var(--ink-3);letter-spacing:.04em;white-space:nowrap}
+@media (max-width:680px){.sec-page{display:none}}
+.core-sec.lvl2{margin-bottom:1.7rem}
+.core-sec.lvl2 .sec-head h2,.core-sec.lvl3 .sec-head h2{font-size:1.02rem}
+.core-sec.lvl2 .sec-head,.core-sec.lvl3 .sec-head{border-bottom:1px solid var(--line)}
+.toc .lvl1>a{font-weight:600;color:var(--ink)}
+.toc-plain{display:block;padding:.24rem .45rem;color:var(--ink-3);font-size:.79rem;line-height:1.5}
+.toc .lvl2 .toc-plain{padding-left:1.15rem;font-size:.75rem}
+.team-card[style]{cursor:default}
+
+/* ---------- 补充：主题图标显隐 ---------- */
+.th-ico{display:none}
+html[data-theme="auto"] .th-auto{display:inline}
+html[data-theme="light"] .th-light{display:inline}
+html[data-theme="dark"] .th-dark{display:inline}
+
+/* ---------- 补充：手机端顶栏 ---------- */
+@media (max-width:680px){
+  .mast{padding:1.15rem 0 1.15rem}
+  .mast-top{flex-wrap:wrap;gap:.55rem;margin-bottom:.85rem}
+  .tools{margin-left:auto}
+  .team-name{gap:.3rem}
+  .team-en{font-size:.27em;letter-spacing:.14em}
+  .team-sub{font-size:.9rem}
+  .chip{font-size:.68rem}
+  .chip.src{flex:1 1 100%}
+}
+@media (max-width:420px){
+  .tool-btn{min-width:2.3rem;height:2.3rem;padding:0 .45rem}
+}
+
+/* ---------- 补充：核心规则页打印不强制每节分页 ---------- */
+@media print{
+  body[data-page="core"] .sec{break-before:auto !important;page-break-before:auto !important;margin-bottom:.8rem}
+  body[data-page="core"] .panel{break-inside:auto !important;page-break-inside:auto !important;padding:.35rem .5rem}
+  body[data-page="core"] .blk-fig img{max-height:105mm;width:auto}
+  body[data-page="core"] .blk-p{font-size:9.6pt;line-height:1.55}
+  body[data-page="core"] .blk-h2{font-size:11pt}
+  body[data-page="core"] .blk-h3{font-size:10.2pt}
+  body[data-page="core"] .blk-li{font-size:9.6pt;line-height:1.55}
+  body[data-page="core"] .blk-note,body[data-page="core"] .blk-faq,body[data-page="core"] .blk-update,
+  body[data-page="core"] .blk-warn{font-size:9pt;line-height:1.5}
+  body[data-page="core"] .blk-ref{font-size:8.6pt;line-height:1.45}
+  .toc,.toc-mobile,.idx-toolbar,.mast-top .tools{display:none !important}
+}
+
 </style>
 </head>
-<body>
-<header><div class="wrap">
-  <h1>杀戮小队 队伍辅助<span class="en">Kill Team 3E · Team Helper</span></h1>
-  <p class="lead">Kill Team 队伍指南：卡片、武器、计谋、装备与编队。忠实呈现中文资料；有可回查 GW 英文依据的内容标注版本和来源，不自行补写缺失解释。</p>
-  <div class="chips">
-    <span class="chip a">非官方 · 自建</span>
-    <span class="chip">手机 / 电脑</span>
-    <span class="chip">断网可用</span>
-    <span class="chip">公开版不含官方美术</span>
-  </div>
-</div></header>
-<main><div class="wrap">
-  <h2>已完成的队伍</h2>
-  <div class="grid">
-      <a class="team" href="./angels-of-death.html">
-        <div class="top"><b>死亡天使</b><span class="en">Angels of Death</span><span class="ver">汉化 v11.2</span></div>
-        <div class="source">GW本地英文快照 · 2026-08-26 · 当前线上版本待核</div>
-        <p>星际战士打击小队</p>
-        <div class="stats">
-          <span>特工 <b>9</b></span><span>计谋 <b>8</b></span>
-          <span>装备 <b>19</b></span><span>更新 <b>29</b></span>
-        </div>
-        <div class="chips"><span class="chip a">安全保护</span><span class="chip a">搜索与摧毁</span></div>
-        <div class="go">打开队伍页 →</div>
-      </a>
-      <a class="team" href="./exaction-squad.html">
-        <div class="top"><b>强征小队</b><span class="en">Exaction Squad</span><span class="ver">汉化 v11.0</span></div>
-        <div class="source">GW本地英文快照 · 2026-10-28 · 当前线上版本待核</div>
-        <p>法务部执行部队</p>
-        <div class="stats">
-          <span>特工 <b>12</b></span><span>计谋 <b>8</b></span>
-          <span>装备 <b>19</b></span><span>更新 <b>29</b></span>
-        </div>
-        <div class="chips"><span class="chip a">搜索与摧毁</span><span class="chip a">安全保护</span></div>
-        <div class="go">打开队伍页 →</div>
-      </a>
-      <a class="team" href="./legionaries.html">
-        <div class="top"><b>军团</b><span class="en">Legionaries</span><span class="ver">汉化 v11.1</span></div>
-        <div class="source">GW本地英文快照 · 2026-10-28 · 当前线上版本待核</div>
-        <p>混沌星际战士老兵</p>
-        <div class="stats">
-          <span>特工 <b>10</b></span><span>计谋 <b>8</b></span>
-          <span>装备 <b>19</b></span><span>更新 <b>29</b></span>
-        </div>
-        <div class="chips"><span class="chip a">安全保护</span><span class="chip a">搜索与摧毁</span></div>
-        <div class="go">打开队伍页 →</div>
-      </a>
-      <a class="team" href="./plague-marines.html">
-        <div class="top"><b>瘟疫战士</b><span class="en">Plague Marines</span><span class="ver">汉化 v11.5</span></div>
-        <div class="source">GW本地英文快照 · 2026-10-28 · 当前线上版本待核</div>
-        <p>死亡守卫受选战士</p>
-        <div class="stats">
-          <span>特工 <b>7</b></span><span>计谋 <b>8</b></span>
-          <span>装备 <b>17</b></span><span>更新 <b>10</b></span>
-        </div>
-        <div class="chips"><span class="chip a">安全保护</span><span class="chip a">搜索与摧毁</span></div>
-        <div class="go">打开队伍页 →</div>
-      </a>
-      <a class="team" href="./raveners.html">
-        <div class="top"><b>蛇虫</b><span class="en">Raveners</span><span class="ver">汉化 v11.2</span></div>
-        <div class="source">GW本地英文快照 · 2026-10-28 · 当前线上版本待核</div>
-        <p>隧道中的隐秘袭者</p>
-        <div class="stats">
-          <span>特工 <b>6</b></span><span>计谋 <b>8</b></span>
-          <span>装备 <b>19</b></span><span>更新 <b>14</b></span>
-        </div>
-        <div class="chips"><span class="chip a">渗透</span><span class="chip a">搜索与摧毁</span></div>
-        <div class="go">打开队伍页 →</div>
-      </a></div>
-</div></main>
-<footer><div class="wrap">
-  <div class="legal">
-    <h3>免责声明</h3>
-    <p>本页是玩家自建的《战锤 40,000：杀戮小队》第三版辅助工具，<b>非官方产品</b>，<b>不盈利、不带广告、不售卖</b>，仅供个人对局查阅使用。</p>
-    <p>页面内出现的规则文本整理自社区人工汉化版规则与官方英文规则；模型照片、徽记等美术资源版权归 <b>Games Workshop</b> 所有，此处仅作规则识别与教学参考之用。如版权方认为不妥，请联系删除，我们会立即下架相关内容。</p>
-    <p>数据可能存在版本差异或笔误；正式比赛请以官方最新规则书、任务包与官方 FAQ 为准，并与裁判确认。</p>
-  </div>
-  <p class="src">数据来源：各队「人工汉化版小队规则」+ GW 官方英文小队规则 + 中文 AI 精校总规。</p>
-  <p>生成时间 <code>2026-12-03</code> · 由 kt-helper 自动生成</p>
+<body data-page="index">
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast"><div class="wrap"><div class="mast-top"><span class="home-link" aria-hidden="true">人工汉化规则 · 美化阅读版</span><div class="tools" role="group" aria-label="阅读设置"><button class="tool-btn" id="theme-btn" type="button" title="深浅色" aria-label="切换深浅色"><svg class="th-ico th-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg><svg class="th-ico th-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg><svg class="th-ico th-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="tb-label">跟随系统</span></button><button class="tool-btn" id="font-btn" type="button" title="字号" aria-label="切换字号"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 10 4h2l6 16"/><path d="M6.5 14h9"/></svg><span class="tb-label">标准</span></button></div></div><div class="idx-hero"><p class="en">KILL TEAM · 第三版 · 人工汉化</p><h1>杀戮小队 人工汉化规则大全</h1><p>《人工汉化小队规则大全》与《杀戮小队 三版 官中修订版 v12.0》这两批人工汉化 PDF 的美化阅读版：正文逐字取自 PDF，仅做排版、导航、搜索、打印与记录表。</p><div class="idx-toolbar"><label class="idx-filter" for="idx-filter"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/></svg><input id="idx-filter" type="search" placeholder="筛选队伍：中文名 / 英文名 / 副标题" aria-label="筛选队伍" autocomplete="off" spellcheck="false"></label><span class="idx-count" id="idx-count">48 支</span></div></div></div></header>
+<main id="main" class="wrap">
+<div class="grid" id="idx-grid"><a class="core-card" href="./core-rules.html"><span class="cc-badge">总规</span><span class="cc-body"><span class="cc-title">核心规则 · v12.0</span><span class="cc-sub">目录 83 条 · 115 页 · 人工汉化《杀戮小队 三版 官中修订版 v12.0.pdf》</span></span><span class="cc-go">打开 →</span></a><a class="team-card" href="./xv26-stealth-battlesuit.html" data-team data-text="XV26 隐形战斗服 XV26 STEALTH BATTLESUIT 融于环境的隐形杀手"><div class="tc-top"><span class="tc-name">XV26 隐形战斗服</span><span class="tc-en">XV26 STEALTH BATTLESUIT</span><span class="tc-ver">v1.3</span></div><p class="tc-sub">融于环境的隐形杀手</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./scout-squad.html" data-team data-text="侦查小队 SCOUT SQUAD 星际战士新进者"><div class="tc-top"><span class="tc-name">侦查小队</span><span class="tc-en">SCOUT SQUAD</span><span class="tc-ver">v11.4</span></div><p class="tc-sub">星际战士新进者</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>6</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./legionaries.html" data-team data-text="军团 LEGIONARY 混沌星际战士老兵"><div class="tc-top"><span class="tc-name">军团</span><span class="tc-en">LEGIONARY</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">混沌星际战士老兵</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>10</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./canoptek-circle.html" data-team data-text="冥工之环 CANOPTEK CIRCLE 幽冥中的造物巧匠"><div class="tc-top"><span class="tc-name">冥工之环</span><span class="tc-en">CANOPTEK CIRCLE</span><span class="tc-ver">v11.4</span></div><p class="tc-sub">幽冥中的造物巧匠</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>5</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./sanctifier.html" data-team data-text="净化者 SANCTIFIER 帝国虔诚的布道者"><div class="tc-top"><span class="tc-name">净化者</span><span class="tc-en">SANCTIFIER</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">帝国虔诚的布道者</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./blades-of-khaine.html" data-team data-text="凯恩之刃 BLADES OF KHAINE 艾达灵族支派武士"><div class="tc-top"><span class="tc-name">凯恩之刃</span><span class="tc-en">BLADES OF KHAINE</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">艾达灵族支派武士</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>6</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./kasrkin.html" data-team data-text="卡舍津 KASRKIN 卡迪亚特种部队"><div class="tc-top"><span class="tc-name">卡舍津</span><span class="tc-en">KASRKIN</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">卡迪亚特种部队</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./nemesis-claw.html" data-team data-text="复仇之爪 NEMESIS CLAW 午夜领主混沌星际战士"><div class="tc-top"><span class="tc-name">复仇之爪</span><span class="tc-en">NEMESIS CLAW</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">午夜领主混沌星际战士</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./inquisitorial-agent.html" data-team data-text="审判庭特勤 INQUISITORIAL AGENT 帝国审判庭特许特工"><div class="tc-top"><span class="tc-name">审判庭特勤</span><span class="tc-en">INQUISITORIAL AGENT</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">帝国审判庭特许特工</p><div class="tc-meta"><span>人工汉化 · <b>20</b> 页</span><span>特工 <b>18</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./murderwing.html" data-team data-text="屠戮之翼 MURDERWING 天空中的屠杀制造者"><div class="tc-top"><span class="tc-name">屠戮之翼</span><span class="tc-en">MURDERWING</span><span class="tc-ver">v1.4</span></div><p class="tc-sub">天空中的屠杀制造者</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./imperial-navy-breacher.html" data-team data-text="帝国海军跳帮队 IMPERIAL NAVY BREACHER 虚空登舰专家"><div class="tc-top"><span class="tc-name">帝国海军跳帮队</span><span class="tc-en">IMPERIAL NAVY BREACHER</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">虚空登舰专家</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./exaction-squad.html" data-team data-text="强征小队 EXACTION SQUAD 法务部执行部队"><div class="tc-top"><span class="tc-name">强征小队</span><span class="tc-en">EXACTION SQUAD</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">法务部执行部队</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./phobos-strike-team.html" data-team data-text="恐惧突袭小队 PHOBOS STRIKE TEAM 星际战士先锋专家"><div class="tc-top"><span class="tc-name">恐惧突袭小队</span><span class="tc-en">PHOBOS STRIKE TEAM</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">星际战士先锋专家</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>13</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./fellgor-ravager.html" data-team data-text="恶角兽掠夺者 FELLGOR RAVAGER 混沌野兽人战队"><div class="tc-top"><span class="tc-name">恶角兽掠夺者</span><span class="tc-en">FELLGOR RAVAGER</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">混沌野兽人战队</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./battleclade.html" data-team data-text="战斗支队 BATTLECLADE 欧姆尼赛亚的机械奴仆"><div class="tc-top"><span class="tc-name">战斗支队</span><span class="tc-en">BATTLECLADE</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">欧姆尼赛亚的机械奴仆</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./hand-of-the-archon.html" data-team data-text="执政官之手 HAND OF THE ARCHON 黑暗灵族阴谋团猎队"><div class="tc-top"><span class="tc-name">执政官之手</span><span class="tc-en">HAND OF THE ARCHON</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">黑暗灵族阴谋团猎队</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./pathfinder.html" data-team data-text="探路者 PATHFINDER 钛帝国侦查专家"><div class="tc-top"><span class="tc-name">探路者</span><span class="tc-en">PATHFINDER</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">钛帝国侦查专家</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>16</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./brood-brother.html" data-team data-text="族群裔兵 BROOD BROTHER 基因窃取者教派精英保镖"><div class="tc-top"><span class="tc-name">族群裔兵</span><span class="tc-en">BROOD BROTHER</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">基因窃取者教派精英保镖</p><div class="tc-meta"><span>人工汉化 · <b>16</b> 页</span><span>特工 <b>15</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./mandrakes.html" data-team data-text="曼德拉 MANDRAKES 黑暗灵族的怪异梦魇"><div class="tc-top"><span class="tc-name">曼德拉</span><span class="tc-en">MANDRAKES</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">黑暗灵族的怪异梦魇</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>6</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./warp-coven.html" data-team data-text="次元密会 WARP COVEN 千子巫师及其仆从"><div class="tc-top"><span class="tc-name">次元密会</span><span class="tc-en">WARP COVEN</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">千子巫师及其仆从</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>10</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./death-korps.html" data-team data-text="死亡军团 DEATH KORPS 克里格兵团老兵卫士"><div class="tc-top"><span class="tc-name">死亡军团</span><span class="tc-en">DEATH KORPS</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">克里格兵团老兵卫士</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./angels-of-death.html" data-team data-text="死亡天使 ANGEL OF DEATH 星际战士打击小队"><div class="tc-top"><span class="tc-name">死亡天使</span><span class="tc-en">ANGEL OF DEATH</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">星际战士打击小队</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./deathwatch.html" data-team data-text="死亡守望 DEATHWATCH 战团精英组成的杀戮小队"><div class="tc-top"><span class="tc-name">死亡守望</span><span class="tc-en">DEATHWATCH</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">战团精英组成的杀戮小队</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./celestian-insidiant.html" data-team data-text="洁天使隐伏者 CELESTIAN INSIDIANT 帝皇的虔诚女儿"><div class="tc-top"><span class="tc-name">洁天使隐伏者</span><span class="tc-en">CELESTIAN INSIDIANT</span><span class="tc-ver">v1.3</span></div><p class="tc-sub">帝皇的虔诚女儿</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./goremongers.html" data-team data-text="洒血狂 Goremongers 崇尚放血鬼的血神奴仆"><div class="tc-top"><span class="tc-name">洒血狂</span><span class="tc-en">Goremongers</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">崇尚放血鬼的血神奴仆</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./exodite-dragon-master.html" data-team data-text="流亡驭龙师 EXODITE DRAGON MASTER 流亡的致命三角"><div class="tc-top"><span class="tc-name">流亡驭龙师</span><span class="tc-en">EXODITE DRAGON MASTER</span><span class="tc-ver">v1.0</span></div><p class="tc-sub">流亡的致命三角</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>5</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./blooded.html" data-team data-text="浴血者 BLOODED 崇拜混沌的变节者卫士"><div class="tc-top"><span class="tc-name">浴血者</span><span class="tc-en">BLOODED</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">崇拜混沌的变节者卫士</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>13</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./chaos-cult.html" data-team data-text="混沌教派 CHAOS CULT 毁灭之力的扭曲信徒"><div class="tc-top"><span class="tc-name">混沌教派</span><span class="tc-en">CHAOS CULT</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">毁灭之力的扭曲信徒</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./hearthkyn-salvager.html" data-team data-text="炉心打捞者 HEARTHKYN SALVAGER 沃坦联盟精英荒舟行者"><div class="tc-top"><span class="tc-name">炉心打捞者</span><span class="tc-en">HEARTHKYN SALVAGER</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">沃坦联盟精英荒舟行者</p><div class="tc-meta"><span>人工汉化 · <b>16</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./kommando.html" data-team data-text="特种兵 KOMMANDO 欧克蛮人渗透暴徒"><div class="tc-top"><span class="tc-name">特种兵</span><span class="tc-en">KOMMANDO</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">欧克蛮人渗透暴徒</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./wolf-scout.html" data-team data-text="狼侦查 WOLF SCOUT 风暴中的隐秘猎手"><div class="tc-top"><span class="tc-name">狼侦查</span><span class="tc-en">WOLF SCOUT</span><span class="tc-ver">v2.3</span></div><p class="tc-sub">风暴中的隐秘猎手</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./hunter-clade.html" data-team data-text="猎手支队 HUNTER CLADE 机械修会护教军精英小队"><div class="tc-top"><span class="tc-name">猎手支队</span><span class="tc-en">HUNTER CLADE</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">机械修会护教军精英小队</p><div class="tc-meta"><span>人工汉化 · <b>17</b> 页</span><span>特工 <b>14</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./plague-marines.html" data-team data-text="瘟疫战士 PLAGUE MARINE 死亡守卫受选战士"><div class="tc-top"><span class="tc-name">瘟疫战士</span><span class="tc-en">PLAGUE MARINE</span><span class="tc-ver">v11.5</span></div><p class="tc-sub">死亡守卫受选战士</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./gellerpox-infected.html" data-team data-text="盖勒痘魔 GELLERPOX INFECTED 亚空间腐化纳垢仆役"><div class="tc-top"><span class="tc-name">盖勒痘魔</span><span class="tc-en">GELLERPOX INFECTED</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">亚空间腐化纳垢仆役</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./wrecka-krew.html" data-team data-text="破坏专队 WRECKA KREW 欧克蛮人毁灭小子和坦克破坏者暴徒"><div class="tc-top"><span class="tc-name">破坏专队</span><span class="tc-en">WRECKA KREW</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">欧克蛮人毁灭小子和坦克破坏者暴徒</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./hierotek-circle.html" data-team data-text="神圣技师之环 HIEROTEK CIRCLE 太空死灵墓穴技师及随从"><div class="tc-top"><span class="tc-name">神圣技师之环</span><span class="tc-en">HIEROTEK CIRCLE</span><span class="tc-ver">v11.5</span></div><p class="tc-sub">太空死灵墓穴技师及随从</p><div class="tc-meta"><span>人工汉化 · <b>16</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./vespid-stingwing.html" data-team data-text="胡蜂尖翼 VESPID STINGWING 钛帝国异形辅助军"><div class="tc-top"><span class="tc-name">胡蜂尖翼</span><span class="tc-en">VESPID STINGWING</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">钛帝国异形辅助军</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./elucidian-starstriders.html" data-team data-text="艾露西亚星行者 ELUCIDIAN STARSTRIDERS 行商随从"><div class="tc-top"><span class="tc-name">艾露西亚星行者</span><span class="tc-en">ELUCIDIAN STARSTRIDERS</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">行商随从</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>7</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./ratlings.html" data-team data-text="莱特林 RATLINGS 星界军亚人神射手"><div class="tc-top"><span class="tc-name">莱特林</span><span class="tc-en">RATLINGS</span><span class="tc-ver">v11.3</span></div><p class="tc-sub">星界军亚人神射手</p><div class="tc-meta"><span>人工汉化 · <b>15</b> 页</span><span>特工 <b>14</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./corsair-voidscarred.html" data-team data-text="虚空创痕海盗 CORSAIR VOIDSCARRED 艾达灵族虚空海盗"><div class="tc-top"><span class="tc-name">虚空创痕海盗</span><span class="tc-en">CORSAIR VOIDSCARRED</span><span class="tc-ver">v11.0</span></div><p class="tc-sub">艾达灵族虚空海盗</p><div class="tc-meta"><span>人工汉化 · <b>14</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./void-dancer-troupe.html" data-team data-text="虚空舞者剧团 VOID-DANCER TROUPE 灵族丑角"><div class="tc-top"><span class="tc-name">虚空舞者剧团</span><span class="tc-en">VOID-DANCER TROUPE</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">灵族丑角</p><div class="tc-meta"><span>人工汉化 · <b>10</b> 页</span><span>特工 <b>4</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./wyrmblade.html" data-team data-text="虫刃 WYRMBLADE 基因窃取者教派叛乱者"><div class="tc-top"><span class="tc-name">虫刃</span><span class="tc-en">WYRMBLADE</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">基因窃取者教派叛乱者</p><div class="tc-meta"><span>人工汉化 · <b>13</b> 页</span><span>特工 <b>9</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./raveners.html" data-team data-text="蛇虫 RAVENERS 隧道中的隐秘袭者"><div class="tc-top"><span class="tc-name">蛇虫</span><span class="tc-en">RAVENERS</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">隧道中的隐秘袭者</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>6</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./novitiates.html" data-team data-text="见习修女 NOVITIATES 修女会有志者"><div class="tc-top"><span class="tc-name">见习修女</span><span class="tc-en">NOVITIATES</span><span class="tc-ver">v11.2</span></div><p class="tc-sub">修女会有志者</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./farstalker-kinband.html" data-team data-text="远猎者族团 FARSTALKER KINBAND 克鲁特佣兵船员"><div class="tc-top"><span class="tc-name">远猎者族团</span><span class="tc-en">FARSTALKER KINBAND</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">克鲁特佣兵船员</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>11</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./hernkyn-yaegir.html" data-team data-text="远行者猎手 HERNKYN YAEGIR 沃坦联盟先锋特种兵"><div class="tc-top"><span class="tc-name">远行者猎手</span><span class="tc-en">HERNKYN YAEGIR</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">沃坦联盟先锋特种兵</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./tempestus-aquilon.html" data-team data-text="风暴飞鹰 TEMPESTUS AQUILON 星界军精英伞兵"><div class="tc-top"><span class="tc-name">风暴飞鹰</span><span class="tc-en">TEMPESTUS AQUILON</span><span class="tc-ver">v11.1</span></div><p class="tc-sub">星界军精英伞兵</p><div class="tc-meta"><span>人工汉化 · <b>11</b> 页</span><span>特工 <b>8</b></span><span>计谋 <b>8</b></span></div></a><a class="team-card" href="./spectre-squad.html" data-team data-text="魅影小队 SPECTRE SQUAD 星界军精锐侦察渗透部队"><div class="tc-top"><span class="tc-name">魅影小队</span><span class="tc-en">SPECTRE SQUAD</span><span class="tc-ver">v1.1</span></div><p class="tc-sub">星界军精锐侦察渗透部队</p><div class="tc-meta"><span>人工汉化 · <b>12</b> 页</span><span>特工 <b>12</b></span><span>计谋 <b>8</b></span></div></a></div><div class="idx-empty" id="idx-empty" style="display:none">没有匹配的队伍，换个关键词试试。</div>
+</main>
+<footer class="foot"><div class="wrap">
+<p class="lead-legal">非官方阅读版 · 内容逐字取自人工汉化 PDF · 版权归 Games Workshop · 正式比赛以官方规则为准</p>
+<p>本站是《人工汉化小队规则大全》（已收录 48 支小队）与《杀戮小队 三版 官中修订版 v12.0》人工汉化 PDF 的美化阅读版：所有规则正文、卡图与插图均逐字/原样取自对应 PDF 的结构化抽取结果，未作改写、解释、翻译或补写。</p><p>核心规则入口：<a href="./core-rules.html">核心规则</a> · 队伍页均为单文件，可离线打开或直接分享。</p>
+<p>《战锤 40,000：杀戮小队》及相关名称、美术版权归 Games Workshop 所有；人工汉化文本版权归原汉化者所有。本站为玩家自建的非盈利阅读页，如版权方有异议请联系删除。</p>
+<p class="build-stamp">由 kt-helper v2 从 JSON 构建 · 单文件离线可用 · 不引用任何外部资源</p>
 </div></footer>
+<script>window.PAGE = {"kind":"index","slug":"site","printUnits":[]};</script>
+<script>
+/* ==========================================================================
+   kt-helper v2 · 页面交互（主题 / 字号 / 导航 / 搜索 / 打印 / 记录表 / 放大）
+   无外部依赖；所有 localStorage 访问都包了 try/catch（file:// 下也可能被禁用）
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var doc = document;
+  var root = doc.documentElement;
+
+  function byId(id) { return doc.getElementById(id); }
+  function slice(list) { return Array.prototype.slice.call(list || []); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function safe(fn) { try { fn(); } catch (e) { if (window.console && console.warn) console.warn("[kt-helper]", e); } }
+  function on(el, ev, fn, opts) { if (el) el.addEventListener(ev, fn, opts || false); }
+  function norm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+  function lower(s) { return norm(s).toLowerCase(); }
+
+  var PAGE = window.PAGE || { kind: "site", slug: "site", printUnits: [] };
+
+  /* ---------------- 主题 ---------------- */
+  var THEMES = ["auto", "light", "dark"];
+  var THEME_LABEL = { auto: "跟随系统", light: "浅色", dark: "深色" };
+
+  function applyTheme(t) {
+    if (THEMES.indexOf(t) < 0) t = "auto";
+    root.setAttribute("data-theme", t);
+    var b = byId("theme-btn");
+    if (b) {
+      b.setAttribute("title", "深浅色：" + THEME_LABEL[t] + "（点击切换）");
+      b.setAttribute("aria-label", "切换深浅色，当前" + THEME_LABEL[t]);
+      var l = b.querySelector(".tb-label");
+      if (l) l.textContent = THEME_LABEL[t];
+    }
+  }
+
+  /* ---------------- 字号 ---------------- */
+  var FONTS = ["sm", "md", "lg"];
+  var FONT_LABEL = { sm: "小", md: "标准", lg: "大" };
+
+  function applyFont(f) {
+    if (FONTS.indexOf(f) < 0) f = "md";
+    root.setAttribute("data-font", f);
+    var b = byId("font-btn");
+    if (b) {
+      b.setAttribute("title", "字号：" + FONT_LABEL[f] + "（点击切换）");
+      b.setAttribute("aria-label", "切换字号，当前" + FONT_LABEL[f]);
+      var l = b.querySelector(".tb-label");
+      if (l) l.textContent = FONT_LABEL[f];
+    }
+  }
+
+  safe(function () {
+    applyTheme(lsGet("kt2:theme", "auto"));
+    applyFont(lsGet("kt2:font", "md"));
+    on(byId("theme-btn"), "click", function () {
+      var cur = root.getAttribute("data-theme") || "auto";
+      var next = THEMES[(THEMES.indexOf(cur) + 1) % THEMES.length];
+      applyTheme(next);
+      lsSet("kt2:theme", next);
+    });
+    on(byId("font-btn"), "click", function () {
+      var cur = root.getAttribute("data-font") || "md";
+      var next = FONTS[(FONTS.indexOf(cur) + 1) % FONTS.length];
+      applyFont(next);
+      lsSet("kt2:font", next);
+    });
+  });
+
+  /* ---------------- 导航 / 目录高亮 ---------------- */
+  safe(function () {
+    var secs = slice(doc.querySelectorAll("main section[data-sec]"));
+    if (!secs.length) return;
+    var map = {};
+    slice(doc.querySelectorAll("a[data-target]")).forEach(function (a) {
+      var t = a.getAttribute("data-target");
+      (map[t] = map[t] || []).push(a);
+    });
+    var currentId = null;
+    function update() {
+      var best = secs[0];
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i].getBoundingClientRect().top <= 150) best = secs[i];
+      }
+      var y = window.pageYOffset || window.scrollY || 0;
+      if (y + window.innerHeight >= (doc.documentElement.scrollHeight || 0) - 30) {
+        best = secs[secs.length - 1];
+      }
+      if (best.id === currentId) return;
+      currentId = best.id;
+      for (var k in map) {
+        if (!Object.prototype.hasOwnProperty.call(map, k)) continue;
+        var onNow = k === currentId;
+        for (var j = 0; j < map[k].length; j++) map[k][j].classList.toggle("on", onNow);
+      }
+    }
+    var ticking = false;
+    function schedule() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }
+    on(window, "scroll", schedule, { passive: true });
+    on(window, "resize", schedule);
+    update();
+  });
+
+  /* ---------------- 回到顶部 ---------------- */
+  safe(function () {
+    var btn = byId("to-top");
+    if (!btn) return;
+    var ticking = false;
+    function schedule() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        btn.classList.toggle("show", (window.pageYOffset || window.scrollY || 0) > 700);
+      });
+    }
+    on(window, "scroll", schedule, { passive: true });
+    on(btn, "click", function () {
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+    });
+    schedule();
+  });
+
+  /* ---------------- 搜索（基于 DOM 建索引，不额外注入大 JSON） ---------------- */
+  safe(function () {
+    var overlay = byId("search");
+    if (!overlay) return;
+    var input = byId("search-input");
+    var list = byId("search-results");
+    var index = null;
+    var hits = [];
+    var active = -1;
+
+    function buildIndex() {
+      if (index) return index;
+      index = [];
+      var nodes = doc.querySelectorAll("[data-search]");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (!el.id) continue;
+        var text = norm(el.textContent);
+        if (!text) continue;
+        var section = null;
+        try { section = el.closest("section[data-title]"); } catch (e) { section = null; }
+        index.push({
+          el: el,
+          id: el.id,
+          text: text,
+          tl: text.toLowerCase(),
+          kind: el.getAttribute("data-kind") || "正文",
+          sec: section ? section.getAttribute("data-title") || "" : ""
+        });
+      }
+      return index;
+    }
+
+    function snippet(text, at, len) {
+      var start = Math.max(0, at - 30);
+      var end = Math.min(text.length, at + len + 46);
+      var out = (start > 0 ? "…" : "") + esc(text.slice(start, at)) +
+        "<mark>" + esc(text.slice(at, at + len)) + "</mark>" +
+        esc(text.slice(at + len, end)) + (end < text.length ? "…" : "");
+      return out;
+    }
+
+    function render(q) {
+      active = -1;
+      hits = [];
+      list.innerHTML = "";
+      if (!q) {
+        list.innerHTML = '<div class="sr-empty">输入关键词，搜索板块标题、特工名与正文。</div>';
+        return;
+      }
+      var ql = q.toLowerCase();
+      var all = buildIndex();
+      for (var i = 0; i < all.length; i++) {
+        var at = all[i].tl.indexOf(ql);
+        if (at < 0) continue;
+        all[i].at = at;
+        hits.push(all[i]);
+        if (hits.length >= 80) break;
+      }
+      if (!hits.length) {
+        list.innerHTML = '<div class="sr-empty">没有找到与「' + esc(q) + '」相关的正文。</div>';
+        return;
+      }
+      var frag = doc.createDocumentFragment();
+      hits.forEach(function (hit, idx) {
+        var btn = doc.createElement("button");
+        btn.type = "button";
+        btn.className = "sr-item";
+        btn.setAttribute("data-idx", String(idx));
+        var kind = hit.kind;
+        var title = "";
+        var body = "";
+        if (kind === "正文") {
+          title = (hit.sec ? esc(hit.sec) + " · " : "") + "正文";
+          body = snippet(hit.text, hit.at, q.length);
+        } else {
+          title = esc(hit.text.length > 64 ? hit.text.slice(0, 64) + "…" : hit.text);
+          body = hit.sec && hit.sec !== kind ? esc(hit.sec) : "";
+        }
+        btn.innerHTML = '<span class="sr-meta"><span class="sr-kind">' + esc(kind) + "</span><span>" +
+          (hit.sec && kind !== "正文" ? "" : "") + "</span></span>" +
+          '<span class="sr-title">' + title + "</span>" +
+          '<span class="sr-text">' + body + "</span>";
+        frag.appendChild(btn);
+      });
+      list.appendChild(frag);
+    }
+
+    function jump(el) {
+      overlay.hidden = true;
+      if (!el) return;
+      try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { el.scrollIntoView(); }
+      el.classList.remove("flash");
+      void el.offsetWidth;
+      el.classList.add("flash");
+      setTimeout(function () { el.classList.remove("flash"); }, 1700);
+    }
+
+    function open() {
+      overlay.hidden = false;
+      buildIndex();
+      input.value = "";
+      render("");
+      setTimeout(function () { try { input.focus(); } catch (e) {} }, 20);
+    }
+    function close() {
+      overlay.hidden = true;
+      input.blur();
+    }
+    function setActive(n) {
+      var items = list.querySelectorAll(".sr-item");
+      if (!items.length) return;
+      if (n < 0) n = items.length - 1;
+      if (n >= items.length) n = 0;
+      active = n;
+      for (var i = 0; i < items.length; i++) items[i].classList.toggle("active", i === n);
+      items[n].scrollIntoView({ block: "nearest" });
+    }
+
+    on(byId("search-btn"), "click", open);
+    on(byId("search-close"), "click", close);
+    on(overlay, "click", function (e) { if (e.target === overlay) close(); });
+    on(input, "input", function () { render(norm(input.value)); });
+    on(input, "keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); setActive(active + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === "Enter") {
+        e.preventDefault();
+        var target = active >= 0 ? hits[active] : hits[0];
+        if (target) jump(target.el);
+      } else if (e.key === "Escape") { close(); }
+    });
+    on(list, "click", function (e) {
+      var item = e.target;
+      while (item && item !== list && !item.getAttribute("data-idx")) item = item.parentNode;
+      if (!item || item === list) return;
+      var idx = parseInt(item.getAttribute("data-idx"), 10);
+      if (!isNaN(idx) && hits[idx]) jump(hits[idx].el);
+    });
+    on(doc, "keydown", function (e) {
+      if (e.key === "Escape" && !overlay.hidden) close();
+      if (e.key === "/" && overlay.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+
+  /* ---------------- 打印：板块自选 ---------------- */
+  safe(function () {
+    var menu = byId("print-menu");
+    if (!menu) return;
+    var units = PAGE.printUnits || [];
+    var key = "kt2:print:" + (PAGE.kind || "site") + ":" + (PAGE.slug || "site");
+    var boxes = byId("print-opts");
+    var all = byId("print-all");
+    var none = byId("print-none");
+    var go = byId("print-go");
+    var openBtn = byId("print-btn");
+    var closeBtn = byId("print-close");
+    var sel = null;
+
+    function defaults() {
+      return units.filter(function (u) { return !u.empty; }).map(function (u) { return u.id; });
+    }
+    function load() {
+      try {
+        var raw = localStorage.getItem(key);
+        if (raw == null) return defaults();
+        var arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return defaults();
+        var ok = {};
+        arr.forEach(function (id) { ok[id] = true; });
+        return units.filter(function (u) { return ok[u.id] && !u.empty; }).map(function (u) { return u.id; });
+      } catch (e) { return defaults(); }
+    }
+    function save() { try { localStorage.setItem(key, JSON.stringify(sel)); } catch (e) {} }
+
+    function apply() {
+      var byIdMap = {};
+      units.forEach(function (u) {
+        var show = sel.indexOf(u.id) >= 0 && !u.empty;
+        byIdMap[u.id] = show;
+        u.ids.forEach(function (secId) {
+          var el = byId(secId);
+          if (el) el.classList.toggle("print-skip", !show);
+        });
+      });
+      var secs = slice(doc.querySelectorAll("main section[data-sec]"));
+      var first = null;
+      for (var i = 0; i < secs.length; i++) {
+        secs[i].classList.remove("print-first");
+        if (!first && !secs[i].classList.contains("print-skip")) first = secs[i];
+      }
+      if (first) first.classList.add("print-first");
+      var scope = byId("ph-scope");
+      if (scope) {
+        var labels = units.filter(function (u) { return !u.empty && sel.indexOf(u.id) >= 0; }).map(function (u) { return u.label; });
+        scope.textContent = labels.length ? labels.join("、") : "无（请在打印菜单中选择板块）";
+      }
+    }
+
+    function renderMenu() {
+      if (!boxes) return;
+      var html = "";
+      units.forEach(function (u, i) {
+        var checked = !u.empty && sel.indexOf(u.id) >= 0;
+        html += '<label class="print-opt' + (u.empty ? " disabled" : "") + '">' +
+          '<input type="checkbox" data-print="' + esc(u.id) + '"' + (checked ? " checked" : "") + (u.empty ? " disabled" : "") + ">" +
+          '<span class="po-label"><span class="po-num">' + esc(u.num || ("0" + (i + 1))) + "</span>" + esc(u.label) + "</span>" +
+          (u.empty ? '<span class="po-empty">（本页无内容）</span>' : "") +
+          "</label>";
+      });
+      boxes.innerHTML = html;
+      slice(boxes.querySelectorAll("input[data-print]")).forEach(function (cb) {
+        on(cb, "change", function () {
+          var id = cb.getAttribute("data-print");
+          if (cb.checked) { if (sel.indexOf(id) < 0) sel.push(id); }
+          else { sel = sel.filter(function (x) { return x !== id; }); }
+          save();
+        });
+      });
+    }
+
+    function open() { sel = load(); renderMenu(); menu.hidden = false; }
+    function close() { menu.hidden = true; }
+    sel = load();
+    renderMenu();
+
+    on(openBtn, "click", open);
+    on(closeBtn, "click", close);
+    on(menu, "click", function (e) { if (e.target === menu) close(); });
+    on(all, "click", function () { sel = defaults(); save(); renderMenu(); });
+    on(none, "click", function () { sel = []; save(); renderMenu(); });
+    on(go, "click", function () {
+      apply();
+      close();
+      setTimeout(function () { try { window.print(); } catch (e) {} }, 60);
+    });
+    on(window, "beforeprint", apply);
+    on(doc, "keydown", function (e) { if (e.key === "Escape" && !menu.hidden) close(); });
+  });
+
+  /* ---------------- 比赛记录表：localStorage 持久化 ---------------- */
+  safe(function () {
+    var sec = byId("sec-record");
+    if (!sec) return;
+    var key = "kt2:record:" + (PAGE.slug || "team");
+    var inputs = slice(sec.querySelectorAll("input[data-rec]"));
+    if (!inputs.length) return;
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { state = {}; }
+    inputs.forEach(function (el) {
+      var k = el.getAttribute("data-rec");
+      if (!(k in state)) return;
+      if (el.type === "checkbox") el.checked = !!state[k];
+      else el.value = state[k];
+    });
+    var timer = null;
+    function save() {
+      var out = {};
+      inputs.forEach(function (el) {
+        var k = el.getAttribute("data-rec");
+        if (el.type === "checkbox") { if (el.checked) out[k] = 1; }
+        else if (el.value !== "") { out[k] = el.value; }
+      });
+      try { localStorage.setItem(key, JSON.stringify(out)); } catch (e) {}
+    }
+    function changed() {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(save, 180);
+    }
+    sec.addEventListener("input", changed);
+    sec.addEventListener("change", changed);
+    var clear = byId("record-clear");
+    on(clear, "click", function () {
+      var ok = true;
+      try { if (window.confirm) ok = window.confirm("确定清空本页的比赛记录吗？此操作不可撤销。"); } catch (e) { ok = true; }
+      if (!ok) return;
+      inputs.forEach(function (el) {
+        if (el.type === "checkbox") el.checked = false;
+        else el.value = "";
+      });
+      lsDel(key);
+    });
+  });
+
+  /* ---------------- 图片放大 ---------------- */
+  safe(function () {
+    var lb = byId("lightbox");
+    if (!lb) return;
+    var img = lb.querySelector("img");
+    var box = lb.querySelector(".lb-box");
+    function close() { lb.hidden = true; if (img) img.removeAttribute("src"); }
+    on(doc, "click", function (e) {
+      var t = e.target;
+      if (t && t.tagName === "IMG" && t.getAttribute("data-zoom") !== null && img) {
+        img.src = t.currentSrc || t.src;
+        img.alt = t.alt || "";
+        lb.hidden = false;
+      }
+    });
+    on(lb, "click", function (e) {
+      if (e.target === lb || (e.target.classList && e.target.classList.contains("lb-close")) || e.target === box) close();
+    });
+    on(doc, "keydown", function (e) { if (e.key === "Escape" && !lb.hidden) close(); });
+  });
+
+  /* ---------------- 总目录筛选 ---------------- */
+  safe(function () {
+    var input = byId("idx-filter");
+    if (!input) return;
+    var cards = slice(doc.querySelectorAll("[data-team]"));
+    var count = byId("idx-count");
+    var empty = byId("idx-empty");
+    function apply() {
+      var q = lower(input.value);
+      var n = 0;
+      cards.forEach(function (card) {
+        var ok = !q || lower(card.getAttribute("data-text") || "").indexOf(q) >= 0;
+        card.classList.toggle("hide", !ok);
+        if (ok) n++;
+      });
+      if (count) count.textContent = n + " 支";
+      if (empty) empty.style.display = n ? "none" : "";
+    }
+    on(input, "input", apply);
+    apply();
+  });
+
+  /* ---------------- 核心规则页：目录折叠、锚点 ---------------- */
+  safe(function () {
+    var toc = byId("toc-mobile");
+    if (toc) {
+      on(toc, "click", function (e) {
+        var a = e.target;
+        while (a && a !== toc && a.tagName !== "A") a = a.parentNode;
+        if (a && a.tagName === "A") toc.removeAttribute("open");
+      });
+    }
+  });
+})();
+
+</script>
 </body>
 </html>
