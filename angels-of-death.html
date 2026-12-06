@@ -387,7 +387,8 @@ details.roster-fold[open]>summary::after{transform:rotate(180deg)}
 details.roster-fold .roster-blocks{margin-top:.7rem;padding-top:.7rem;border-top:1px dashed var(--line);margin-bottom:0}
 @media print{details.roster-fold{border:none;background:none;padding:0;margin:0 0 2mm}
   details.roster-fold>summary{display:none}
-  details.roster-fold .roster-blocks{margin-top:0;padding-top:0;border-top:none}}
+  details.roster-fold .roster-blocks{margin-top:0;padding-top:0;border-top:none}
+  details.cover-fold>summary::after{display:none}}
 
 /* ---------- 正文块（契约 §4 字号层级） ---------- */
 .blocks>*:first-child{margin-top:0}
@@ -950,6 +951,12 @@ details.roster-fold .roster-blocks{margin-top:.7rem;padding-top:.7rem;border-top
 .sr-empty{color:var(--ink-3);font-size:.84rem;padding:1.1rem;text-align:center}
 .search-tip{font-size:.68rem;color:var(--ink-3);padding:.5rem 1.1rem;border-top:1px solid var(--line);letter-spacing:.02em}
 /* 打印面板 */
+.print-target{display:flex;align-items:center;gap:.5rem;padding:.7rem 1.1rem .6rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.print-target .print-orient-label{flex:0 0 100%;margin:0 0 .1rem}
+.print-target .seg{padding:.28rem .72rem;font-size:.78rem}
+.print-tip{margin:0;padding:.45rem 1.1rem;font-size:.72rem;line-height:1.6;color:var(--ink-3);border-bottom:1px dashed var(--line);letter-spacing:.01em}
+.print-summary{margin:0;padding:.5rem 1.1rem;font-size:.8rem;font-weight:700;color:var(--accent-2);background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.print-warn{margin:0;padding:.45rem 1.1rem;font-size:.8rem;font-weight:700;color:var(--red);background:var(--red-bg);border-bottom:1px solid var(--line)}
 .print-orient{display:flex;align-items:center;gap:.5rem;padding:.7rem 1.1rem .6rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .print-orient-label{font-size:.72rem;letter-spacing:.1em;color:var(--ink-3);text-transform:uppercase;font-weight:700;margin-right:.15rem}
 .seg{position:relative;display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:999px;padding:.32rem .85rem;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--ink-2);background:var(--card);user-select:none}
@@ -1042,6 +1049,8 @@ mark.jump{background:color-mix(in srgb,var(--accent) 32%,transparent);color:var(
   .wrap{width:100%;max-width:none}
   .sec{break-before:page;page-break-before:always;margin:0 0 .5rem;scroll-margin-top:0}
   .sec.print-first{break-before:auto;page-break-before:auto}
+  /* 无 JS 时不会写 print-first：第一个板块与页眉同页，避免首页只剩页眉 */
+  main>section.sec:first-of-type{break-before:auto;page-break-before:auto}
   .sec.print-skip{display:none !important}
   /* 页眉：只在第一页（浏览器打印无法可靠地为每页自定义页眉/页脚，见打印菜单说明） */
   #print-head{display:block !important;margin:0 0 5mm;padding:0 0 4px;border-bottom:1.5px solid #333}
@@ -1051,8 +1060,9 @@ mark.jump{background:color-mix(in srgb,var(--accent) 32%,transparent);color:var(
   #print-head .ph-legal{font-size:7.4pt;color:#666;margin:3px 0 0}
   /* 卡片 / 图片 / 标注 / 规则说明 / 记录表：不跨页切开（概览文字块允许顺排，避免整页留白） */
   .ov-block{break-inside:auto;page-break-inside:auto}
+  .ov-proto,.ov-cover{break-inside:avoid;page-break-inside:avoid}
   .intro-blocks,.item,.rule-group,.op-card,.op-kw,.op-art,.blk-fig,.blk-note,.blk-faq,.blk-update,.blk-warn,.blk-ref,.rules-note,.rules-note-body{break-inside:avoid;page-break-inside:avoid}
-  .blk-p,.blk-li,.blk-h2,.blk-h3{break-inside:avoid;page-break-inside:avoid}
+  .blk-p,.blk-li,.blk-h2,.blk-h3{break-inside:avoid;page-break-inside:avoid;orphans:2;widows:2}
   /* 标题跟着下一段；卡头/卡图与正文同页开始 */
   .sec-head,.item-head,.rule-group-head,.op-head,.op-head-main,.op-media,.blk-h2,.blk-h3,.rules-note-title{break-after:avoid;page-break-after:avoid}
   /* 规则组：打印成“浅底卡”，组头浅色 */
@@ -1134,8 +1144,26 @@ mark.jump{background:color-mix(in srgb,var(--accent) 32%,transparent);color:var(
   .kw{border-bottom:none !important;background:transparent !important;color:inherit !important}
   .fallback-notice{display:block !important;border:1px solid #999 !important;background:#f5f0ec !important;color:#111 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .fallback-notice b{color:#8a3416 !important}
-  /* 横向打印：概览的封面说明整块移到下一页，避免只溢出两行形成近空白页 */
-  html[data-print-orient="landscape"] .ov-cover{break-before:page;page-break-before:always}
+  /* 输出目标：打印到纸 = 省墨模式——大色块改白底，保留彩色左边框/文字；插图缩小，文字保持深色 */
+  html[data-print-target="paper"] .blk-note,
+  html[data-print-target="paper"] .blk-faq,
+  html[data-print-target="paper"] .blk-update,
+  html[data-print-target="paper"] .blk-warn,
+  html[data-print-target="paper"] .blk-ref,
+  html[data-print-target="paper"] .rules-note,
+  html[data-print-target="paper"] .fallback-notice{background:#fff !important}
+  html[data-print-target="paper"] .blk-note{border-left-color:#1e5a26 !important}
+  html[data-print-target="paper"] .blk-faq,html[data-print-target="paper"] .blk-warn{border-left-color:#8f1f17 !important}
+  html[data-print-target="paper"] .blk-update{border-left-color:#4c2e8f !important}
+  html[data-print-target="paper"] .blk-ref,html[data-print-target="paper"] .rules-note{border-left-color:#b42318 !important}
+  html[data-print-target="paper"] .rule-group-head,
+  html[data-print-target="paper"] .item-head{background:#fff !important}
+  html[data-print-target="paper"] .op-card img{max-height:44mm !important}
+  html[data-print-target="paper"] .op-art img{max-height:42mm !important}
+  html[data-print-target="paper"] .blk-fig img{max-height:80mm !important}
+  html[data-print-target="paper"] .op-kw img{max-height:6mm !important}
+  /* 横向打印：概览块整块不拆页；不再强制封面换页（旧规则会在概览长时留下近空白页） */
+  html[data-print-orient="landscape"] .ov-cover{break-inside:avoid;page-break-inside:avoid}
   /* 打印方向：横向时装备/计谋用两列卡片网格，其余整行 */
   html[data-print-orient="landscape"] .item-list{column-count:2;column-gap:6mm;display:block}
   html[data-print-orient="landscape"] .item{break-inside:avoid;page-break-inside:avoid;display:block;width:100%}
@@ -1239,7 +1267,7 @@ html[data-theme="dark"] .th-dark{display:inline}
     <button class="loader-retry" id="loader-retry" type="button" hidden>重新加载</button>
   </div>
 </div>
-<script>window.KT_BOOT = {"bytes":1623942,"gz":1043417,"imgs":28,"pct":[69,81,143,194,206,256,306,307,356,394,407,444,482,494,544,581,594,643,682,694,744,794,806,856,894,906,944,945],"kind":"team"};</script>
+<script>window.KT_BOOT = {"bytes":1630622,"gz":1045130,"imgs":28,"pct":[69,81,143,194,206,255,306,307,356,394,406,443,481,494,543,581,593,643,681,693,743,793,805,855,893,905,942,943],"kind":"team"};</script>
 <script>
 /* ==========================================================================
    kt-helper · 首屏加载进度（真实里程碑，不是假动画）
@@ -1520,7 +1548,7 @@ html[data-theme="dark"] .th-dark{display:inline}
 <header class="mast"><div class="wrap"><div class="mast-top"><a class="home-link" href="./index.html" aria-label="返回总目录">‹ 总目录</a><div class="tools" role="group" aria-label="阅读设置"><button class="tool-btn" id="theme-btn" type="button" title="深浅色" aria-label="切换深浅色"><svg class="th-ico th-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg><svg class="th-ico th-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg><svg class="th-ico th-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="tb-label">跟随系统</span></button><div class="font-ctrl" role="group" aria-label="字号调节"><button class="font-step" id="font-minus" type="button" aria-label="减小字号" title="减小字号">−</button><label class="font-slider-wrap" title="字号（可拖动或点 −／＋）" aria-label="字号调节"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 10 4h2l6 16"/><path d="M6.5 14h9"/></svg><input id="font-slider" class="font-slider" type="range" min="12" max="22" step="0.5" value="16" style="--pct:45%" aria-label="字号大小"><span id="font-sz-label" class="font-sz-label">16px</span></label><button class="font-step" id="font-plus" type="button" aria-label="增大字号" title="增大字号">＋</button></div><button class="tool-btn" id="search-btn" type="button" title="搜索（/）" aria-label="站内搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/></svg><span class="tb-label">搜索</span></button><button class="tool-btn" id="print-btn" type="button" title="打印 / 导出 PDF" aria-label="打印"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="1.5"/><path d="M7 16h10v5H7z"/></svg><span class="tb-label">打印</span></button></div></div><p class="hero-eyebrow">人工汉化小队规则 · 美化阅读版</p><h1 class="team-name">死亡天使<span class="team-en">ANGELS OF DEATH</span></h1><p class="team-sub">星际战士打击小队</p><div class="mast-meta"><span class="chip ver">v11.3</span><span class="chip src"><b>来源：人工汉化《死亡天使 官中修订版 v11.3（FAQ汇总+校对）.pdf》 · 15 页</b></span></div></div></header><nav class="nav" id="nav" aria-label="板块导航"><div class="wrap nav-row"><div class="nav-in"><a href="#sec-overview" data-target="sec-overview"><span class="n">01</span>概览</a><a href="#sec-rules" data-target="sec-rules"><span class="n">02</span>阵营规则</a><a href="#sec-equipment" data-target="sec-equipment"><span class="n">03</span>阵营装备</a><a href="#sec-strategic" data-target="sec-strategic"><span class="n">04</span>战略计谋</a><a href="#sec-firefight" data-target="sec-firefight"><span class="n">05</span>交战计谋</a><a href="#sec-operatives" data-target="sec-operatives"><span class="n">06</span>特工</a></div><button class="nav-fold" id="nav-fold" type="button" aria-label="展开全部板块" title="展开全部板块"><span class="nav-fold-ico" aria-hidden="true"></span><span class="nav-fold-label">展开</span></button></div></nav>
 <div id="print-head" aria-hidden="true"><p class="ph-title">死亡天使<span class="ph-en">ANGELS OF DEATH</span></p><p class="ph-meta">v11.3 · 来源：人工汉化《死亡天使 官中修订版 v11.3（FAQ汇总+校对）.pdf》 · 15 页 · 打印板块：<span id="ph-scope">全部</span> · <span id="ph-orient">A4 纵向</span></p><p class="ph-legal">非官方阅读版 · 中文正文来自人工汉化 PDF · 英文武器表来自 GW 队规 · 版权归 Games Workshop</p></div>
 <main id="main" class="wrap">
-<section class="sec" id="sec-overview" data-sec="sec-overview" data-title="概览"><div class="sec-head"><span class="sec-num">01</span><h2 id="hd-sec-overview" data-search data-kind="板块">概览</h2><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="sec-overview-body"><span class="sec-toggle-label">收起</span></button></div><div class="sec-body" id="sec-overview-body"><div class="panel ov-block ov-roster"><div class="ov-card-head"><h3 id="ov-roster-title" data-search data-kind="概览">编成</h3><span class="ov-card-hint">1 领袖 · 5 队员</span></div><details class="roster-fold"><summary><span class="roster-fold-title">PDF 编成原文</span><span class="tag">逐字</span></summary><div class="blocks roster-blocks"><p class="blk-p" id="b-overview-0" data-search>从以下列表选择1 名死亡天使·<span class="kw" data-term="特工" data-kw="core-022">特工</span>：</p>
+<section class="sec" id="sec-overview" data-sec="sec-overview" data-title="概览"><div class="sec-head"><span class="sec-num">01</span><h2 id="hd-sec-overview" data-search data-kind="板块">概览</h2><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="sec-overview-body"><span class="sec-toggle-label">收起</span></button></div><div class="sec-body" id="sec-overview-body"><div class="panel ov-block ov-roster"><div class="ov-card-head"><h3 id="ov-roster-title" data-search data-kind="概览">编成</h3><span class="ov-card-hint">1 领袖 · 5 队员</span></div><details class="roster-fold" open><summary><span class="roster-fold-title">PDF 编成原文</span><span class="tag">逐字</span></summary><div class="blocks roster-blocks"><p class="blk-p" id="b-overview-0" data-search>从以下列表选择1 名死亡天使·<span class="kw" data-term="特工" data-kw="core-022">特工</span>：</p>
 <ul class="blk-ul">
 <li class="blk-li lv1" id="b-overview-1" data-search><span class="rb">突击仲裁者军士</span>，从以下每个选项中各选择一件：</li>
 </ul>
@@ -1559,7 +1587,7 @@ html[data-theme="dark"] .th-dark{display:inline}
 <p class="blk-p" id="b-overview-24" data-search>一些<span class="ra rb">死亡天使·</span>规则会提及“爆矢武器”。这里指的是名称中带有“爆矢”一词的远程武器，例如追猎者爆矢步枪，<span class="kw" data-term="重型" data-kw="angels-of-death-glossary-10">重型</span>爆矢手枪等。</p></div></details><span class="anchor-compat" id="sec-builder" aria-hidden="true"></span><div class="builder" id="builder" data-slug="angels-of-death" data-leaders="1" data-troopers="5"><div class="builder-bar"><div class="builder-counts"><span>领袖 <b id="b-count-leaders">0</b>/1</span><span>队员 <b id="b-count-troopers">0</b>/5</span><span class="builder-full" id="b-full" hidden>已满编</span></div><div class="builder-actions"><button class="btn small accent" id="builder-copy" type="button">复制编队摘要</button><button class="btn small" id="builder-clear" type="button">清空</button><span class="builder-toast" id="builder-toast" role="status" aria-live="polite"></span></div></div><p class="builder-note">1 名领袖（星际战士连长 / 突击仲裁者军士 / 仲裁者军士 三选一）+ 5 名从下方列表中选择的死亡天使特工</p><div class="builder-faction" id="builder-faction"><div class="b-faction-row" data-choice-id="chapter_primary"><div class="b-faction-label"><label for="bf-chapter_primary">主要战团战术</label><a class="b-rule-link" data-rule-ref="战团战术" href="#sec-rules" hidden>规则</a></div><select class="b-faction-select" id="bf-chapter_primary" data-choice="chapter_primary" data-label="主要战团战术"><option value="">请选择</option><option value="1.猛攻" data-rule-ref="1.猛攻">1.猛攻</option><option value="2.决斗家" data-rule-ref="2.决斗家">2.决斗家</option><option value="3.坚决" data-rule-ref="3.坚决">3.坚决</option><option value="4.隐匿" data-rule-ref="4.隐匿">4.隐匿</option><option value="5.机动" data-rule-ref="5.机动">5.机动</option><option value="6.强健" data-rule-ref="6.强健">6.强健</option><option value="7.神射手" data-rule-ref="7.神射手">7.神射手</option><option value="8.攻城战专家" data-rule-ref="8.攻城战专家">8.攻城战专家</option></select></div><div class="b-faction-row" data-choice-id="chapter_secondary"><div class="b-faction-label"><label for="bf-chapter_secondary">次要战团战术</label><a class="b-rule-link" data-rule-ref="战团战术" href="#sec-rules" hidden>规则</a></div><select class="b-faction-select" id="bf-chapter_secondary" data-choice="chapter_secondary" data-label="次要战团战术"><option value="">请选择</option><option value="1.猛攻" data-rule-ref="1.猛攻">1.猛攻</option><option value="2.决斗家" data-rule-ref="2.决斗家">2.决斗家</option><option value="3.坚决" data-rule-ref="3.坚决">3.坚决</option><option value="4.隐匿" data-rule-ref="4.隐匿">4.隐匿</option><option value="5.机动" data-rule-ref="5.机动">5.机动</option><option value="6.强健" data-rule-ref="6.强健">6.强健</option><option value="7.神射手" data-rule-ref="7.神射手">7.神射手</option><option value="8.攻城战专家" data-rule-ref="8.攻城战专家">8.攻城战专家</option></select></div><div class="b-faction-row" data-choice-id="chapter_sergeant" data-show-if-leader-ability="战团老兵" hidden><div class="b-faction-label"><label for="bf-chapter_sergeant">士官额外战团战术</label><a class="b-rule-link" data-rule-ref="战团战术" href="#sec-rules" hidden>规则</a></div><select class="b-faction-select" id="bf-chapter_sergeant" data-choice="chapter_sergeant" data-label="士官额外战团战术"><option value="">请选择</option><option value="1.猛攻" data-rule-ref="1.猛攻">1.猛攻</option><option value="2.决斗家" data-rule-ref="2.决斗家">2.决斗家</option><option value="3.坚决" data-rule-ref="3.坚决">3.坚决</option><option value="4.隐匿" data-rule-ref="4.隐匿">4.隐匿</option><option value="5.机动" data-rule-ref="5.机动">5.机动</option><option value="6.强健" data-rule-ref="6.强健">6.强健</option><option value="7.神射手" data-rule-ref="7.神射手">7.神射手</option><option value="8.攻城战专家" data-rule-ref="8.攻城战专家">8.攻城战专家</option></select></div></div><div class="builder-layout"><div class="builder-main"><section class="builder-group" id="builder-leaders"><header class="builder-group-head"><h4>领袖</h4><span class="builder-group-hint">1 名 · 点＋加入</span></header><div class="b-op-grid"><div class="b-op" data-op-name="星际战士连长" data-role="leader" data-max="1" data-abilities="英勇领袖|钢铁光环"><div class="b-op-head"><span class="b-op-name">星际战士连长</span><span class="b-op-role">领袖</span><span class="b-op-limit">唯一</span><button class="b-add" type="button" aria-label="加入星际战士连长">＋</button></div><div class="b-insts"></div><template class="b-inst-tpl"><div class="b-inst"><div class="b-inst-head"><span class="b-inst-title">星际战士连长</span><button class="b-inst-remove" type="button">移除</button></div></div></template></div><div class="b-op" data-op-name="突击仲裁者军士" data-role="leader" data-max="1" data-abilities="条令战争|战团老兵"><div class="b-op-head"><span class="b-op-name">突击仲裁者军士</span><span class="b-op-role">领袖</span><span class="b-op-limit">唯一</span><button class="b-add" type="button" aria-label="加入突击仲裁者军士">＋</button></div><div class="b-insts"></div><template class="b-inst-tpl"><div class="b-inst"><div class="b-inst-head"><span class="b-inst-title">突击仲裁者军士</span><button class="b-inst-remove" type="button">移除</button></div><fieldset class="b-group" data-group="0"><legend>选项1</legend><label class="b-choice"><input type="radio" class="b-pick" value="0"><span>喷火手枪</span></label><label class="b-choice"><input type="radio" class="b-pick" value="1"><span>重型爆矢手枪</span></label></fieldset><fieldset class="b-group" data-group="1"><legend>选项2</legend><label class="b-choice"><input type="radio" class="b-pick" value="0"><span>链锯剑</span></label><label class="b-choice"><input type="radio" class="b-pick" value="1"><span>动力拳套</span></label><label class="b-choice"><input type="radio" class="b-pick" value="2"><span>动力武器</span></label><label class="b-choice"><input type="radio" class="b-pick" value="3"><span>雷霆锤</span></label></fieldset><fieldset class="b-group" data-group="2" data-exclusive="1"><legend>替代配置</legend><label class="b-choice"><input type="radio" class="b-pick" value="0"><span>突击仲裁者军士，等离子手枪+链锯剑</span></label></fieldset></div></template></div><div class="b-op" data-op-name="仲裁者军士" data-role="leader" data-max="1" data-abilities="条令战争|战团老兵"><div class="b-op-head"><span class="b-op-name">仲裁者军士</span><span class="b-op-role">领袖</span><span class="b-op-limit">唯一</span><button class="b-add" type="button" aria-label="加入仲裁者军士">＋</button></div><div class="b-insts"></div><template class="b-inst-tpl"><div class="b-inst"><div class="b-inst-head"><span class="b-inst-title">仲裁者军士</span><button class="b-inst-remove" type="button">移除</button></div><fieldset class="b-group" data-group="0"><legend>选项1</legend><label class="b-choice"><input type="radio" class="b-pick" value="0"><span>自动爆矢步枪</span></label><label class="b-choice"><input type="radio" class="b-pick" value="1"><span>爆矢步枪</span></label><label class="b-choice"><input type="radio" class="b-pick" value="2"><span>追猎者爆矢步枪</span></label></fieldset><fieldset class="b-group" data-group="1"><legend>选项2</legend><label class="b-choice"><input type="radio" class="b-pick" value="0"><span>链锯剑</span></label><label class="b-choice"><input type="radio" class="b-pick" value="1"><span>双拳</span></label><label class="b-choice"><input type="radio" class="b-pick" value="2"><span>动力拳套</span></label><label class="b-choice"><input type="radio" class="b-pick" value="3"><span>动力武器</span></label><label class="b-choice"><input type="radio" class="b-pick" value="4"><span>雷霆锤</span></label></fieldset></div></template></div></div></section><section class="builder-group" id="builder-troopers"><header class="builder-group-head"><h4>队员</h4><span class="builder-group-hint">5 名 · 点＋加入</span></header><div class="b-op-grid"><div class="b-op" data-op-name="突击仲裁者掷弹兵" data-role="trooper" data-max="1" data-abilities="掷弹兵"><div class="b-op-head"><span class="b-op-name">突击仲裁者掷弹兵</span><span class="b-op-role">队员</span><span class="b-op-limit">唯一</span><button class="b-add" type="button" aria-label="加入突击仲裁者掷弹兵">＋</button></div><div class="b-insts"></div><template class="b-inst-tpl"><div class="b-inst"><div class="b-inst-head"><span class="b-inst-title">突击仲裁者掷弹兵</span><button class="b-inst-remove" type="button">移除</button></div></div></template></div><div class="b-op" data-op-name="突击仲裁者战士" data-role="trooper" data-max="5" data-abilities=""><div class="b-op-head"><span class="b-op-name">突击仲裁者战士</span><span class="b-op-role">队员</span><span class="b-op-limit">可重复</span><button class="b-add" type="button" aria-label="加入突击仲裁者战士">＋</button></div><div class="b-insts"></div><template class="b-inst-tpl"><div class="b-inst"><div class="b-inst-head"><span class="b-inst-title">突击仲裁者战士</span><button class="b-inst-remove" type="button">移除</button></div></div></template></div><div class="b-op" data-op-name="歼灭者狙击手" data-role="trooper" data-max="1" data-abilities="迷彩斗篷|瞄准1AP"><div class="b-op-head"><span class="b-op-name">歼灭者狙击手</span><span class="b-op-role">队员</span><span class="b-op-limit">唯一</span><button class="b-add" type="button" aria-label="加入歼灭者狙击手">＋</button></div><div class="b-insts"></div><template class="b-inst-tpl"><div class="b-inst"><div class="b-inst-head"><span class="b-inst-title">歼灭者狙击手</span><button class="b-inst-remove" type="button">移除</button></div></div></template></div><div class="b-op" data-op-name="重装仲裁者炮手" data-role="trooper" data-max="1" data-abilities=""><div class="b-op-head"><span class="b-op-name">重装仲裁者炮手</span><span class="b-op-role">队员</span><span class="b-op-limit">唯一</span><button class="b-add" type="button" aria-label="加入重装仲裁者炮手">＋</button></div><div class="b-insts"></div><template class="b-inst-tpl"><div class="b-inst"><div class="b-inst-head"><span class="b-inst-title">重装仲裁者炮手</span><button class="b-inst-remove" type="button">移除</button></div></div></template></div><div class="b-op" data-op-name="仲裁者炮手" data-role="trooper" data-max="1" data-abilities=""><div class="b-op-head"><span class="b-op-name">仲裁者炮手</span><span class="b-op-role">队员</span><span class="b-op-limit">唯一</span><button class="b-add" type="button" aria-label="加入仲裁者炮手">＋</button></div><div class="b-insts"></div><template class="b-inst-tpl"><div class="b-inst"><div class="b-inst-head"><span class="b-inst-title">仲裁者炮手</span><button class="b-inst-remove" type="button">移除</button></div><fieldset class="b-group" data-group="0"><legend>替代配置</legend><label class="b-choice"><input type="radio" class="b-pick" value="0"><span>仲裁者炮手，附加榴弹发射器+自动爆矢步枪+双拳</span></label><label class="b-choice"><input type="radio" class="b-pick" value="1"><span>仲裁者炮手，附加榴弹发射器+爆矢步枪+双拳</span></label><label class="b-choice"><input type="radio" class="b-pick" value="2"><span>仲裁者炮手，附加榴弹发射器+追猎者爆矢步枪+双拳</span></label></fieldset></div></template></div><div class="b-op" data-op-name="仲裁者战士" data-role="trooper" data-max="5" data-abilities=""><div class="b-op-head"><span class="b-op-name">仲裁者战士</span><span class="b-op-role">队员</span><span class="b-op-limit">可重复</span><button class="b-add" type="button" aria-label="加入仲裁者战士">＋</button></div><div class="b-insts"></div><template class="b-inst-tpl"><div class="b-inst"><div class="b-inst-head"><span class="b-inst-title">仲裁者战士</span><button class="b-inst-remove" type="button">移除</button></div><fieldset class="b-group" data-group="0"><legend>替代配置</legend><label class="b-choice"><input type="radio" class="b-pick" value="0"><span>仲裁者战士，自动爆矢步枪+双拳</span></label><label class="b-choice"><input type="radio" class="b-pick" value="1"><span>仲裁者战士，爆矢步枪+双拳</span></label><label class="b-choice"><input type="radio" class="b-pick" value="2"><span>仲裁者战士，追猎者爆矢步枪+双拳</span></label></fieldset></div></template></div></div></section><details class="b-equipment-fold" id="builder-equipment"><summary>装备 <span class="b-eq-count">阵营 4 · 通用 15</span></summary><section class="builder-group" id="builder-eq-faction"><header class="builder-group-head"><h4>阵营装备</h4><span class="builder-group-hint">可勾选</span></header><div class="b-chip-grid"><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="faction" value="纯洁印章"><span>纯洁印章</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="faction" value="战团圣物"><span>战团圣物</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="faction" value="偏移肩盾"><span>偏移肩盾</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="faction" value="占卜仪"><span>占卜仪</span></label></div></section><section class="builder-group" id="builder-eq-common"><header class="builder-group-head"><h4>通用装备</h4><span class="builder-group-hint">可勾选</span></header><div class="b-chip-grid"><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="1X 弹药储备"><span>1X 弹药储备</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="1X 铁丝网"><span>1X 铁丝网</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="1X 通讯装置"><span>1X 通讯装置</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="1X 地雷"><span>1X 地雷</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="2X 轻型掩体"><span>2X 轻型掩体</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="1X 重型掩体"><span>1X 重型掩体</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="2X 爬梯"><span>2X 爬梯</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="1X 可移动掩体"><span>1X 可移动掩体</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="功能型手雷-2 枚烟雾手雷"><span>功能型手雷-2 枚烟雾手雷</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="功能型手雷-2 枚震荡手雷"><span>功能型手雷-2 枚震荡手雷</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="功能型手雷-1 枚烟雾和1 枚震荡手雷"><span>功能型手雷-1 枚烟雾和1 枚震荡手雷</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="爆破型手雷-2 枚破片手雷"><span>爆破型手雷-2 枚破片手雷</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="爆破型手雷-2 枚穿甲手雷"><span>爆破型手雷-2 枚穿甲手雷</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="爆破型手雷-1 枚爆破和1 枚穿甲手雷"><span>爆破型手雷-1 枚爆破和1 枚穿甲手雷</span></label><label class="b-chip"><input type="checkbox" class="b-eq" data-kind="common" value="破拆炸药"><span>破拆炸药</span></label></div></section></details></div><aside class="builder-side"><div class="builder-summary-card is-folded" id="builder-summary-card"><div class="builder-summary-head"><h4>编队摘要</h4><span class="b-sum-count" id="b-sum-count">0/6</span><button class="fold-btn b-sum-toggle" id="b-sum-toggle" type="button" aria-expanded="false" aria-controls="builder-summary-body">展开</button></div><div class="builder-summary-body" id="builder-summary-body"><div id="builder-summary" class="builder-summary"></div><p class="builder-summary-hint">选择会自动保存在本机浏览器；打印时只打印摘要，不打印勾选控件。</p></div></div><div id="builder-print" class="builder-print" aria-hidden="true"></div></aside></div></div></div>
 <div class="panel ov-block ov-proto"><div class="ov-card-head"><h3 id="ov-prototypes-title" data-search data-kind="概览">原型</h3></div><div class="blocks"><p class="blk-p" id="b-overview-25" data-search>安全保护</p>
 <p class="blk-p" id="b-overview-26" data-search>搜索与摧毁</p></div></div>
-<div class="panel ov-block ov-cover"><details class="cover-fold"><summary><h3 id="ov-cover-title" data-search data-kind="概览">版本与校对说明</h3><span class="tag">封面原文</span></summary><div class="blocks"><h3 class="blk-h2" id="b-overview-27" data-search><span class="rb">死亡天使</span></h3>
+<div class="panel ov-block ov-cover"><details class="cover-fold" open><summary><h3 id="ov-cover-title" data-search data-kind="概览">版本与校对说明</h3><span class="tag">封面原文</span></summary><div class="blocks"><h3 class="blk-h2" id="b-overview-27" data-search><span class="rb">死亡天使</span></h3>
 <p class="blk-p" id="b-overview-28" data-search><span class="rb">ANGELS OF DEATH</span></p>
 <p class="blk-p" id="b-overview-29" data-search>星际战士打击小队</p>
 <p class="blk-p" id="b-overview-30" data-search>版本：v11.3（26.12.3 更新：FAQ／勘误移至文末；校对修正）</p>
@@ -1824,11 +1852,18 @@ html[data-theme="dark"] .th-dark{display:inline}
 <div class="overlay" id="print-menu" hidden role="dialog" aria-modal="true" aria-label="打印选项">
   <div class="ov-box">
     <div class="ov-head"><h2>打印 / 导出 PDF</h2><button class="ov-close" id="print-close" type="button" aria-label="关闭打印菜单">×</button></div>
+    <div class="print-target" role="group" aria-label="输出目标">
+      <span class="print-orient-label">输出目标</span>
+      <label class="seg" id="target-pdf-label"><input type="radio" name="print-target" id="target-pdf" value="pdf"><span>保存为 PDF（彩色）</span></label>
+      <label class="seg" id="target-paper-label"><input type="radio" name="print-target" id="target-paper" value="paper"><span>打印到纸（省墨）</span></label>
+    </div>
+    <p class="print-tip" id="print-target-hint">保存为 PDF：在打印对话框把「目标」改为「另存为 PDF」；保留彩色标注，关键词链接在 PDF 里仍可点击。</p>
     <div class="print-orient" role="group" aria-label="纸张方向">
       <span class="print-orient-label">纸张方向</span>
       <label class="seg" id="orient-portrait-label"><input type="radio" name="print-orient" id="orient-portrait" value="portrait"><span>A4 纵向</span></label>
       <label class="seg" id="orient-landscape-label"><input type="radio" name="print-orient" id="orient-landscape" value="landscape"><span>A4 横向（两列）</span></label>
     </div>
+    <div class="print-summary" id="print-summary" role="status" aria-live="polite"></div>
     <div class="print-opts" id="print-opts"></div>
     <div class="ov-actions">
       <button class="btn small" id="print-all" type="button">全选</button>
@@ -1836,7 +1871,8 @@ html[data-theme="dark"] .th-dark{display:inline}
       <span class="spacer"></span>
       <button class="btn accent" id="print-go" type="button">开始打印</button>
     </div>
-    <div class="search-tip">勾选结果与纸张方向保存在本机浏览器；未勾选的板块不会出现在打印预览中。浏览器限制：页眉只印在第一页、页脚只在文末，无法给每页重复页眉（使用系统打印对话框的「页眉和页脚」可另加页码）。</div>
+    <p class="print-warn" id="print-warn" role="alert" hidden>请至少勾选一个板块再打印。</p>
+    <div class="search-tip">两种输出都会自动展开折叠内容、隐藏按钮、强制浅色；勾选结果 / 方向 / 输出目标保存在本机浏览器。<b>打印到纸</b>会去掉大色块、缩小插图以省墨；<b>保存为 PDF</b>保留彩色标注（若想打彩色请勾选打印对话框的「背景图形」）。浏览器限制：自定义页眉只印在第一页、页脚只在文末；需要每页页码/日期时，可在打印对话框勾选「页眉和页脚」。</div>
   </div>
 </div>
 
@@ -2393,19 +2429,32 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
     });
   });
 
-  /* ---------------- 打印：板块自选 ---------------- */
+  /* ---------------- 打印：板块自选 + 输出目标（纸 / PDF 自适应） ----------------
+     浏览器无法得知用户最终打到纸还是存 PDF，所以给两个输出目标：
+       pdf   = 保留彩色标注，适合「另存为 PDF」或彩色打印；
+       paper = 去掉大色块、缩小插图，适合普通纸张打印（省墨、文字保持深色）。 */
   safe(function () {
     var menu = byId("print-menu");
     if (!menu) return;
+    /* 原生 details（PDF 编成原文 / 封面说明）在 HTML 里默认 open：保证无 JS 时打印/阅读内容完整；
+       有 JS 时恢复成折叠，打印前 beforeprint 再自动展开。 */
+    slice(doc.querySelectorAll("details.cover-fold, details.roster-fold")).forEach(function (d) {
+      if (d.open) d.open = false;
+    });
     var units = PAGE.printUnits || [];
     var key = "kt2:print:" + (PAGE.kind || "site") + ":" + (PAGE.slug || "site");
+    var TARGET_KEY = "kt2:print-target";
     var boxes = byId("print-opts");
     var all = byId("print-all");
     var none = byId("print-none");
     var go = byId("print-go");
     var openBtn = byId("print-btn");
     var closeBtn = byId("print-close");
+    var warnEl = byId("print-warn");
+    var summaryEl = byId("print-summary");
+    var targetHint = byId("print-target-hint");
     var sel = null;
+    var currentTarget = lsGet(TARGET_KEY, "pdf") === "paper" ? "paper" : "pdf";
 
     function defaults() {
       return units.filter(function (u) { return !u.empty; }).map(function (u) { return u.id; });
@@ -2422,6 +2471,36 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
       } catch (e) { return defaults(); }
     }
     function save() { try { localStorage.setItem(key, JSON.stringify(sel)); } catch (e) {} }
+
+    function targetHintText() {
+      return currentTarget === "paper"
+        ? "打印到纸：在打印对话框里选择打印机；自动去掉大色块、缩小插图以省墨，文字保持深色可读。"
+        : "保存为 PDF：在打印对话框把「目标」改为「另存为 PDF」；保留彩色标注，关键词链接在 PDF 里仍可点击。";
+    }
+
+    function updateSummary() {
+      if (!summaryEl) return;
+      var count = units.filter(function (u) { return !u.empty && sel.indexOf(u.id) >= 0; }).length;
+      var orientTxt = currentOrient === "landscape" ? "A4 横向" : "A4 纵向";
+      var targetTxt = currentTarget === "paper" ? "打印到纸（省墨）" : "保存为 PDF（彩色）";
+      summaryEl.textContent = "将输出：" + orientTxt + " · " + count + " 个板块 · " + targetTxt;
+      if (warnEl && count > 0) warnEl.hidden = true;
+    }
+
+    function applyPrintTarget(t) {
+      currentTarget = t === "paper" ? "paper" : "pdf";
+      root.setAttribute("data-print-target", currentTarget);
+      var pdf = byId("target-pdf");
+      var paper = byId("target-paper");
+      if (pdf) pdf.checked = currentTarget === "pdf";
+      if (paper) paper.checked = currentTarget === "paper";
+      var pdfLabel = byId("target-pdf-label");
+      var paperLabel = byId("target-paper-label");
+      if (pdfLabel) pdfLabel.classList.toggle("on", currentTarget === "pdf");
+      if (paperLabel) paperLabel.classList.toggle("on", currentTarget === "paper");
+      if (targetHint) targetHint.textContent = targetHintText();
+      updateSummary();
+    }
 
     function apply() {
       var byIdMap = {};
@@ -2445,6 +2524,7 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
         var labels = units.filter(function (u) { return !u.empty && sel.indexOf(u.id) >= 0; }).map(function (u) { return u.label; });
         scope.textContent = labels.length ? labels.join("、") : "无（请在打印菜单中选择板块）";
       }
+      updateSummary();
     }
 
     function renderMenu() {
@@ -2465,19 +2545,36 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
           if (cb.checked) { if (sel.indexOf(id) < 0) sel.push(id); }
           else { sel = sel.filter(function (x) { return x !== id; }); }
           save();
+          updateSummary();
         });
       });
+      updateSummary();
     }
 
-    function open() { sel = load(); renderMenu(); applyPrintOrientation(currentOrient); menu.hidden = false; }
+    function open() {
+      sel = load();
+      renderMenu();
+      applyPrintOrientation(currentOrient);
+      applyPrintTarget(currentTarget);
+      if (warnEl) warnEl.hidden = true;
+      updateSummary();
+      menu.hidden = false;
+    }
     function close() { menu.hidden = true; }
     sel = load();
     renderMenu();
+    applyPrintTarget(currentTarget);
     on(byId("orient-portrait"), "change", function () {
-      if (this.checked) { applyPrintOrientation("portrait"); lsSet(ORIENT_KEY, "portrait"); }
+      if (this.checked) { applyPrintOrientation("portrait"); lsSet(ORIENT_KEY, "portrait"); updateSummary(); }
     });
     on(byId("orient-landscape"), "change", function () {
-      if (this.checked) { applyPrintOrientation("landscape"); lsSet(ORIENT_KEY, "landscape"); }
+      if (this.checked) { applyPrintOrientation("landscape"); lsSet(ORIENT_KEY, "landscape"); updateSummary(); }
+    });
+    on(byId("target-pdf"), "change", function () {
+      if (this.checked) { applyPrintTarget("pdf"); lsSet(TARGET_KEY, "pdf"); }
+    });
+    on(byId("target-paper"), "change", function () {
+      if (this.checked) { applyPrintTarget("paper"); lsSet(TARGET_KEY, "paper"); }
     });
 
     on(openBtn, "click", open);
@@ -2486,13 +2583,19 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
     on(all, "click", function () { sel = defaults(); save(); renderMenu(); });
     on(none, "click", function () { sel = []; save(); renderMenu(); });
     on(go, "click", function () {
+      if (!sel.length) {
+        if (warnEl) warnEl.hidden = false;
+        return;
+      }
       applyPrintOrientation(currentOrient);
+      applyPrintTarget(currentTarget);
       apply();
       close();
       setTimeout(function () { try { window.print(); } catch (e) {} }, 60);
     });
     on(window, "beforeprint", function () {
       applyPrintOrientation(currentOrient);
+      applyPrintTarget(currentTarget);
       apply();
     });
     on(doc, "keydown", function (e) { if (e.key === "Escape" && !menu.hidden) close(); });
