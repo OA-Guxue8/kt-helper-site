@@ -193,23 +193,45 @@ button{font-family:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 ::selection{background:var(--accent);color:#fff}
 
-/* ---------- 页面加载进度反馈 ----------
-   默认隐藏：只有带 JS（.kt-js）时才显示，保证无 JS / 打印都不会被挡住。 */
+/* ---------- 首屏加载进度 ----------
+   默认隐藏：只有带 JS（.kt-js）时才显示，保证无 JS / 打印都不会被挡住。
+   进度条百分比由 template/loader.js 按构建期写入的字节里程碑推进。 */
 .page-loader{display:none}
 .kt-js .page-loader{
-  position:fixed;inset:0;z-index:9999;background:var(--bg);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.35rem;
-  transition:opacity .45s ease;color:var(--ink)}
-.kt-js .page-loader.hidden{opacity:0;pointer-events:none}
-.loader-spinner{
-  width:46px;height:46px;border-radius:50%;border:3px solid var(--line-2);
-  border-top-color:var(--accent);animation:spin .9s linear infinite;
-  box-sizing:border-box;flex:0 0 auto}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.loader-spinner{animation-duration:2.4s}}
-.loader-text{font-size:1rem;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
+  position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem var(--gutter);overflow:auto;overscroll-behavior:contain;
+  transition:opacity .4s ease,visibility .4s ease}
+.kt-js .page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{width:min(23rem,100%);display:flex;flex-direction:column;align-items:center;gap:.78rem;text-align:center}
+.loader-kicker{margin:0;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.loader-percent{margin:.12rem 0 0;font-size:clamp(2.6rem,11vw,3.4rem);line-height:1;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.loader-percent-sign{font-size:.38em;font-weight:700;color:var(--ink-3);margin-left:.08em}
+.loader-bar{width:100%;height:.42rem;border-radius:999px;background:var(--line);overflow:hidden;margin:.15rem 0 .1rem}
+.loader-bar-fill{display:block;height:100%;width:0;border-radius:inherit;
+  background:linear-gradient(90deg,var(--accent-2),var(--accent),var(--accent-2));
+  background-size:200% 100%}
+@media (prefers-reduced-motion:no-preference){
+  .loader-bar-fill{animation:loader-sheen 2.4s linear infinite}
+}
+@keyframes loader-sheen{to{background-position:-200% 0}}
+.loader-text{margin:0;font-size:1rem;font-weight:600;letter-spacing:.01em;color:var(--ink-2)}
+.loader-subtext{margin:0;font-size:.8rem;line-height:1.65;color:var(--ink-3);max-width:22rem}
+.loader-wait{margin:0;font-size:.78rem;line-height:1.6;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.loader-wait.slow{color:var(--accent-2)}
+.loader-retry{margin-top:.35rem;padding:.48rem 1.15rem;border-radius:999px;border:1px solid var(--line-2);
+  background:var(--chip-bg);color:var(--ink);font-size:.82rem;cursor:pointer}
+.loader-retry:hover{background:var(--accent-soft);border-color:var(--accent)}
+@media (min-width:760px){
+  .loader-inner{width:min(30rem,100%);gap:.9rem}
+  .loader-percent{font-size:4.2rem}
+  .loader-bar{height:.5rem}
+  .loader-text{font-size:1.12rem}
+  .loader-subtext{font-size:.86rem;max-width:26rem}
+  .loader-wait{font-size:.84rem}
+}
+@media (prefers-reduced-motion:reduce){.kt-js .page-loader{transition:none}}
 @media print{.page-loader{display:none !important}}
-.loader-subtext{font-size:.82rem;color:var(--ink-3)}
 
 /* ---------- 顶部大标题（hero） ---------- */
 .mast{
@@ -1205,12 +1227,268 @@ html[data-theme="dark"] .th-dark{display:inline}
 </style>
 </head>
 <body data-page="team">
-<!-- 页面加载进度反馈 -->
+<!-- 首屏加载进度：真实字节里程碑（构建时写入 window.KT_BOOT）；无 JS 时 CSS 直接隐藏 -->
 <div id="page-loader" class="page-loader">
-  <div class="loader-spinner"></div>
-  <div class="loader-text">加载中...</div>
-  <div class="loader-subtext">正在准备您的阅读体验</div>
+  <div class="loader-inner">
+    <p class="loader-kicker">人工汉化规则 · 美化阅读版</p>
+    <p class="loader-percent"><span id="loader-percent">0</span><span class="loader-percent-sign">%</span></p>
+    <div class="loader-bar" id="loader-bar" role="progressbar" aria-label="页面加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="loader-bar-fill" id="loader-bar-fill"></span></div>
+    <p class="loader-text" id="loader-text" aria-live="polite">正在连接并下载页面…</p>
+    <p class="loader-subtext" id="loader-subtext">正在准备页面…</p>
+    <p class="loader-wait" id="loader-wait" hidden></p>
+    <button class="loader-retry" id="loader-retry" type="button" hidden>重新加载</button>
+  </div>
 </div>
+<script>window.KT_BOOT = {"bytes":1752316,"gz":1145385,"imgs":33,"pct":[37,49,97,98,153,188,199,255,279,290,335,370,381,437,461,472,506,552,553,597,654,655,688,723,734,791,825,826,870,905,906,950,951],"kind":"team"};</script>
+<script>
+/* ==========================================================================
+   kt-helper · 首屏加载进度（真实里程碑，不是假动画）
+   单文件页面：图片 base64 内联，首屏等待≈整页下载。构建时把每张 <img> 在
+   gzip 传输流中的位置（千分比）写进 window.KT_BOOT.pct，这里按“已解析到
+   第几张图”推进百分比；DOMContentLoaded（正文解析完）才到 100% 并淡出。
+   依赖：window.KT_BOOT = {bytes, gz, imgs, pct[], kind}
+   原则：只在有 JS 时显示（CSS 控制）；打印隐藏；出错一律放行（fail-open），
+         绝不让遮罩把页面锁死。
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  function init() {
+    var doc = document;
+    var win = window;
+    var loader = doc.getElementById("page-loader");
+    if (!loader) return;
+
+    var bar = doc.getElementById("loader-bar");
+    var fill = doc.getElementById("loader-bar-fill");
+    var pctEl = doc.getElementById("loader-percent");
+    var textEl = doc.getElementById("loader-text");
+    var subEl = doc.getElementById("loader-subtext");
+    var waitEl = doc.getElementById("loader-wait");
+    var retryEl = doc.getElementById("loader-retry");
+
+    var cfg = win.KT_BOOT || {};
+    var pcts = (cfg.pct && cfg.pct.length) ? cfg.pct : [];
+    var imgTotal = pcts.length;   // 里程碑数组长度即页面里的可见图片数（构建期写入）
+    var rawBytes = Number(cfg.bytes) || 0;
+    var gzBytes = Number(cfg.gz) || 0;
+    var reduce = false;
+    try {
+      reduce = !!(win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    } catch (e) {}
+
+    function now() {
+      return (win.performance && win.performance.now) ? win.performance.now() : Date.now();
+    }
+    function fmtMB(bytes) {
+      if (!bytes) return "";
+      var mb = bytes / 1048576;
+      if (mb >= 0.95) return (Math.round(mb * 10) / 10) + " MB";
+      return Math.round(bytes / 1024) + " KB";
+    }
+
+    var t0 = now();
+    var timer = null;
+    var hidden = false;
+    var parsed = false;
+    var target = 0;
+    var shown = 0;
+    var lastShownAt = t0;
+    var seen = 0;
+    var milestoneAt = t0;
+    var lastProgressAt = t0;
+    var lastInt = -1;
+    var lastStage = "";
+    var lastWait = "";
+    var retryShown = false;
+
+    function hide() {
+      if (hidden) return;
+      hidden = true;
+      try { loader.classList.add("hidden"); } catch (e) {}
+      setTimeout(function () {
+        try { if (loader.parentNode) loader.parentNode.removeChild(loader); } catch (e) {}
+      }, 460);
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function setStage(txt) {
+      if (txt === lastStage) return;
+      lastStage = txt;
+      if (textEl) textEl.textContent = txt;
+    }
+
+    function paint(force) {
+      var val = Math.max(0, Math.min(100, shown));
+      if (fill) fill.style.width = (val < 0.5 ? 0 : val).toFixed(2) + "%";
+      var intv = Math.round(val);
+      if (intv !== lastInt || force) {
+        lastInt = intv;
+        if (pctEl) pctEl.textContent = String(intv);
+        if (bar) bar.setAttribute("aria-valuenow", String(intv));
+      }
+    }
+
+    var lastSub = "";
+    function setSub(txt) {
+      if (txt === lastSub) return;
+      lastSub = txt;
+      if (subEl) subEl.textContent = txt;
+    }
+
+    function etaText(elapsed) {
+      if (!gzBytes || elapsed < 2 || seen < 1 || parsed) return "";
+      var doneBytes = gzBytes * (pcts[Math.min(seen, pcts.length) - 1] / 1000);
+      if (doneBytes < gzBytes * 0.08) return "";
+      var speed = doneBytes / elapsed;
+      if (!(speed > 0)) return "";
+      var left = (gzBytes - doneBytes) / speed;
+      if (!isFinite(left) || left <= 0) return "";
+      var s = Math.ceil(left);
+      if (s > 180) return "";
+      return s >= 2 ? "预计还需约 " + s + " 秒" : "即将完成";
+    }
+
+    function tick() {
+      if (hidden) return;
+      var t = now();
+      var elapsed = (t - t0) / 1000;
+
+      // ① 真实里程碑：页面里已经解析出多少张 <img>
+      if (imgTotal > 0) {
+        var seenNow = 0;
+        try { seenNow = Math.min(doc.images ? doc.images.length : 0, imgTotal); } catch (e) {}
+        if (seenNow > seen) {
+          seen = seenNow;
+          milestoneAt = t;
+          lastProgressAt = t;
+        }
+      }
+
+      // ② 目标百分比
+      if (parsed) {
+        target = 100;
+      } else if (imgTotal > 0) {
+        var base = seen > 0 ? pcts[seen - 1] / 10 : 0;
+        var next = seen < imgTotal ? pcts[seen] / 10 : Math.min(96, base + 6);
+        var cap = Math.min(next - 0.6, 96);
+        if (cap > base) {
+          // 等下一张图时缓慢逼近，进度条不会完全停住
+          var idle = (t - milestoneAt) / 1000;
+          var eased = base + (cap - base) * (1 - Math.exp(-idle / 2.2));
+          if (eased > target) target = eased;
+        }
+        if (target < base) target = base;
+      } else {
+        // 无图页面（总目录）：按时间平滑逼近 92%，解析完成再由 DCL 收尾
+        var tgt = 92 * (1 - Math.exp(-elapsed / 1.1));
+        if (tgt > target) target = tgt;
+      }
+      if (target > 99.2 && !parsed) target = 99.2;
+
+      // ③ 显示值平滑追赶
+      var dt = t - lastShownAt;
+      lastShownAt = t;
+      if (reduce) {
+        shown = target;
+      } else {
+        shown += (target - shown) * (1 - Math.exp(-Math.max(0, dt) / 280));
+      }
+      if (shown > target) shown = target;
+
+      // ④ 文案：加载到哪一步 / 已载入多少 / 已等待多久 / 是否停滞
+      var sizeTxt = fmtMB(rawBytes);
+      if (parsed) setStage("内容已就绪，正在进入…");
+      else if (imgTotal > 0) {
+        if (seen === 0) setStage("正在连接并下载页面…");
+        else if (seen < imgTotal) setStage("正在接收页面内容…");
+        else setStage("正在解析页面结构…");
+      } else setStage("正在下载页面内容…");
+
+      if (parsed) setSub("内容已就绪，正在进入页面…");
+      else if (imgTotal > 0) {
+        if (seen === 0) {
+          setSub((sizeTxt ? "本页约 " + sizeTxt + " · " : "") + "共 " + imgTotal + " 张内联图片 · 首次打开需几秒");
+        } else if (seen < imgTotal) {
+          setSub("已载入 " + seen + "/" + imgTotal + " 张图片" + (sizeTxt ? " · 本页约 " + sizeTxt : ""));
+        } else {
+          setSub("图片已全部载入（" + imgTotal + " 张）· 正在整理页面");
+        }
+      } else if (sizeTxt) setSub("本页约 " + sizeTxt);
+
+      var stall = (t - lastProgressAt) / 1000;
+      var waitTxt = "";
+      if (stall >= 20 && !parsed) waitTxt = "已等待 " + Math.floor(elapsed) + " 秒 · 加载似乎停滞，请检查网络";
+      else if (elapsed >= 10 || stall >= 8) waitTxt = "已等待 " + Math.floor(elapsed) + " 秒 · 网络较慢，仍在继续加载";
+      else if (elapsed >= 2) {
+        var eta = etaText(elapsed);
+        waitTxt = "已等待 " + Math.floor(elapsed) + " 秒" + (eta ? " · " + eta : "");
+      }
+      if (waitTxt !== lastWait) {
+        lastWait = waitTxt;
+        if (waitEl) {
+          waitEl.textContent = waitTxt;
+          waitEl.hidden = !waitTxt;
+          waitEl.className = "loader-wait" + ((elapsed >= 10 || stall >= 20) ? " slow" : "");
+        }
+      }
+
+      if (!parsed && !retryShown && stall >= 20) {
+        retryShown = true;
+        if (retryEl) retryEl.hidden = false;
+      }
+
+      paint(false);
+    }
+
+    function finish() {
+      if (hidden || parsed) return;
+      parsed = true;
+      target = 100;
+      shown = 100;
+      setStage("内容已就绪，正在进入…");
+      if (waitEl) { waitEl.hidden = true; waitEl.textContent = ""; lastWait = ""; }
+      if (retryEl) retryEl.hidden = true;
+      paint(true);
+      var fast = (now() - t0) < 900;
+      setTimeout(hide, reduce ? 0 : (fast ? 120 : 300));
+    }
+
+    function start() {
+      paint(true);
+      timer = setInterval(tick, 120);
+      tick();
+      if (doc.readyState === "interactive" || doc.readyState === "complete") finish();
+      else doc.addEventListener("DOMContentLoaded", finish, { once: true });
+      win.addEventListener("load", finish, { once: true });
+      win.addEventListener("pageshow", function (e) {
+        if (e && e.persisted) hide();
+      });
+      if (retryEl) {
+        retryEl.addEventListener("click", function () {
+          try { win.location.reload(); } catch (e) {}
+        });
+      }
+      // 绝对兜底：任何情况下都不让遮罩超过 90 秒
+      setTimeout(hide, 90000);
+    }
+
+    start();
+  }
+
+  try {
+    init();
+  } catch (err) {
+    // fail-open：加载反馈自己出错时立刻放行，页面不能被遮罩锁死
+    try {
+      var l = document.getElementById("page-loader");
+      if (l && l.parentNode) l.parentNode.removeChild(l);
+    } catch (e2) {}
+    if (window.console && console.warn) console.warn("[kt-loader]", err);
+  }
+})();
+
+</script>
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast"><div class="wrap"><div class="mast-top"><a class="home-link" href="./index.html" aria-label="返回总目录">‹ 总目录</a><div class="tools" role="group" aria-label="阅读设置"><button class="tool-btn" id="theme-btn" type="button" title="深浅色" aria-label="切换深浅色"><svg class="th-ico th-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg><svg class="th-ico th-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg><svg class="th-ico th-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="tb-label">跟随系统</span></button><div class="font-ctrl" role="group" aria-label="字号调节"><button class="font-step" id="font-minus" type="button" aria-label="减小字号" title="减小字号">−</button><label class="font-slider-wrap" title="字号（可拖动或点 −／＋）" aria-label="字号调节"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 10 4h2l6 16"/><path d="M6.5 14h9"/></svg><input id="font-slider" class="font-slider" type="range" min="12" max="22" step="0.5" value="16" style="--pct:45%" aria-label="字号大小"><span id="font-sz-label" class="font-sz-label">16px</span></label><button class="font-step" id="font-plus" type="button" aria-label="增大字号" title="增大字号">＋</button></div><button class="tool-btn" id="search-btn" type="button" title="搜索（/）" aria-label="站内搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/></svg><span class="tb-label">搜索</span></button><button class="tool-btn" id="print-btn" type="button" title="打印 / 导出 PDF" aria-label="打印"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="1.5"/><path d="M7 16h10v5H7z"/></svg><span class="tb-label">打印</span></button></div></div><p class="hero-eyebrow">人工汉化小队规则 · 美化阅读版</p><h1 class="team-name">军团<span class="team-en">LEGIONARY</span></h1><p class="team-sub">混沌星际战士老兵</p><div class="mast-meta"><span class="chip ver">v11.1</span><span class="chip src"><b>来源：人工汉化《军团 官中修订版 v11.1.pdf》 · 13 页</b></span></div></div></header><nav class="nav" id="nav" aria-label="板块导航"><div class="wrap nav-row"><div class="nav-in"><a href="#sec-overview" data-target="sec-overview"><span class="n">01</span>概览</a><a href="#sec-rules" data-target="sec-rules"><span class="n">02</span>阵营规则</a><a href="#sec-equipment" data-target="sec-equipment"><span class="n">03</span>阵营装备</a><a href="#sec-strategic" data-target="sec-strategic"><span class="n">04</span>战略计谋</a><a href="#sec-firefight" data-target="sec-firefight"><span class="n">05</span>交战计谋</a><a href="#sec-operatives" data-target="sec-operatives"><span class="n">06</span>特工</a></div><button class="nav-fold" id="nav-fold" type="button" aria-label="展开全部板块" title="展开全部板块"><span class="nav-fold-ico" aria-hidden="true"></span><span class="nav-fold-label">展开</span></button></div></nav>
 <div id="print-head" aria-hidden="true"><p class="ph-title">军团<span class="ph-en">LEGIONARY</span></p><p class="ph-meta">v11.1 · 来源：人工汉化《军团 官中修订版 v11.1.pdf》 · 13 页 · 打印板块：<span id="ph-scope">全部</span> · <span id="ph-orient">A4 纵向</span></p><p class="ph-legal">非官方阅读版 · 中文正文来自人工汉化 PDF · 英文武器表来自 GW 队规 · 版权归 Games Workshop</p></div>
@@ -1621,27 +1899,7 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
 
   var PAGE = window.PAGE || { kind: "site", slug: "site", printUnits: [] };
 
-  /* ---------------- 页面加载进度反馈 ----------------
-     页面是单文件 base64 大图内联（1~2MB），首屏解析时会有明显停顿。
-     在 HTML 最前面就渲染 loader，等 load 事件（图片解码完）再淡出，
-     超时兜底避免资源卡住时永远看不到内容。 */
-  (function () {
-    var loader = byId("page-loader");
-    if (!loader) return;
-    var done = false;
-    function hideLoader() {
-      if (done) return;
-      done = true;
-      loader.classList.add("hidden");
-      setTimeout(function () {
-        if (loader.parentNode) loader.parentNode.removeChild(loader);
-      }, 600);
-    }
-    if (doc.readyState === "complete") setTimeout(hideLoader, 120);
-    else on(window, "load", hideLoader);
-    // 兜底：图片首帧已可读时也放行，避免个别资源卡住导致白屏
-    setTimeout(hideLoader, 8000);
-  })();
+  /* 首屏加载进度由 template/loader.js 在 body 开头接管（要尽早跑，不能等本文件到齐）。 */
 
   /** 由折叠模块实现：展开任意折叠容器（搜索跳转/深链/规则链接共用）。 */
   var revealTarget = function () { return true; };
