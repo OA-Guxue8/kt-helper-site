@@ -1245,6 +1245,446 @@ html[data-theme="dark"] .th-dark{display:inline}
   input[type=range].font-slider{width:2.4rem}
 }
 
+/* ==========================================================================
+   CODEX v1 · 官方卡册风（阵营规则 / 阵营装备 / 战略计谋 / 交战计谋）
+   设计语言参考官方队伍规则卡册：黑头卡面 + 阵营烫色 + 金属纸面 + 阵营水印
+   —— 只重排视觉，不改任何规则文字；折叠/悬浮/搜索/打印契约保持原样。
+   ========================================================================== */
+:root{
+  --codex-band:#171411;
+  --codex-band-2:#241f1a;
+  --codex-ivory:#f4eedd;
+  --codex-ivory-2:#cdc3ad;
+  --codex-orange:#e2541c;
+  --codex-paper:#efeade;
+  --codex-paper-2:#e6dfd0;
+  --codex-line:#c9bfa8;
+  --codex-line-2:#b3a78d;
+  --codex-muted:#6d6455;
+  --codex-serif:"Songti SC","STSong","SimSun","Noto Serif SC","Source Han Serif SC",serif;
+  --codex-mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+:root[data-theme="dark"]{
+  --codex-paper:#1d1a16;
+  --codex-paper-2:#252119;
+  --codex-line:#453d2e;
+  --codex-line-2:#5a4f3a;
+  --codex-muted:#a79c86;
+  --codex-ivory-2:#b9ae97;
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="auto"]{
+    --codex-paper:#1d1a16;
+    --codex-paper-2:#252119;
+    --codex-line:#453d2e;
+    --codex-line-2:#5a4f3a;
+    --codex-muted:#a79c86;
+    --codex-ivory-2:#b9ae97;
+  }
+}
+
+/* ---------- 章节头：黑底烫字标题带 ---------- */
+.sec--codex{margin-top:2.6rem}
+.sec--codex .sec-head{
+  position:relative;display:flex;align-items:center;gap:.9rem;flex-wrap:nowrap;
+  margin:0;padding:.95rem 1.05rem 1rem 1.1rem;
+  color:var(--codex-ivory);
+  background:
+    radial-gradient(130% 190% at 6% -20%,rgba(var(--faction-rgb),.30),transparent 58%),
+    radial-gradient(90% 160% at 100% 0%,rgba(var(--faction-rgb),.12),transparent 62%),
+    linear-gradient(178deg,var(--codex-band-2) 0%,var(--codex-band) 62%,#100e0b 100%);
+  border:1px solid #080706;border-radius:16px 16px 3px 3px;
+  box-shadow:0 14px 32px rgba(20,17,12,.24),inset 0 1px 0 rgba(255,255,255,.07);
+  overflow:hidden;
+}
+.sec--codex .sec-head::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.045) 0 1px,transparent 1px 10px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);
+}
+.sec--codex .sec-head::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:2;
+  background:linear-gradient(90deg,transparent 0,var(--faction) 16%,var(--codex-orange) 50%,var(--faction) 84%,transparent 100%);
+  opacity:.92;
+}
+.sec-crest{
+  position:relative;flex:0 0 auto;width:56px;height:62px;display:grid;place-items:center;z-index:1;
+  border:1px solid var(--faction-line);border-radius:10px;
+  background:
+    radial-gradient(90% 90% at 50% 0%,rgba(var(--faction-rgb),.34),transparent 70%),
+    linear-gradient(168deg,#2a241d,#14110d 72%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.08),0 0 20px rgba(var(--faction-rgb),.26);
+}
+.sec-crest::before,.sec-crest::after{
+  content:"";position:absolute;width:7px;height:7px;border:1px solid var(--faction-line);opacity:.7;
+}
+.sec-crest::before{left:-4px;top:-4px;border-right:0;border-bottom:0}
+.sec-crest::after{right:-4px;bottom:-4px;border-left:0;border-top:0}
+.sec-crest-glyph{
+  font:900 2.05rem/1 var(--codex-serif);
+  color:var(--codex-ivory);
+  text-shadow:0 1px 0 #000,0 0 14px rgba(var(--faction-rgb),.55);
+}
+.sec-head-main{flex:1 1 auto;min-width:0;position:relative;z-index:1}
+.sec-kicker{
+  margin:0 0 .28rem;display:flex;align-items:center;gap:.5rem;
+  font:700 .63rem/1.2 var(--codex-mono);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--codex-ivory-2);
+}
+.sec-kicker .sec-num{
+  color:var(--faction);border:1px solid var(--faction-line);border-radius:4px;
+  padding:.08rem .34rem;font:700 .64rem/1.1 var(--codex-mono);letter-spacing:.1em;
+}
+.sec-kicker-sep{margin:0 .28rem;color:var(--faction);opacity:.9}
+.sec--codex .sec-head h2{
+  margin:0;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;
+  font:800 clamp(1.42rem,2.4vw,1.95rem)/1.14 var(--codex-serif);
+  letter-spacing:.05em;color:var(--codex-ivory);text-shadow:0 1px 0 rgba(0,0,0,.65);
+}
+.sec--codex .sec-en{
+  font:700 .6rem/1 var(--codex-mono);letter-spacing:.28em;color:var(--faction);
+  -webkit-text-stroke:0;opacity:.95;
+}
+.sec-head-side{
+  margin-inline-start:auto;display:flex;align-items:center;gap:.55rem;flex:0 0 auto;
+  position:relative;z-index:1;
+}
+.sec--codex .sec-page{
+  font:600 .62rem/1 var(--codex-mono);letter-spacing:.12em;color:var(--codex-ivory-2);
+  border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:.3rem .45rem;white-space:nowrap;
+}
+.sec--codex .sec-toggle{
+  color:var(--codex-ivory);background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.24);border-radius:6px;min-height:2rem;
+}
+.sec--codex .sec-toggle:hover{background:rgba(var(--faction-rgb),.26);border-color:var(--faction-line);color:var(--codex-ivory)}
+.sec--codex .sec-count{color:var(--codex-ivory-2)}
+
+/* ---------- 章节纸面：金属灰纸 + 工程线 + 阵营水印 ---------- */
+.sec--codex .sec-body{
+  position:relative;margin-top:9px;padding:22px 18px 24px;
+  background:
+    radial-gradient(120% 90% at 88% -14%,rgba(var(--faction-rgb),.11),transparent 58%),
+    repeating-linear-gradient(133deg,rgba(24,20,14,.035) 0 1px,transparent 1px 15px),
+    linear-gradient(183deg,var(--codex-paper) 0%,var(--codex-paper-2) 100%);
+  border:1px solid var(--codex-line);border-radius:3px 3px 18px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 36px rgba(24,20,14,.11);
+  overflow:hidden;
+}
+.sec--codex .sec-body::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:
+    linear-gradient(90deg,rgba(24,20,14,.05) 1px,transparent 1px),
+    linear-gradient(rgba(24,20,14,.04) 1px,transparent 1px);
+  background-size:46px 46px,46px 46px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 34%);
+  mask-image:linear-gradient(180deg,#000,transparent 34%);
+}
+.sec--codex .sec-body::after{
+  content:attr(data-glyph);
+  position:absolute;right:1.5%;bottom:-5%;z-index:0;
+  font:900 clamp(9rem,20vw,15rem)/1 var(--codex-serif);
+  color:rgba(var(--faction-rgb),.075);
+  pointer-events:none;user-select:none;
+}
+.sec--codex .sec-body > *{position:relative;z-index:1}
+
+/* ---------- 卡片网格（官方卡册 2 列） ---------- */
+.sec--codex .rule-groups,
+.sec--codex .item-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+}
+@media (max-width:900px){
+  .sec--codex .rule-groups,
+  .sec--codex .item-list{grid-template-columns:1fr}
+}
+.sec--codex .rule-group,
+.sec--codex .item{
+  position:relative;display:flex;flex-direction:column;margin:0;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 150px),
+    var(--card);
+  border:1px solid var(--codex-line);border-radius:13px 13px 10px 10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(24,20,14,.09);
+  overflow:hidden;
+}
+.sec--codex .rule-group::after,
+.sec--codex .item::after{
+  content:attr(data-glyph);
+  position:absolute;right:-.4rem;bottom:-1.2rem;z-index:0;
+  font:900 7.4rem/1 var(--codex-serif);
+  color:rgba(var(--faction-rgb),.06);
+  pointer-events:none;user-select:none;
+}
+.sec--codex .rule-group-head,
+.sec--codex .item-head{
+  position:relative;z-index:1;margin:0;
+  background:
+    radial-gradient(120% 180% at 16% -30%,rgba(var(--faction-rgb),.30),transparent 62%),
+    linear-gradient(178deg,#28231d 0%,#181511 68%,#12100d 100%);
+  color:var(--codex-ivory);
+  border-bottom:1px solid rgba(0,0,0,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.sec--codex .rule-group-head::after,
+.sec--codex .item-head::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,var(--faction),var(--codex-orange) 42%,transparent 88%);
+  opacity:.8;
+}
+.sec--codex .item-head{
+  display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;
+  padding:.74rem 3.05rem .8rem 1rem;
+}
+.sec--codex .item-kind,
+.sec--codex .rg-kind{
+  font:700 .58rem/1.15 var(--codex-mono);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--codex-orange);opacity:.96;
+}
+.sec--codex .rg-kind{flex:0 0 100%;margin:0 0 .1rem}
+.sec--codex .rg-eyebrow{color:var(--codex-ivory-2);opacity:.9}
+.sec--codex .item-head h3{
+  margin:0;font:800 1.12rem/1.32 var(--codex-serif);letter-spacing:.03em;
+  color:var(--codex-ivory);text-shadow:0 1px 0 rgba(0,0,0,.6);
+}
+.sec--codex .item-idx{display:none}
+.sec--codex .item-page{
+  position:absolute;right:2.95rem;top:.68rem;margin:0;z-index:2;
+  color:var(--codex-ivory-2);font:600 .58rem/1 var(--codex-mono);letter-spacing:.1em;
+  border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:.18rem .34rem;white-space:nowrap;
+}
+.sec--codex .item-head .fold-btn{
+  position:absolute;right:.62rem;top:50%;transform:translateY(-50%);z-index:2;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:var(--codex-ivory);
+  border-radius:6px;
+}
+.sec--codex .item-head .fold-btn:hover{background:rgba(var(--faction-rgb),.28);border-color:var(--faction-line)}
+.sec--codex .rule-group-head{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;
+  padding:.72rem 3.05rem .72rem 1rem;
+}
+.sec--codex .rg-eyebrow{
+  flex:0 0 100%;font:700 .58rem/1 var(--codex-mono);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--codex-orange);opacity:.95;
+}
+.sec--codex .rg-title{
+  margin:0;font:800 1.08rem/1.34 var(--codex-serif);letter-spacing:.03em;
+  color:var(--codex-ivory);
+}
+.sec--codex .rg-page{
+  color:var(--codex-ivory-2);font:600 .58rem/1 var(--codex-mono);letter-spacing:.1em;
+  border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:.18rem .34rem;white-space:nowrap;
+}
+.sec--codex .rule-group-head .fold-btn{
+  position:absolute;right:.62rem;top:50%;transform:translateY(-50%);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:var(--codex-ivory);border-radius:6px;
+}
+.sec--codex .rule-group-head .fold-btn:hover{background:rgba(var(--faction-rgb),.28);border-color:var(--faction-line)}
+.sec--codex .rule-group-head{position:relative}
+
+/* ---------- 卡内正文排版 ---------- */
+.sec--codex .rule-group-body,
+.sec--codex .item > .fold-body{
+  position:relative;z-index:1;padding:1rem 1.05rem 1.1rem;
+}
+.sec--codex .rule-group.is-headless > .rule-group-body{padding-top:.9rem}
+.sec--codex .blk-p,
+.sec--codex .blk-li{line-height:1.88;color:var(--ink)}
+.sec--codex .blk-h2{
+  margin:1.05em 0 .45em;padding:.3rem .55rem;
+  background:linear-gradient(90deg,rgba(24,20,14,.12),rgba(24,20,14,.02));
+  border-left:3px solid var(--faction);border-radius:0 4px 4px 0;
+  font:800 .98rem/1.4 var(--codex-serif);letter-spacing:.03em;color:var(--ink);
+}
+.sec--codex .blk-h3{
+  margin:.95em 0 .35em;padding:.16rem .45rem;
+  background:linear-gradient(90deg,rgba(24,20,14,.09),transparent 88%);
+  border-left:3px solid var(--codex-orange);border-radius:0 3px 3px 0;
+  font:800 .93rem/1.4 var(--codex-serif);letter-spacing:.03em;color:var(--ink);
+}
+.sec--codex .blk-h2:first-child,.sec--codex .blk-h3:first-child{margin-top:0}
+.sec--codex .blk-note,
+.sec--codex .blk-faq,
+.sec--codex .blk-update,
+.sec--codex .blk-warn,
+.sec--codex .blk-ref{
+  border-radius:6px;box-shadow:none;
+}
+.sec--codex .blk-ref{
+  border:1px dashed var(--codex-line-2);border-left:3px solid var(--faction);
+  background:rgba(var(--faction-rgb),.055);padding:.55rem .7rem;
+}
+.sec--codex .blk-note{border-left:3px solid var(--ok);background:rgba(44,116,55,.07)}
+.sec--codex .blk-faq{border-left:3px solid var(--red);background:rgba(174,43,34,.06)}
+.sec--codex .blk-update{border-left:3px solid var(--purple);background:rgba(100,64,173,.06)}
+.sec--codex .blk-warn{border-left:3px solid var(--orange);background:rgba(176,90,30,.07)}
+.sec--codex .blk-ul{padding-left:1.05rem}
+.sec--codex .blk-li::marker{color:var(--faction)}
+
+/* 章节导语（PDF 原文的板块导语） */
+.sec--codex .intro-blocks{
+  margin:0 0 16px;padding:.9rem 1rem;position:relative;z-index:1;
+  background:rgba(255,255,255,.34);
+  border:1px dashed var(--codex-line-2);border-radius:8px;
+}
+.sec--codex .intro-blocks > :first-child{margin-top:0}
+.sec--codex .intro-blocks > :last-child{margin-bottom:0}
+
+/* 深色主题：卡片带一点冷色，避免整片糊成黑色 */
+:root[data-theme="dark"] .sec--codex .rule-group,
+:root[data-theme="dark"] .sec--codex .item{
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 150px),var(--card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 26px rgba(0,0,0,.38);
+}
+:root[data-theme="dark"] .sec--codex .sec-body{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 36px rgba(0,0,0,.4);
+}
+
+/* 窄屏：章节头压缩成两行 */
+@media (max-width:640px){
+  .sec--codex .sec-head{padding:.8rem .8rem .85rem;gap:.65rem;flex-wrap:wrap}
+  .sec-crest{width:46px;height:52px}
+  .sec-crest-glyph{font-size:1.6rem}
+  .sec--codex .sec-head h2{font-size:1.3rem;gap:.4rem}
+  .sec--codex .sec-en{display:none}
+  .sec-head-side{width:100%;margin-inline-start:0;justify-content:flex-end}
+  .sec--codex .sec-body{padding:14px 10px 16px}
+  .sec--codex .item-list,.sec--codex .rule-groups{gap:14px}
+}
+
+/* ---------- 打印：统一压成浅色纸面（沿用项目“打印强制浅色”规则） ---------- */
+@media print{
+  .sec--codex .sec-head{
+    background:#fff !important;color:#111 !important;border:none !important;
+    border-bottom:1.6px solid #333 !important;border-radius:0 !important;
+    box-shadow:none !important;padding:0 0 1.6mm !important;gap:3mm !important;
+  }
+  .sec--codex .sec-head::before,.sec--codex .sec-head::after,
+  .sec--codex .sec-body::before,.sec--codex .sec-body::after,
+  .sec--codex .rule-group::after,.sec--codex .item::after{display:none !important}
+  .sec-crest{
+    width:11mm;height:12mm;border:1.2px solid #333 !important;border-radius:2px !important;
+    background:#fff !important;box-shadow:none !important;
+  }
+  .sec-crest-glyph{font-size:16pt !important;color:#111 !important;text-shadow:none !important}
+  .sec--codex .sec-kicker{color:#444 !important;font-size:6.6pt !important}
+  .sec-kicker .sec-num{color:#111 !important;border-color:#777 !important}
+  .sec--codex .sec-head h2{color:#111 !important;text-shadow:none !important;font-size:15pt !important}
+  .sec--codex .sec-en{color:#666 !important}
+  .sec--codex .sec-body{
+    background:#fff !important;border:none !important;box-shadow:none !important;
+    padding:2mm 0 0 !important;margin-top:0 !important;border-radius:0 !important;
+  }
+  .sec--codex .rule-groups,.sec--codex .item-list{display:block !important}
+  .sec--codex .rule-group,.sec--codex .item{
+    background:#fff !important;border:1px solid #bbb !important;border-radius:4px !important;
+    box-shadow:none !important;overflow:visible !important;margin:0 0 3mm !important;
+  }
+  .sec--codex .rule-group-head,.sec--codex .item-head{
+    background:#f4efe4 !important;color:#111 !important;border-bottom:1px solid #ccc !important;
+    padding:1.2mm 3mm !important;box-shadow:none !important;
+  }
+  .sec--codex .rule-group-head::after,.sec--codex .item-head::after{display:none !important}
+  .sec--codex .item-head{display:flex !important;flex-direction:row !important;align-items:center !important;gap:3mm !important}
+  .sec--codex .item-head::before{color:#8a4a1f !important;font-size:6.4pt !important;flex:0 0 auto}
+  .sec--codex .item-head h3,.sec--codex .rg-title{color:#111 !important;text-shadow:none !important;font-size:10.5pt !important}
+  .sec--codex .rg-eyebrow{color:#8a4a1f !important}
+  .sec--codex .rg-page,.sec--codex .item-page{
+    position:static !important;color:#555 !important;border-color:#bbb !important;margin-left:auto !important;
+  }
+  .sec--codex .fold-btn,.sec--codex .sec-toggle{display:none !important}
+  .sec--codex .rule-group-body,.sec--codex .item > .fold-body{padding:1.5mm 3mm 2mm !important}
+  .sec--codex .blk-h2{background:none !important;border-left:2px solid #8a4a1f !important;font-size:9.6pt !important}
+  .sec--codex .blk-h3{background:none !important;border-left:2px solid #b06a2a !important;font-size:9.2pt !important}
+  .sec--codex .blk-ref{background:#faf8f2 !important;border-color:#c9b993 !important}
+  .sec--codex .blk-note,.sec--codex .blk-faq,.sec--codex .blk-update,.sec--codex .blk-warn{background:#fff !important}
+  .sec--codex .intro-blocks{background:#fff !important;border:1px solid #ddd !important}
+}
+
+/* ---------- v1.1 修正：盖过旧类型色规则的优先级 ---------- */
+.sec--codex .item[data-type]{
+  border-top:1px solid var(--codex-line);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 150px),
+    var(--card);
+}
+.sec--codex .item[data-type] .item-head,
+.sec--codex .item[data-type] .item-head:hover{
+  background:
+    radial-gradient(120% 180% at 16% -30%,rgba(var(--faction-rgb),.30),transparent 62%),
+    linear-gradient(178deg,#28231d 0%,#181511 68%,#12100d 100%);
+}
+.sec--codex .item[data-type] .item-head::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,var(--faction),var(--codex-orange) 42%,transparent 88%);
+  opacity:.8;border-radius:0;
+}
+.sec--codex .item[data-type] .item-idx{display:none}
+.sec--codex .item[data-type] .item-head h3{
+  font:800 1.18rem/1.3 var(--codex-serif);letter-spacing:.03em;color:var(--codex-ivory);
+}
+.sec--codex .sec-head h2 .sec-en{margin-inline-start:0}
+.sec--codex .rules-note{
+  margin:.9rem 0 0;padding:.65rem .75rem;background:rgba(var(--faction-rgb),.05);
+  border:1px dashed var(--codex-line-2);border-radius:7px;
+}
+.sec--codex .rules-note-title{font:800 .66rem/1 var(--codex-mono);letter-spacing:.18em;color:var(--faction);margin:0 0 .45rem;text-transform:uppercase}
+.sec--codex .rules-note-body .blk-ref{border:none;background:none;padding:0;border-left:0}
+
+/* ---------- v1.2 章节头「卡片总开关」 ---------- */
+.sec--codex .codex-fold-all{
+  flex:0 0 auto;min-height:2rem;padding:.22rem .6rem;
+  font:700 .66rem/1.2 var(--codex-mono);letter-spacing:.06em;
+  color:var(--codex-ivory);background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.22);border-radius:6px;cursor:pointer;
+}
+.sec--codex .codex-fold-all:hover{background:rgba(var(--faction-rgb),.26);border-color:var(--faction-line)}
+@media print{.sec--codex .codex-fold-all{display:none !important}}
+
+/* ---------- v1.3 卡面细节修正 ---------- */
+.sec--codex .item{padding:0}
+.sec--codex .item.is-folded{padding-bottom:0}
+.sec--codex .rule-group-body .blk-fig{margin:.7rem 0 .3rem}
+.sec--codex .rule-group-body .blk-fig img{width:100%;height:auto;border-radius:6px}
+.sec--codex .rules-note-body{display:flex;flex-direction:column;gap:.35rem}
+
+/* ---------- v1.4 QA 修正 ---------- */
+/* 标题里的关键词高亮（span.kw）会把 h2 拆成多个 flex 子项，出现「阵营 装备」假断字：
+   标题改为块级排版，并去掉标题里关键词的下划线（悬停功能保留）。 */
+.sec--codex .sec-head h2{display:block}
+.sec--codex .sec-head h2 .sec-en{display:inline-block;margin-inline-start:.7rem;vertical-align:baseline}
+.sec--codex .sec-head h2 .kw{text-decoration:none;border-bottom:0;background:none}
+/* 横向打印：概览「版本与校对说明」整块不拆页，避免第二页只剩一段近空白 */
+@media print{
+  html[data-print-orient="landscape"] .ov-cover{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ---------- v1.5 打印排页：横向卡册两列按列填满（不做等高平衡），减少短卡被挤到近空白页 ---------- */
+@media print{
+  html[data-print-orient="landscape"] .sec--codex .item-list,
+  html[data-print-orient="landscape"] .sec--codex .rule-groups{
+    column-count:2;column-gap:6mm;display:block;column-fill:auto;
+  }
+}
+
+/* ---------- v1.6 打印更紧凑：卡册卡片压缩内边距/行距，避免短卡被挤成近空白页 ---------- */
+@media print{
+  .sec--codex .rule-group-head,
+  .sec--codex .item-head{padding:.9mm 2.6mm !important}
+  .sec--codex .item-head{gap:1.2mm !important}
+  .sec--codex .item-head h3,
+  .sec--codex .rg-title{font-size:9.6pt !important;line-height:1.25 !important}
+  .sec--codex .rg-kind,.sec--codex .rg-eyebrow,.sec--codex .item-kind{font-size:6pt !important}
+  .sec--codex .rule-group-body,
+  .sec--codex .item > .fold-body{padding:1.2mm 2.8mm 1.5mm !important}
+  .sec--codex .blk-p,
+  .sec--codex .blk-li{font-size:8.4pt !important;line-height:1.48 !important;margin:.12em 0 !important}
+  .sec--codex .blk-h2,.sec--codex .blk-h3{font-size:9pt !important;margin:.45em 0 .16em !important}
+  .sec--codex .blk-note,.sec--codex .blk-faq,.sec--codex .blk-update,
+  .sec--codex .blk-warn,.sec--codex .blk-ref{font-size:8pt !important;line-height:1.42 !important;padding:.3rem .5rem !important}
+}
+
 
 /* ---- 关键词多窗口 ---- */
 /* 独立层叠，搜索与打印对话框可覆盖全部词条。 */
@@ -1258,6 +1698,9 @@ html[data-theme="dark"] .th-dark{display:inline}
 .kw-pop-actions button{min-width:2.5rem;min-height:2.5rem}
 @media (pointer:coarse){.kw-pop-actions button{min-width:44px;min-height:44px}}
 @media print{#kw-windows{display:none!important}}
+
+/* ---- 队伍主题（config/team-themes.json，纯视觉层） ---- */
+:root{--faction:#b23a2e;--faction-rgb:178,58,46;--faction-soft:rgba(178,58,46,.14);--faction-line:rgba(178,58,46,.45);}
 
 </style>
 </head>
@@ -1274,7 +1717,7 @@ html[data-theme="dark"] .th-dark{display:inline}
     <button class="loader-retry" id="loader-retry" type="button" hidden>重新加载</button>
   </div>
 </div>
-<script>window.KT_BOOT = {"bytes":1622113,"gz":1042374,"imgs":28,"pct":[69,82,144,195,207,256,307,308,357,395,408,445,483,495,545,583,595,644,683,695,745,795,808,857,895,908,945,946],"kind":"team"};</script>
+<script>window.KT_BOOT = {"bytes":1648281,"gz":1046239,"imgs":28,"pct":[72,84,158,209,210,258,309,321,370,396,409,458,483,496,545,583,595,644,683,695,757,795,807,856,894,907,956,957],"kind":"team"};</script>
 <script>
 /* ==========================================================================
    kt-helper · 首屏加载进度（真实里程碑，不是假动画）
@@ -1602,39 +2045,39 @@ html[data-theme="dark"] .th-dark{display:inline}
 <p class="blk-p" id="b-overview-32" data-search>如果需要请自行使用；<span class="rn">绿色字体为校对者为方便玩家阅读理解额外补充的说明。如有质疑，无视即可。</span><span class="rr">红色字体为官方FAQ。</span></p>
 <p class="blk-p" id="b-overview-33" data-search>校对：狂人，Ray，景铄、Shepard</p>
 <p class="blk-p" id="b-overview-34" data-search>下方是<span class="ra rb">死亡天使·</span>杀戮小队的成员列表，以及部分特定特工装备的指定武器。</p></div></details></div></div></section>
-<section class="sec is-folded" id="sec-rules" data-sec="sec-rules" data-title="阵营规则"><div class="sec-head"><span class="sec-num">02</span><h2 id="hd-sec-rules" data-search data-kind="板块">阵营规则<span class="sec-en">FACTION RULES</span></h2><span class="sec-page">PDF p.2–3</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-rules-body"><span class="sec-toggle-label">展开</span></button></div><div class="sec-body" id="sec-rules-body"><div class="rule-groups"><section class="rule-group" id="rg-rules-0" data-rule-names="战团战术"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-0" data-search data-kind="阵营规则"><span class="rb">战团战术</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-0-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-0-body"><p class="blk-p" id="b-rules-1" data-search>在选择您的杀戮小队时，为所有己方<span class="ra rb">死亡天使·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>选择一个首要和一个次要<span class="rb">战团战术</span>用于本次战斗。多个相同的<span class="rb">战团战术</span>效果不会叠加。</p>
-<p class="blk-p" id="b-rules-2" data-search><span class="rb">设计师注解：</span>如果您正在进行连续对战，即一场战役或者比赛，那么您必须在每一场战斗中选择相同的首要和次要<span class="rb">战团战术</span>（您依旧可以通过“灵活战术”战略<span class="kw" data-term="计谋" data-kw="core-024">计谋</span>来更换次要战团战术）。</p></div></section><section class="rule-group" id="rg-rules-1" data-rule-names="1.猛攻"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-3" data-search data-kind="阵营规则">1.<span class="rb">猛攻</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-1-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-1-body"><p class="blk-p" id="b-rules-4" data-search>该特工的<span class="kw" data-term="近战" data-kw="core-008">近战</span>武器拥有“<span class="kw" data-term="撕裂" data-kw="core-066">撕裂</span>”武器规则。</p>
-<p class="blk-p" id="b-rules-5" data-search>（<span class="kw rb" data-term="撕裂" data-kw="core-066">撕裂</span><span class="rb">：</span>如果您保留了任何关键成功，那么您可以将一次普通成功改为关键成功进行保留。）</p></div></section><section class="rule-group" id="rg-rules-2" data-rule-names="2.决斗家"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-6" data-search data-kind="阵营规则"><span class="rb">2.决斗家</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-2-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-2-body"><p class="blk-p" id="b-rules-7" data-search>每当此特工<span class="kw" data-term="近战" data-kw="core-008">近战</span>或反击时，您的每个普通成功都可格挡一个尚未结算的关键成功（除非敌方特工的武器拥有“<span class="kw" data-term="残暴" data-kw="angels-of-death-glossary-1">残暴</span>”武器规则）。</p>
-<div class="blk-ref" id="b-rules-8" data-search data-kind="ref"><span class="kw rb" data-term="残暴" data-kw="angels-of-death-glossary-1">残暴</span><span class="rb">：</span>您的对手只能使用关键成功进行抵挡。</div></div></section><section class="rule-group" id="rg-rules-3" data-rule-names="3.坚决"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-9" data-search data-kind="阵营规则"><span class="rb">3.坚决</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-3-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-3-body"><p class="blk-p" id="b-rules-10" data-search>您可以忽略对该特工APL 属性的任意修正，<span class="ru">并且不会受敌方特工“</span><span class="kw ru" data-term="震荡" data-kw="angels-of-death-glossary-8">震荡</span><span class="ru">”武器规则的影响。</span></p></div></section><section class="rule-group" id="rg-rules-4" data-rule-names="4.隐匿"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-11" data-search data-kind="阵营规则"><span class="rb">4.隐匿</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-4-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-4-body"><p class="blk-p" id="b-rules-12" data-search>每当一名特工对该特工进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，如果您可以保留任何<span class="kw" data-term="掩护" data-kw="core-011">掩护</span>豁免，那么您可以保留额外一次掩护豁免，或者将一次掩护豁免作为关键成功进行保留。本规则的效果不能与<span class="kw" data-term="制高点" data-kw="core-036">制高点</span>地形提供的强化版掩护豁免叠加。</p>
-<aside class="blk-note" id="b-rules-13" data-search><span class="rn">（校注：此效果的前提是可以保留掩护豁免，包括有掩体的正常</span><span class="kw rn" data-term="射击" data-kw="core-007">射击</span><span class="rn">结算，不包括有掩体但被</span><span class="kw rn" data-term="集中" data-kw="angels-of-death-glossary-3">集中</span><span class="rn">武器攻击的情况。</span><span class="kw rn" data-term="追踪" data-kw="angels-of-death-glossary-11">追踪</span><span class="rn">不影响掩护豁免，不影响此规则）</span></aside></div></section><section class="rule-group" id="rg-rules-5" data-rule-names="5.机动"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-14" data-search data-kind="阵营规则"><span class="rb">5.机动</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-5-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-5-body"><ul class="blk-ul">
+<section class="sec is-folded sec--codex" id="sec-rules" data-sec="sec-rules" data-title="阵营规则" data-glyph="翼"><div class="sec-head"><span class="sec-crest" aria-hidden="true"><span class="sec-crest-glyph">翼</span></span><div class="sec-head-main"><p class="sec-kicker"><span class="sec-num">02</span><span class="sec-kicker-en">死亡天使◆ KILL TEAM<span class="sec-kicker-sep">·</span>FACTION RULES</span></p><h2 id="hd-sec-rules" data-search data-kind="板块">阵营规则<span class="sec-en">FACTION RULES</span></h2></div><div class="sec-head-side"><button class="codex-fold-all" type="button" data-codex-sec="sec-rules" aria-expanded="true">收起卡片</button><span class="sec-count">17 条</span><span class="sec-page">PDF p.2–3</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-rules-body"><span class="sec-toggle-label">展开</span></button></div></div><div class="sec-body" id="sec-rules-body" data-glyph="翼"><div class="rule-groups"><section class="rule-group" id="rg-rules-0" data-rule-names="战团战术" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-0" data-search data-kind="阵营规则"><span class="rb">战团战术</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-0-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-0-body"><p class="blk-p" id="b-rules-1" data-search>在选择您的杀戮小队时，为所有己方<span class="ra rb">死亡天使·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>选择一个首要和一个次要<span class="rb">战团战术</span>用于本次战斗。多个相同的<span class="rb">战团战术</span>效果不会叠加。</p>
+<p class="blk-p" id="b-rules-2" data-search><span class="rb">设计师注解：</span>如果您正在进行连续对战，即一场战役或者比赛，那么您必须在每一场战斗中选择相同的首要和次要<span class="rb">战团战术</span>（您依旧可以通过“灵活战术”战略<span class="kw" data-term="计谋" data-kw="core-024">计谋</span>来更换次要战团战术）。</p></div></section><section class="rule-group" id="rg-rules-1" data-rule-names="1.猛攻" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-3" data-search data-kind="阵营规则">1.<span class="rb">猛攻</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-1-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-1-body"><p class="blk-p" id="b-rules-4" data-search>该特工的<span class="kw" data-term="近战" data-kw="core-008">近战</span>武器拥有“<span class="kw" data-term="撕裂" data-kw="core-066">撕裂</span>”武器规则。</p>
+<p class="blk-p" id="b-rules-5" data-search>（<span class="kw rb" data-term="撕裂" data-kw="core-066">撕裂</span><span class="rb">：</span>如果您保留了任何关键成功，那么您可以将一次普通成功改为关键成功进行保留。）</p></div></section><section class="rule-group" id="rg-rules-2" data-rule-names="2.决斗家" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-6" data-search data-kind="阵营规则"><span class="rb">2.决斗家</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-2-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-2-body"><p class="blk-p" id="b-rules-7" data-search>每当此特工<span class="kw" data-term="近战" data-kw="core-008">近战</span>或反击时，您的每个普通成功都可格挡一个尚未结算的关键成功（除非敌方特工的武器拥有“<span class="kw" data-term="残暴" data-kw="angels-of-death-glossary-1">残暴</span>”武器规则）。</p>
+<div class="blk-ref" id="b-rules-8" data-search data-kind="ref"><span class="kw rb" data-term="残暴" data-kw="angels-of-death-glossary-1">残暴</span><span class="rb">：</span>您的对手只能使用关键成功进行抵挡。</div></div></section><section class="rule-group" id="rg-rules-3" data-rule-names="3.坚决" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-9" data-search data-kind="阵营规则"><span class="rb">3.坚决</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-3-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-3-body"><p class="blk-p" id="b-rules-10" data-search>您可以忽略对该特工APL 属性的任意修正，<span class="ru">并且不会受敌方特工“</span><span class="kw ru" data-term="震荡" data-kw="angels-of-death-glossary-8">震荡</span><span class="ru">”武器规则的影响。</span></p></div></section><section class="rule-group" id="rg-rules-4" data-rule-names="4.隐匿" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-11" data-search data-kind="阵营规则"><span class="rb">4.隐匿</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-4-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-4-body"><p class="blk-p" id="b-rules-12" data-search>每当一名特工对该特工进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，如果您可以保留任何<span class="kw" data-term="掩护" data-kw="core-011">掩护</span>豁免，那么您可以保留额外一次掩护豁免，或者将一次掩护豁免作为关键成功进行保留。本规则的效果不能与<span class="kw" data-term="制高点" data-kw="core-036">制高点</span>地形提供的强化版掩护豁免叠加。</p>
+<aside class="blk-note" id="b-rules-13" data-search><span class="rn">（校注：此效果的前提是可以保留掩护豁免，包括有掩体的正常</span><span class="kw rn" data-term="射击" data-kw="core-007">射击</span><span class="rn">结算，不包括有掩体但被</span><span class="kw rn" data-term="集中" data-kw="angels-of-death-glossary-3">集中</span><span class="rn">武器攻击的情况。</span><span class="kw rn" data-term="追踪" data-kw="angels-of-death-glossary-11">追踪</span><span class="rn">不影响掩护豁免，不影响此规则）</span></aside></div></section><section class="rule-group" id="rg-rules-5" data-rule-names="5.机动" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-14" data-search data-kind="阵营规则"><span class="rb">5.机动</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-5-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-5-body"><ul class="blk-ul">
 <li class="blk-li lv1" id="b-rules-15" data-search>该特工在执行<span class="kw rb" data-term="后撤" data-kw="core-003">后撤</span>行动时可以少消耗1AP。</li>
 <li class="blk-li lv1" id="b-rules-16" data-search>该特工可以位于敌方特工的<span class="kw" data-term="控制范围" data-kw="core-010">控制范围</span>内时执行<span class="kw rb" data-term="冲锋" data-kw="core-004">冲锋</span>行动，并且可以在如此做时离开该特工的控制<span class="kw" data-term="范围" data-kw="angels-of-death-glossary-7">范围</span>（但随后需</li>
 </ul>
-<p class="blk-p" id="b-rules-17" data-search>要满足那次移动的正常要求）。</p></div></section><section class="rule-group" id="rg-rules-6" data-rule-names="6.强健"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-18" data-search data-kind="阵营规则"><span class="rb">6.强健</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-6-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-6-body"><p class="blk-p" id="b-rules-19" data-search>每当一名特工对该特工进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，结果为5+的防御骰为关键成功。</p></div></section><section class="rule-group" id="rg-rules-7" data-rule-names="7.神射手"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-20" data-search data-kind="阵营规则"><span class="rb">7.神射手</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-7-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-7-body"><p class="blk-p" id="b-rules-21" data-search>每当该特工在一个未曾执行过<span class="kw rb" data-term="冲锋" data-kw="core-004">冲锋</span>、<span class="kw rb" data-term="后撤" data-kw="core-003">后撤</span>或<span class="kw rb" data-term="转移" data-kw="core-001">转移</span>行动的激活中进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，其爆矢武器拥有<span class="ru">“</span><span class="kw ru" data-term="精准" data-kw="core-053">精准</span><span class="ru">1”和</span>“<span class="kw" data-term="严重" data-kw="angels-of-death-glossary-2">严重</span>”武器规则。</p>
-<div class="blk-ref" id="b-rules-22" data-search data-kind="ref"><span class="rb">Y </span><span class="kw rb" data-term="严重" data-kw="angels-of-death-glossary-2">严重</span><span class="rb">：</span>如果您没有保留任何关键成功，您可以将您的一次普通成功改为一次关键成功。<span class="kw rr" data-term="毁灭" data-kw="angels-of-death-glossary-13">毁灭</span><span class="rr">和关键</span><span class="kw rr" data-term="穿刺" data-kw="angels-of-death-glossary-5">穿刺</span><span class="rr">武器规则依然可以使用，但是</span><span class="kw rr" data-term="重击" data-kw="core-063">重击</span><span class="rr">和</span><span class="kw rr" data-term="撕裂" data-kw="core-066">撕裂</span><span class="rr">规则不能使用。</span></div></div></section><section class="rule-group" id="rg-rules-8" data-rule-names="8.攻城战专家"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-23" data-search data-kind="阵营规则"><span class="rb">8.攻城战专家</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-8-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-8-body"><p class="blk-p" id="b-rules-24" data-search>该特工的远程武器拥有“<span class="kw" data-term="集中" data-kw="angels-of-death-glossary-3">集中</span>”武器规则。<span class="ru">每当此特工</span><span class="kw ru" data-term="近战" data-kw="core-008">近战</span><span class="ru">或反击时，敌方特工不能协助。</span></p>
-<div class="blk-ref" id="b-rules-25" data-search data-kind="ref"><span class="kw rb" data-term="集中" data-kw="angels-of-death-glossary-3">集中</span><span class="rb">：</span>防御者不能保留掩护豁免。</div></div></section><section class="rule-group" id="rg-rules-9" data-rule-names="阿斯塔特"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-26" data-search data-kind="阵营规则"><span class="rb">阿斯塔特</span></h3><span class="rg-page">p.3</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-9-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-9-body"><p class="blk-p" id="b-rules-27" data-search>在每一名己方<span class="ra rb">死亡天使·</span>特工的激活期间，特工可以执行两次<span class="kw rb" data-term="近战" data-kw="core-008">近战</span>行动或者两次<span class="kw rb" data-term="射击" data-kw="core-007">射击</span>行动。如果是<span class="rb">两次</span><span class="kw" data-term="射击" data-kw="core-007">射击</span>行动，那么其中至少有一次必须选择使用一件爆矢武器，并且如果两次行动都使用爆矢狙击步枪或<span class="kw" data-term="重型" data-kw="angels-of-death-glossary-10">重型</span>爆矢枪，那么第二次行动必须消耗额外1AP。每一名己方<span class="ra rb">死亡天使·</span>特工无论其拥有什么<span class="kw" data-term="命令" data-kw="core-023">命令</span>，都可以进行反应。</p></div></section><section class="rule-group is-headless" id="rg-rules-10" data-rule-names="FAQ 与勘误汇总"><div class="rule-group-head"><h2 class="rg-title" id="b-rules-28" data-search data-kind="阵营规则">FAQ 与勘误汇总</h2><span class="rg-page">p.15</span></div></section><section class="rule-group" id="rg-rules-11" data-rule-names="26.8 勘误"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-29" data-search data-kind="阵营规则">26.8 勘误</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-11-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-11-body"><p class="blk-p" id="b-rules-30" data-search>强健—— 撤回上一次改动：删除「每当此特工反击时，在该次流程中，当第一枚攻击骰子对此特工造成3 或以上的普通<span class="kw" data-term="伤害" data-kw="core-012">伤害</span>时，该骰子造成的伤害减少1 点。」现规则不含该句。（11.1 勘误曾将句中“一枚攻击骰”订正为“第一枚攻击骰”，该句已随本次撤回一并删除。）</p>
-<aside class="blk-note" id="b-rules-31" data-search>校注：和曼德拉的灵魂打击规则的交互较为复杂，请见曼德拉原译修订版规则的注释。</aside></div></section><section class="rule-group" id="rg-rules-12" data-rule-names="1.6 更新（26 年1 月）"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-32" data-search data-kind="阵营规则">1.6 更新（26 年1 月）</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-12-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-12-body"><p class="blk-p" id="b-rules-33" data-search>特工· 成员列表—— 删除「您不能同时选择重装仲裁者炮手与歼灭者狙击手。」现在这两名特工可以同时编入同一支杀戮小队。重装仲裁者炮手—— 武器表增加「爆矢手枪」。</p></div></section><section class="rule-group" id="rg-rules-13" data-rule-names="WCW 更新（25 年10 月）"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-34" data-search data-kind="阵营规则">WCW 更新（25 年10 月）</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-13-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-13-body"><p class="blk-p" id="b-rules-35" data-search>坚决—— 改为「您可以忽略对该特工APL 属性的任意修正，并且不会受敌方特工“<span class="kw" data-term="震荡" data-kw="angels-of-death-glossary-8">震荡</span>”武器规则的影响。」（旧值无考）</p>
-<aside class="blk-note" id="b-rules-36" data-search>校注：可以/can，指的是由玩家自主选择，因此可以选择不忽略一些有利的修正。神射手—— 相关部分改为「……其爆矢武器拥有“<span class="kw" data-term="精准" data-kw="core-053">精准</span>1”和“<span class="kw" data-term="严重" data-kw="angels-of-death-glossary-2">严重</span>”武器规则。」（旧值无考）英勇领袖—— 增加一个选项：「当此特工在杀戮区内，且不位于敌方特工控制<span class="kw" data-term="范围" data-kw="angels-of-death-glossary-7">范围</span>内时，以0CP 使用“调整条令”交战计谋。」</aside></div></section><section class="rule-group" id="rg-rules-14" data-rule-names="1.5 更新（25 年7 月）"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-37" data-search data-kind="阵营规则">1.5 更新（25 年7 月）</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-14-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-14-body"><p class="blk-p" id="b-rules-38" data-search>决斗家—— 删除「您的一次关键成功可以格挡两次尚未结算的普通成功（而不是一次关键成功）」。现规则为「每当此特工<span class="kw" data-term="近战" data-kw="core-008">近战</span>或反击时，您的每个普通成功都可格挡一个尚未结算的关键成功（除非敌方特工的武器拥有“<span class="kw" data-term="残暴" data-kw="angels-of-death-glossary-1">残暴</span>”武器规则）。」仲裁者军士· 条令战争—— 由「每当您将要使用“战斗条令”战略计谋，然后要选择<span class="kw" data-term="毁灭" data-kw="angels-of-death-glossary-13">毁灭</span>或战术条令时，如果此特工在杀戮区内，那么该计谋消耗0CP」改为「每场战斗中，下列选项您可分别各使用一次：• 使用战斗条令计谋并选择<span class="kw" data-term="毁灭" data-kw="angels-of-death-glossary-13">毁灭</span>条令时，若此特工在杀戮区内，则消耗0CP；• 使用战斗条令计谋并选择战术条令时，若此特工在杀戮区内，则消耗0CP。」校注：选择特工步骤结束，代表双方玩家结束特工、<span class="kw" data-term="装备" data-kw="core-016">装备</span>的选择，获得2CP，选择战术行动后，这发生在部署之前。突击仲裁者军士· 条令战争—— 由「每当您将要使用“战斗条令”战略计谋，然后要选择突击或战术条令时，如果此特工在杀戮区内，那么该计谋消耗0CP」改为「每场战斗中，下列选项您可分别各使用一次：• 使用战斗条令计谋并选择突击条令时，若此特工在杀戮区内，则消耗0CP；• 使用战斗条令计谋并选择战术条令时，若此特工在杀戮区内，则消耗0CP。」</p>
-<aside class="blk-note" id="b-rules-39" data-search>校注：选择特工步骤结束，代表双方玩家结束特工、装备的选择，获得2CP，选择战术行动后，这发生在部署之前。重装仲裁者炮手—— 移动属性由4" 改为5"。</aside></div></section><section class="rule-group" id="rg-rules-15" data-rule-names="1.4 更新（25 年6 月）"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-40" data-search data-kind="阵营规则">1.4 更新（25 年6 月）</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-15-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-15-body"><p class="blk-p" id="b-rules-41" data-search>偏移肩盾—— 澄清使用时机：「……在对手掷攻击骰后、在重投前，您可以使用本规则。」</p></div></section><section class="rule-group" id="rg-rules-16" data-rule-names="早期勘误"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-42" data-search data-kind="阵营规则">早期勘误</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-16-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-16-body"><p class="blk-p" id="b-rules-43" data-search>攻城战专家—— 增加一句「每当此特工<span class="kw" data-term="近战" data-kw="core-008">近战</span>或反击时，敌方特工不能协助。」</p></div></section></div></div></section>
-<section class="sec is-folded" id="sec-equipment" data-sec="sec-equipment" data-title="阵营装备"><div class="sec-head"><span class="sec-num">03</span><h2 id="hd-sec-equipment" data-search data-kind="板块">阵营装备<span class="sec-en">FACTION EQUIPMENT</span></h2><span class="sec-page">PDF p.4</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-equipment-body"><span class="sec-toggle-label">展开</span></button></div><div class="sec-body" id="sec-equipment-body"><div class="panel blocks intro-blocks"><p class="blk-p" id="b-equipment-0" data-search>以下是<span class="ra rb">死亡天使·</span>杀戮小队专用的<span class="kw" data-term="装备" data-kw="core-016">装备</span>选项，您还可以为队伍装备在网站上描述的通用装备。在每场战斗中，每个装备选项不能被选择超过一次。</p></div><div class="item-list"><article class="item card" data-type="equipment" id="item-equipment-1">
-<header class="item-head"><span class="item-idx">01</span><h3 id="item-equipment-1-name" data-search data-kind="阵营装备">纯洁印章</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<p class="blk-p" id="b-rules-17" data-search>要满足那次移动的正常要求）。</p></div></section><section class="rule-group" id="rg-rules-6" data-rule-names="6.强健" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-18" data-search data-kind="阵营规则"><span class="rb">6.强健</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-6-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-6-body"><p class="blk-p" id="b-rules-19" data-search>每当一名特工对该特工进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，结果为5+的防御骰为关键成功。</p></div></section><section class="rule-group" id="rg-rules-7" data-rule-names="7.神射手" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-20" data-search data-kind="阵营规则"><span class="rb">7.神射手</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-7-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-7-body"><p class="blk-p" id="b-rules-21" data-search>每当该特工在一个未曾执行过<span class="kw rb" data-term="冲锋" data-kw="core-004">冲锋</span>、<span class="kw rb" data-term="后撤" data-kw="core-003">后撤</span>或<span class="kw rb" data-term="转移" data-kw="core-001">转移</span>行动的激活中进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，其爆矢武器拥有<span class="ru">“</span><span class="kw ru" data-term="精准" data-kw="core-053">精准</span><span class="ru">1”和</span>“<span class="kw" data-term="严重" data-kw="angels-of-death-glossary-2">严重</span>”武器规则。</p>
+<div class="blk-ref" id="b-rules-22" data-search data-kind="ref"><span class="rb">Y </span><span class="kw rb" data-term="严重" data-kw="angels-of-death-glossary-2">严重</span><span class="rb">：</span>如果您没有保留任何关键成功，您可以将您的一次普通成功改为一次关键成功。<span class="kw rr" data-term="毁灭" data-kw="angels-of-death-glossary-13">毁灭</span><span class="rr">和关键</span><span class="kw rr" data-term="穿刺" data-kw="angels-of-death-glossary-5">穿刺</span><span class="rr">武器规则依然可以使用，但是</span><span class="kw rr" data-term="重击" data-kw="core-063">重击</span><span class="rr">和</span><span class="kw rr" data-term="撕裂" data-kw="core-066">撕裂</span><span class="rr">规则不能使用。</span></div></div></section><section class="rule-group" id="rg-rules-8" data-rule-names="8.攻城战专家" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-23" data-search data-kind="阵营规则"><span class="rb">8.攻城战专家</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-8-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-8-body"><p class="blk-p" id="b-rules-24" data-search>该特工的远程武器拥有“<span class="kw" data-term="集中" data-kw="angels-of-death-glossary-3">集中</span>”武器规则。<span class="ru">每当此特工</span><span class="kw ru" data-term="近战" data-kw="core-008">近战</span><span class="ru">或反击时，敌方特工不能协助。</span></p>
+<div class="blk-ref" id="b-rules-25" data-search data-kind="ref"><span class="kw rb" data-term="集中" data-kw="angels-of-death-glossary-3">集中</span><span class="rb">：</span>防御者不能保留掩护豁免。</div></div></section><section class="rule-group" id="rg-rules-9" data-rule-names="阿斯塔特" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-26" data-search data-kind="阵营规则"><span class="rb">阿斯塔特</span></h3><span class="rg-page">p.3</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-9-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-9-body"><p class="blk-p" id="b-rules-27" data-search>在每一名己方<span class="ra rb">死亡天使·</span>特工的激活期间，特工可以执行两次<span class="kw rb" data-term="近战" data-kw="core-008">近战</span>行动或者两次<span class="kw rb" data-term="射击" data-kw="core-007">射击</span>行动。如果是<span class="rb">两次</span><span class="kw" data-term="射击" data-kw="core-007">射击</span>行动，那么其中至少有一次必须选择使用一件爆矢武器，并且如果两次行动都使用爆矢狙击步枪或<span class="kw" data-term="重型" data-kw="angels-of-death-glossary-10">重型</span>爆矢枪，那么第二次行动必须消耗额外1AP。每一名己方<span class="ra rb">死亡天使·</span>特工无论其拥有什么<span class="kw" data-term="命令" data-kw="core-023">命令</span>，都可以进行反应。</p></div></section><section class="rule-group is-headless" id="rg-rules-10" data-rule-names="FAQ 与勘误汇总" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h2 class="rg-title" id="b-rules-28" data-search data-kind="阵营规则">FAQ 与勘误汇总</h2><span class="rg-page">p.15</span></div></section><section class="rule-group" id="rg-rules-11" data-rule-names="26.8 勘误" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-29" data-search data-kind="阵营规则">26.8 勘误</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-11-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-11-body"><p class="blk-p" id="b-rules-30" data-search>强健—— 撤回上一次改动：删除「每当此特工反击时，在该次流程中，当第一枚攻击骰子对此特工造成3 或以上的普通<span class="kw" data-term="伤害" data-kw="core-012">伤害</span>时，该骰子造成的伤害减少1 点。」现规则不含该句。（11.1 勘误曾将句中“一枚攻击骰”订正为“第一枚攻击骰”，该句已随本次撤回一并删除。）</p>
+<aside class="blk-note" id="b-rules-31" data-search>校注：和曼德拉的灵魂打击规则的交互较为复杂，请见曼德拉原译修订版规则的注释。</aside></div></section><section class="rule-group" id="rg-rules-12" data-rule-names="1.6 更新（26 年1 月）" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-32" data-search data-kind="阵营规则">1.6 更新（26 年1 月）</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-12-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-12-body"><p class="blk-p" id="b-rules-33" data-search>特工· 成员列表—— 删除「您不能同时选择重装仲裁者炮手与歼灭者狙击手。」现在这两名特工可以同时编入同一支杀戮小队。重装仲裁者炮手—— 武器表增加「爆矢手枪」。</p></div></section><section class="rule-group" id="rg-rules-13" data-rule-names="WCW 更新（25 年10 月）" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-34" data-search data-kind="阵营规则">WCW 更新（25 年10 月）</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-13-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-13-body"><p class="blk-p" id="b-rules-35" data-search>坚决—— 改为「您可以忽略对该特工APL 属性的任意修正，并且不会受敌方特工“<span class="kw" data-term="震荡" data-kw="angels-of-death-glossary-8">震荡</span>”武器规则的影响。」（旧值无考）</p>
+<aside class="blk-note" id="b-rules-36" data-search>校注：可以/can，指的是由玩家自主选择，因此可以选择不忽略一些有利的修正。神射手—— 相关部分改为「……其爆矢武器拥有“<span class="kw" data-term="精准" data-kw="core-053">精准</span>1”和“<span class="kw" data-term="严重" data-kw="angels-of-death-glossary-2">严重</span>”武器规则。」（旧值无考）英勇领袖—— 增加一个选项：「当此特工在杀戮区内，且不位于敌方特工控制<span class="kw" data-term="范围" data-kw="angels-of-death-glossary-7">范围</span>内时，以0CP 使用“调整条令”交战计谋。」</aside></div></section><section class="rule-group" id="rg-rules-14" data-rule-names="1.5 更新（25 年7 月）" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-37" data-search data-kind="阵营规则">1.5 更新（25 年7 月）</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-14-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-14-body"><p class="blk-p" id="b-rules-38" data-search>决斗家—— 删除「您的一次关键成功可以格挡两次尚未结算的普通成功（而不是一次关键成功）」。现规则为「每当此特工<span class="kw" data-term="近战" data-kw="core-008">近战</span>或反击时，您的每个普通成功都可格挡一个尚未结算的关键成功（除非敌方特工的武器拥有“<span class="kw" data-term="残暴" data-kw="angels-of-death-glossary-1">残暴</span>”武器规则）。」仲裁者军士· 条令战争—— 由「每当您将要使用“战斗条令”战略计谋，然后要选择<span class="kw" data-term="毁灭" data-kw="angels-of-death-glossary-13">毁灭</span>或战术条令时，如果此特工在杀戮区内，那么该计谋消耗0CP」改为「每场战斗中，下列选项您可分别各使用一次：• 使用战斗条令计谋并选择<span class="kw" data-term="毁灭" data-kw="angels-of-death-glossary-13">毁灭</span>条令时，若此特工在杀戮区内，则消耗0CP；• 使用战斗条令计谋并选择战术条令时，若此特工在杀戮区内，则消耗0CP。」校注：选择特工步骤结束，代表双方玩家结束特工、<span class="kw" data-term="装备" data-kw="core-016">装备</span>的选择，获得2CP，选择战术行动后，这发生在部署之前。突击仲裁者军士· 条令战争—— 由「每当您将要使用“战斗条令”战略计谋，然后要选择突击或战术条令时，如果此特工在杀戮区内，那么该计谋消耗0CP」改为「每场战斗中，下列选项您可分别各使用一次：• 使用战斗条令计谋并选择突击条令时，若此特工在杀戮区内，则消耗0CP；• 使用战斗条令计谋并选择战术条令时，若此特工在杀戮区内，则消耗0CP。」</p>
+<aside class="blk-note" id="b-rules-39" data-search>校注：选择特工步骤结束，代表双方玩家结束特工、装备的选择，获得2CP，选择战术行动后，这发生在部署之前。重装仲裁者炮手—— 移动属性由4" 改为5"。</aside></div></section><section class="rule-group" id="rg-rules-15" data-rule-names="1.4 更新（25 年6 月）" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-40" data-search data-kind="阵营规则">1.4 更新（25 年6 月）</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-15-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-15-body"><p class="blk-p" id="b-rules-41" data-search>偏移肩盾—— 澄清使用时机：「……在对手掷攻击骰后、在重投前，您可以使用本规则。」</p></div></section><section class="rule-group" id="rg-rules-16" data-rule-names="早期勘误" data-glyph="翼"><div class="rule-group-head"><span class="rg-kind">死亡天使◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-42" data-search data-kind="阵营规则">早期勘误</h3><span class="rg-page">p.15</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-16-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-16-body"><p class="blk-p" id="b-rules-43" data-search>攻城战专家—— 增加一句「每当此特工<span class="kw" data-term="近战" data-kw="core-008">近战</span>或反击时，敌方特工不能协助。」</p></div></section></div></div></section>
+<section class="sec is-folded sec--codex" id="sec-equipment" data-sec="sec-equipment" data-title="阵营装备" data-glyph="翼"><div class="sec-head"><span class="sec-crest" aria-hidden="true"><span class="sec-crest-glyph">翼</span></span><div class="sec-head-main"><p class="sec-kicker"><span class="sec-num">03</span><span class="sec-kicker-en">死亡天使◆ KILL TEAM<span class="sec-kicker-sep">·</span>FACTION EQUIPMENT</span></p><h2 id="hd-sec-equipment" data-search data-kind="板块">阵营装备<span class="sec-en">FACTION EQUIPMENT</span></h2></div><div class="sec-head-side"><button class="codex-fold-all" type="button" data-codex-sec="sec-equipment" aria-expanded="true">收起卡片</button><span class="sec-count">4 条</span><span class="sec-page">PDF p.4</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-equipment-body"><span class="sec-toggle-label">展开</span></button></div></div><div class="sec-body" id="sec-equipment-body" data-glyph="翼"><div class="panel blocks intro-blocks"><p class="blk-p" id="b-equipment-0" data-search>以下是<span class="ra rb">死亡天使·</span>杀戮小队专用的<span class="kw" data-term="装备" data-kw="core-016">装备</span>选项，您还可以为队伍装备在网站上描述的通用装备。在每场战斗中，每个装备选项不能被选择超过一次。</p></div><div class="item-list"><article class="item card" data-type="equipment" data-glyph="翼" id="item-equipment-1">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 阵营装备</span><span class="item-idx">01</span><h3 id="item-equipment-1-name" data-search data-kind="阵营装备">纯洁印章</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-equipment-1-body"><p class="blk-p" id="b-equipment-1" data-search>每个转折点限一次，在一名己方<span class="ra rb">死亡天使·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>、<span class="kw" data-term="近战" data-kw="core-008">近战</span>或反击时，如果您掷出了两次或更多失败，那么您可以将其中一个舍弃，从而将另一个失败改为普通成功进行保留。</p>
 <aside class="blk-note" id="b-equipment-2" data-search><span class="rn">校注：GWC 将两次或更多错译为两次，请注意</span></aside></div>
 </article>
-<article class="item card" data-type="equipment" id="item-equipment-2">
-<header class="item-head"><span class="item-idx">02</span><h3 id="item-equipment-2-name" data-search data-kind="阵营装备">战团圣物</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="equipment" data-glyph="翼" id="item-equipment-2">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 阵营装备</span><span class="item-idx">02</span><h3 id="item-equipment-2-name" data-search data-kind="阵营装备">战团圣物</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-equipment-2-body"><p class="blk-p" id="b-equipment-3" data-search>在您使用“复仇之怒”交战<span class="kw" data-term="计谋" data-kw="core-024">计谋</span>时，如果被指定的己方特工拥有交战<span class="kw" data-term="命令" data-kw="core-023">命令</span>，那么您可以消耗0CP 来使用该交战计谋。</p></div>
 </article>
-<article class="item card" data-type="equipment" id="item-equipment-3">
-<header class="item-head"><span class="item-idx">03</span><h3 id="item-equipment-3-name" data-search data-kind="阵营装备">偏移肩盾</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="equipment" data-glyph="翼" id="item-equipment-3">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 阵营装备</span><span class="item-idx">03</span><h3 id="item-equipment-3-name" data-search data-kind="阵营装备">偏移肩盾</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-equipment-3-body"><p class="blk-p" id="b-equipment-4" data-search>每个转折点限一次，在一名己方<span class="ra rb">死亡天使·</span>特工进行<span class="kw" data-term="近战" data-kw="core-008">近战</span>或反击时，在对手掷攻击骰后，<span class="rr">在重投前，</span>您可以使用本规则。若使用，在那次流程中，您的对手不能将任何低于6 的攻击骰结果作为关键成功进行保留（例如“<span class="kw" data-term="致命" data-kw="core-060">致命</span>”、“<span class="kw" data-term="撕裂" data-kw="core-066">撕裂</span>”和“<span class="kw" data-term="严重" data-kw="angels-of-death-glossary-2">严重</span>”武器规则产生的结果）。</p></div>
 </article>
-<article class="item card" data-type="equipment" id="item-equipment-4">
-<header class="item-head"><span class="item-idx">04</span><h3 id="item-equipment-4-name" data-search data-kind="阵营装备">占卜仪</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="equipment" data-glyph="翼" id="item-equipment-4">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 阵营装备</span><span class="item-idx">04</span><h3 id="item-equipment-4-name" data-search data-kind="阵营装备">占卜仪</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-equipment-4-body"><p class="blk-p" id="b-equipment-5" data-search>每个转折点限一次，在一名己方<span class="ra rb">死亡天使·</span>特工执行<span class="kw rb" data-term="射击" data-kw="core-007">射击</span>行动，在选择<span class="kw" data-term="有效目标" data-kw="core-028">有效目标</span>时，您可以使用本规则。若使用，直到那次激活（或反应）结束时，位于那名己方特工8"内的敌方特工不能被<span class="kw" data-term="遮挡" data-kw="core-021">遮挡</span>。</p></div>
 </article></div></div></section>
-<section class="sec is-folded" id="sec-strategic" data-sec="sec-strategic" data-title="战略计谋"><div class="sec-head"><span class="sec-num">04</span><h2 id="hd-sec-strategic" data-search data-kind="板块">战略计谋<span class="sec-en">STRATEGIC PLOYS</span></h2><span class="sec-page">PDF p.5</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-strategic-body"><span class="sec-toggle-label">展开</span></button></div><div class="sec-body" id="sec-strategic-body"><div class="item-list"><article class="item card" data-type="strategic" id="item-strategic-1">
-<header class="item-head"><span class="item-idx">01</span><h3 id="item-strategic-1-name" data-search data-kind="战略计谋">战斗条令</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<section class="sec is-folded sec--codex" id="sec-strategic" data-sec="sec-strategic" data-title="战略计谋" data-glyph="翼"><div class="sec-head"><span class="sec-crest" aria-hidden="true"><span class="sec-crest-glyph">翼</span></span><div class="sec-head-main"><p class="sec-kicker"><span class="sec-num">04</span><span class="sec-kicker-en">死亡天使◆ KILL TEAM<span class="sec-kicker-sep">·</span>STRATEGIC PLOYS</span></p><h2 id="hd-sec-strategic" data-search data-kind="板块">战略计谋<span class="sec-en">STRATEGIC PLOYS</span></h2></div><div class="sec-head-side"><button class="codex-fold-all" type="button" data-codex-sec="sec-strategic" aria-expanded="true">收起卡片</button><span class="sec-count">4 条</span><span class="sec-page">PDF p.5</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-strategic-body"><span class="sec-toggle-label">展开</span></button></div></div><div class="sec-body" id="sec-strategic-body" data-glyph="翼"><div class="item-list"><article class="item card" data-type="strategic" data-glyph="翼" id="item-strategic-1">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 战略计谋</span><span class="item-idx">01</span><h3 id="item-strategic-1-name" data-search data-kind="战略计谋">战斗条令</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-strategic-1-body"><p class="blk-p" id="b-strategic-0" data-search>从下方选择一个<span class="rb">战斗条令</span>。每当一名己方<span class="ra rb">死亡天使·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>执行某行动时，他的武器拥有“<span class="kw" data-term="平衡" data-kw="angels-of-death-glossary-4">平衡</span>”武器规则。X 为你选择的<span class="rb">战斗条令</span>。</p>
 <ul class="blk-ul">
 <li class="blk-li lv1" id="b-strategic-1" data-search><span class="kw rb" data-term="毁灭" data-kw="angels-of-death-glossary-13">毁灭</span><span class="rb">条令：对</span>一名位于其6"外的敌方特工进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>。</li>
@@ -1642,29 +2085,29 @@ html[data-theme="dark"] .th-dark{display:inline}
 <li class="blk-li lv1" id="b-strategic-3" data-search><span class="rb">突击条令：</span><span class="kw rb" data-term="近战" data-kw="core-008">近</span><span class="kw" data-term="近战" data-kw="core-008">战</span>或反击。</li>
 </ul><section class="rules-note" aria-label="规则说明"><h4 class="rules-note-title">规则说明</h4><div class="rules-note-body blocks"><div class="blk-ref" id="b-strategic-4" data-search data-kind="ref"><span class="kw rb" data-term="平衡" data-kw="angels-of-death-glossary-4">平衡</span><span class="rb">：</span>您可以重掷你的攻击骰中的一枚。</div></div></section></div>
 </article>
-<article class="item card" data-type="strategic" id="item-strategic-2">
-<header class="item-head"><span class="item-idx">02</span><h3 id="item-strategic-2-name" data-search data-kind="战略计谋">他们无所畏惧</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="strategic" data-glyph="翼" id="item-strategic-2">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 战略计谋</span><span class="item-idx">02</span><h3 id="item-strategic-2-name" data-search data-kind="战略计谋">他们无所畏惧</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-strategic-2-body"><p class="blk-p" id="b-strategic-5" data-search>您可以忽略任何己方死亡天使·特工因受创而导致的属性变化（包括其武器的属性）。</p></div>
 </article>
-<article class="item card" data-type="strategic" id="item-strategic-3">
-<header class="item-head"><span class="item-idx">03</span><h3 id="item-strategic-3-name" data-search data-kind="战略计谋">灵活战术</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="strategic" data-glyph="翼" id="item-strategic-3">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 战略计谋</span><span class="item-idx">03</span><h3 id="item-strategic-3-name" data-search data-kind="战略计谋">灵活战术</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-strategic-3-body"><p class="blk-p" id="b-strategic-6" data-search>更改您的次要<span class="rb">战团战术</span>。请注意，这个<span class="kw" data-term="计谋" data-kw="core-024">计谋</span>的效果只会持续至该转折点结束，此时会重新使用您原本的次要<span class="rb">战团战术</span>。</p></div>
 </article>
-<article class="item card" data-type="strategic" id="item-strategic-4">
-<header class="item-head"><span class="item-idx">04</span><h3 id="item-strategic-4-name" data-search data-kind="战略计谋">不屈不挠</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="strategic" data-glyph="翼" id="item-strategic-4">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 战略计谋</span><span class="item-idx">04</span><h3 id="item-strategic-4-name" data-search data-kind="战略计谋">不屈不挠</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-strategic-4-body"><p class="blk-p" id="b-strategic-7" data-search>每当一名特工对一名己方<span class="ra rb">死亡天使·</span>特工进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，如果您掷出了两次或更多失败，那么您可以将其中一次舍弃，并将另一次失败改为一次普通成功进行保留。</p>
 <aside class="blk-note" id="b-strategic-8" data-search><span class="rn">校注：GWC 翻译错误地将特工翻译为敌方特工。注意本效果对友军造成的</span><span class="kw rn" data-term="爆炸" data-kw="core-055">爆炸</span><span class="rn">也有效。</span></aside></div>
 </article></div></div></section>
-<section class="sec is-folded" id="sec-firefight" data-sec="sec-firefight" data-title="交战计谋"><div class="sec-head"><span class="sec-num">05</span><h2 id="hd-sec-firefight" data-search data-kind="板块">交战计谋<span class="sec-en">FIREFIGHT PLOYS</span></h2><span class="sec-page">PDF p.6</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-firefight-body"><span class="sec-toggle-label">展开</span></button></div><div class="sec-body" id="sec-firefight-body"><div class="item-list"><article class="item card" data-type="firefight" id="item-firefight-1">
-<header class="item-head"><span class="item-idx">01</span><h3 id="item-firefight-1-name" data-search data-kind="交战计谋">调整条令</h3><span class="item-page">p.6</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<section class="sec is-folded sec--codex" id="sec-firefight" data-sec="sec-firefight" data-title="交战计谋" data-glyph="翼"><div class="sec-head"><span class="sec-crest" aria-hidden="true"><span class="sec-crest-glyph">翼</span></span><div class="sec-head-main"><p class="sec-kicker"><span class="sec-num">05</span><span class="sec-kicker-en">死亡天使◆ KILL TEAM<span class="sec-kicker-sep">·</span>FIREFIGHT PLOYS</span></p><h2 id="hd-sec-firefight" data-search data-kind="板块">交战计谋<span class="sec-en">FIREFIGHT PLOYS</span></h2></div><div class="sec-head-side"><button class="codex-fold-all" type="button" data-codex-sec="sec-firefight" aria-expanded="true">收起卡片</button><span class="sec-count">4 条</span><span class="sec-page">PDF p.6</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-firefight-body"><span class="sec-toggle-label">展开</span></button></div></div><div class="sec-body" id="sec-firefight-body" data-glyph="翼"><div class="item-list"><article class="item card" data-type="firefight" data-glyph="翼" id="item-firefight-1">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 交战计谋</span><span class="item-idx">01</span><h3 id="item-firefight-1-name" data-search data-kind="交战计谋">调整条令</h3><span class="item-page">p.6</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-firefight-1-body"><p class="blk-p" id="b-firefight-0" data-search>当一名己方<span class="ra rb">死亡天使·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>在激活期间，在他执行一次行动之前或之后使用本交战<span class="kw" data-term="计谋" data-kw="core-024">计谋</span>。如果您在当前转折点期间曾经使用过“战斗条令”战略计谋，则改变您之前选择的<span class="rb">战斗条令</span>。</p></div>
 </article>
-<article class="item card" data-type="firefight" id="item-firefight-2">
-<header class="item-head"><span class="item-idx">02</span><h3 id="item-firefight-2-name" data-search data-kind="交战计谋">超人体格</h3><span class="item-page">p.6</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="firefight" data-glyph="翼" id="item-firefight-2">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 交战计谋</span><span class="item-idx">02</span><h3 id="item-firefight-2-name" data-search data-kind="交战计谋">超人体格</h3><span class="item-page">p.6</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-firefight-2-body"><p class="blk-p" id="b-firefight-1" data-search>在一名特工对一名己方<span class="ra rb">死亡天使·</span>特工进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，在掷防御骰步骤中使用本交战计谋。您可以将一次普通成功改为关键成功进行保留。</p></div>
 </article>
-<article class="item card" data-type="firefight" id="item-firefight-3">
-<header class="item-head"><span class="item-idx">03</span><h3 id="item-firefight-3-name" data-search data-kind="交战计谋">震慑突袭</h3><span class="item-page">p.6</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="firefight" data-glyph="翼" id="item-firefight-3">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 交战计谋</span><span class="item-idx">03</span><h3 id="item-firefight-3-name" data-search data-kind="交战计谋">震慑突袭</h3><span class="item-page">p.6</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-firefight-3-body"><p class="blk-p" id="b-firefight-2" data-search>当一名己方<span class="ra rb">死亡天使·</span>特工在曾经执行过<span class="kw rb" data-term="冲锋" data-kw="core-004">冲锋</span>行动的激活中执行<span class="kw rb" data-term="近战" data-kw="core-008">近战</span>行动时，在结算攻击骰步骤开始时，使用本交战计谋。直到那次行动结束：</p>
 <ul class="blk-ul">
 <li class="blk-li lv1" id="b-firefight-3" data-search>其<span class="kw" data-term="近战" data-kw="core-008">近战</span>武器拥有“<span class="kw" data-term="震荡" data-kw="angels-of-death-glossary-8">震荡</span>”武器规则。</li>
@@ -1673,8 +2116,8 @@ html[data-theme="dark"] .th-dark{display:inline}
 <p class="blk-p" id="b-firefight-5" data-search>（<span class="kw rb" data-term="震荡" data-kw="angels-of-death-glossary-8">震荡</span><span class="rb">：</span>在每次结算流程中，当您第一次使用一个关键成功出击时，将对手还未结算的一次普通成功舍弃（如果没有任何普通成功，改为舍弃一次关键成功）。）</p>
 <aside class="blk-note" id="b-firefight-6" data-search><span class="rn">校注：GWC 将激活中错译为在转折点中，请注意</span></aside></div>
 </article>
-<article class="item card" data-type="firefight" id="item-firefight-4">
-<header class="item-head"><span class="item-idx">04</span><h3 id="item-firefight-4-name" data-search data-kind="交战计谋">复仇之怒</h3><span class="item-page">p.6</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="firefight" data-glyph="翼" id="item-firefight-4">
+<header class="item-head"><span class="item-kind">死亡天使◆ · 交战计谋</span><span class="item-idx">04</span><h3 id="item-firefight-4-name" data-search data-kind="交战计谋">复仇之怒</h3><span class="item-page">p.6</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-firefight-4-body"><p class="blk-p" id="b-firefight-7" data-search>在一名己方<span class="ra rb">死亡天使·</span>特工进行反应时使用本交战计谋。他可以在那次反应期间，无消耗地额外执行一次1AP 的行动，但是两次行动必须是不同的行动。</p>
 <aside class="blk-note" id="b-firefight-8" data-search><span class="rn">校注：注意</span><span class="kw rn" data-term="重型" data-kw="angels-of-death-glossary-10">重型</span><span class="rn">规则更新后，不能在曾经移动过的反应期间使用</span><span class="kw rn" data-term="重型" data-kw="angels-of-death-glossary-10">重型</span><span class="rn">武器；使用</span><span class="kw rn" data-term="重型" data-kw="angels-of-death-glossary-10">重型</span><span class="rn">武器后，同一个反应期间不能进行移动</span></aside></div>
 </article></div></div></section>
@@ -2189,6 +2632,22 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
         e.preventDefault();
         e.stopPropagation();
         toggleBox(box);
+      });
+    });
+
+    /* 卡册板块：一键收起/展开本板块所有卡片（阵营规则/装备/计谋） */
+    slice(doc.querySelectorAll(".codex-fold-all")).forEach(function (btn) {
+      var sec = btn.closest(".sec");
+      if (!sec) return;
+      on(btn, "click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var boxes = slice(sec.querySelectorAll(".rule-group, .item"));
+        if (!boxes.length) return;
+        var anyOpen = boxes.some(function (b) { return !b.classList.contains("is-folded"); });
+        boxes.forEach(function (b) { b.classList.toggle("is-folded", anyOpen); updateFoldBtn(b); });
+        btn.textContent = anyOpen ? "展开卡片" : "收起卡片";
+        btn.setAttribute("aria-expanded", anyOpen ? "false" : "true");
       });
     });
 

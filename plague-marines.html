@@ -1245,6 +1245,446 @@ html[data-theme="dark"] .th-dark{display:inline}
   input[type=range].font-slider{width:2.4rem}
 }
 
+/* ==========================================================================
+   CODEX v1 · 官方卡册风（阵营规则 / 阵营装备 / 战略计谋 / 交战计谋）
+   设计语言参考官方队伍规则卡册：黑头卡面 + 阵营烫色 + 金属纸面 + 阵营水印
+   —— 只重排视觉，不改任何规则文字；折叠/悬浮/搜索/打印契约保持原样。
+   ========================================================================== */
+:root{
+  --codex-band:#171411;
+  --codex-band-2:#241f1a;
+  --codex-ivory:#f4eedd;
+  --codex-ivory-2:#cdc3ad;
+  --codex-orange:#e2541c;
+  --codex-paper:#efeade;
+  --codex-paper-2:#e6dfd0;
+  --codex-line:#c9bfa8;
+  --codex-line-2:#b3a78d;
+  --codex-muted:#6d6455;
+  --codex-serif:"Songti SC","STSong","SimSun","Noto Serif SC","Source Han Serif SC",serif;
+  --codex-mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+}
+:root[data-theme="dark"]{
+  --codex-paper:#1d1a16;
+  --codex-paper-2:#252119;
+  --codex-line:#453d2e;
+  --codex-line-2:#5a4f3a;
+  --codex-muted:#a79c86;
+  --codex-ivory-2:#b9ae97;
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="auto"]{
+    --codex-paper:#1d1a16;
+    --codex-paper-2:#252119;
+    --codex-line:#453d2e;
+    --codex-line-2:#5a4f3a;
+    --codex-muted:#a79c86;
+    --codex-ivory-2:#b9ae97;
+  }
+}
+
+/* ---------- 章节头：黑底烫字标题带 ---------- */
+.sec--codex{margin-top:2.6rem}
+.sec--codex .sec-head{
+  position:relative;display:flex;align-items:center;gap:.9rem;flex-wrap:nowrap;
+  margin:0;padding:.95rem 1.05rem 1rem 1.1rem;
+  color:var(--codex-ivory);
+  background:
+    radial-gradient(130% 190% at 6% -20%,rgba(var(--faction-rgb),.30),transparent 58%),
+    radial-gradient(90% 160% at 100% 0%,rgba(var(--faction-rgb),.12),transparent 62%),
+    linear-gradient(178deg,var(--codex-band-2) 0%,var(--codex-band) 62%,#100e0b 100%);
+  border:1px solid #080706;border-radius:16px 16px 3px 3px;
+  box-shadow:0 14px 32px rgba(20,17,12,.24),inset 0 1px 0 rgba(255,255,255,.07);
+  overflow:hidden;
+}
+.sec--codex .sec-head::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(112deg,rgba(255,255,255,.045) 0 1px,transparent 1px 10px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);
+}
+.sec--codex .sec-head::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;z-index:2;
+  background:linear-gradient(90deg,transparent 0,var(--faction) 16%,var(--codex-orange) 50%,var(--faction) 84%,transparent 100%);
+  opacity:.92;
+}
+.sec-crest{
+  position:relative;flex:0 0 auto;width:56px;height:62px;display:grid;place-items:center;z-index:1;
+  border:1px solid var(--faction-line);border-radius:10px;
+  background:
+    radial-gradient(90% 90% at 50% 0%,rgba(var(--faction-rgb),.34),transparent 70%),
+    linear-gradient(168deg,#2a241d,#14110d 72%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.08),0 0 20px rgba(var(--faction-rgb),.26);
+}
+.sec-crest::before,.sec-crest::after{
+  content:"";position:absolute;width:7px;height:7px;border:1px solid var(--faction-line);opacity:.7;
+}
+.sec-crest::before{left:-4px;top:-4px;border-right:0;border-bottom:0}
+.sec-crest::after{right:-4px;bottom:-4px;border-left:0;border-top:0}
+.sec-crest-glyph{
+  font:900 2.05rem/1 var(--codex-serif);
+  color:var(--codex-ivory);
+  text-shadow:0 1px 0 #000,0 0 14px rgba(var(--faction-rgb),.55);
+}
+.sec-head-main{flex:1 1 auto;min-width:0;position:relative;z-index:1}
+.sec-kicker{
+  margin:0 0 .28rem;display:flex;align-items:center;gap:.5rem;
+  font:700 .63rem/1.2 var(--codex-mono);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--codex-ivory-2);
+}
+.sec-kicker .sec-num{
+  color:var(--faction);border:1px solid var(--faction-line);border-radius:4px;
+  padding:.08rem .34rem;font:700 .64rem/1.1 var(--codex-mono);letter-spacing:.1em;
+}
+.sec-kicker-sep{margin:0 .28rem;color:var(--faction);opacity:.9}
+.sec--codex .sec-head h2{
+  margin:0;display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;
+  font:800 clamp(1.42rem,2.4vw,1.95rem)/1.14 var(--codex-serif);
+  letter-spacing:.05em;color:var(--codex-ivory);text-shadow:0 1px 0 rgba(0,0,0,.65);
+}
+.sec--codex .sec-en{
+  font:700 .6rem/1 var(--codex-mono);letter-spacing:.28em;color:var(--faction);
+  -webkit-text-stroke:0;opacity:.95;
+}
+.sec-head-side{
+  margin-inline-start:auto;display:flex;align-items:center;gap:.55rem;flex:0 0 auto;
+  position:relative;z-index:1;
+}
+.sec--codex .sec-page{
+  font:600 .62rem/1 var(--codex-mono);letter-spacing:.12em;color:var(--codex-ivory-2);
+  border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:.3rem .45rem;white-space:nowrap;
+}
+.sec--codex .sec-toggle{
+  color:var(--codex-ivory);background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.24);border-radius:6px;min-height:2rem;
+}
+.sec--codex .sec-toggle:hover{background:rgba(var(--faction-rgb),.26);border-color:var(--faction-line);color:var(--codex-ivory)}
+.sec--codex .sec-count{color:var(--codex-ivory-2)}
+
+/* ---------- 章节纸面：金属灰纸 + 工程线 + 阵营水印 ---------- */
+.sec--codex .sec-body{
+  position:relative;margin-top:9px;padding:22px 18px 24px;
+  background:
+    radial-gradient(120% 90% at 88% -14%,rgba(var(--faction-rgb),.11),transparent 58%),
+    repeating-linear-gradient(133deg,rgba(24,20,14,.035) 0 1px,transparent 1px 15px),
+    linear-gradient(183deg,var(--codex-paper) 0%,var(--codex-paper-2) 100%);
+  border:1px solid var(--codex-line);border-radius:3px 3px 18px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 36px rgba(24,20,14,.11);
+  overflow:hidden;
+}
+.sec--codex .sec-body::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:
+    linear-gradient(90deg,rgba(24,20,14,.05) 1px,transparent 1px),
+    linear-gradient(rgba(24,20,14,.04) 1px,transparent 1px);
+  background-size:46px 46px,46px 46px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 34%);
+  mask-image:linear-gradient(180deg,#000,transparent 34%);
+}
+.sec--codex .sec-body::after{
+  content:attr(data-glyph);
+  position:absolute;right:1.5%;bottom:-5%;z-index:0;
+  font:900 clamp(9rem,20vw,15rem)/1 var(--codex-serif);
+  color:rgba(var(--faction-rgb),.075);
+  pointer-events:none;user-select:none;
+}
+.sec--codex .sec-body > *{position:relative;z-index:1}
+
+/* ---------- 卡片网格（官方卡册 2 列） ---------- */
+.sec--codex .rule-groups,
+.sec--codex .item-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+}
+@media (max-width:900px){
+  .sec--codex .rule-groups,
+  .sec--codex .item-list{grid-template-columns:1fr}
+}
+.sec--codex .rule-group,
+.sec--codex .item{
+  position:relative;display:flex;flex-direction:column;margin:0;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 150px),
+    var(--card);
+  border:1px solid var(--codex-line);border-radius:13px 13px 10px 10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 24px rgba(24,20,14,.09);
+  overflow:hidden;
+}
+.sec--codex .rule-group::after,
+.sec--codex .item::after{
+  content:attr(data-glyph);
+  position:absolute;right:-.4rem;bottom:-1.2rem;z-index:0;
+  font:900 7.4rem/1 var(--codex-serif);
+  color:rgba(var(--faction-rgb),.06);
+  pointer-events:none;user-select:none;
+}
+.sec--codex .rule-group-head,
+.sec--codex .item-head{
+  position:relative;z-index:1;margin:0;
+  background:
+    radial-gradient(120% 180% at 16% -30%,rgba(var(--faction-rgb),.30),transparent 62%),
+    linear-gradient(178deg,#28231d 0%,#181511 68%,#12100d 100%);
+  color:var(--codex-ivory);
+  border-bottom:1px solid rgba(0,0,0,.62);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.sec--codex .rule-group-head::after,
+.sec--codex .item-head::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,var(--faction),var(--codex-orange) 42%,transparent 88%);
+  opacity:.8;
+}
+.sec--codex .item-head{
+  display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;
+  padding:.74rem 3.05rem .8rem 1rem;
+}
+.sec--codex .item-kind,
+.sec--codex .rg-kind{
+  font:700 .58rem/1.15 var(--codex-mono);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--codex-orange);opacity:.96;
+}
+.sec--codex .rg-kind{flex:0 0 100%;margin:0 0 .1rem}
+.sec--codex .rg-eyebrow{color:var(--codex-ivory-2);opacity:.9}
+.sec--codex .item-head h3{
+  margin:0;font:800 1.12rem/1.32 var(--codex-serif);letter-spacing:.03em;
+  color:var(--codex-ivory);text-shadow:0 1px 0 rgba(0,0,0,.6);
+}
+.sec--codex .item-idx{display:none}
+.sec--codex .item-page{
+  position:absolute;right:2.95rem;top:.68rem;margin:0;z-index:2;
+  color:var(--codex-ivory-2);font:600 .58rem/1 var(--codex-mono);letter-spacing:.1em;
+  border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:.18rem .34rem;white-space:nowrap;
+}
+.sec--codex .item-head .fold-btn{
+  position:absolute;right:.62rem;top:50%;transform:translateY(-50%);z-index:2;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:var(--codex-ivory);
+  border-radius:6px;
+}
+.sec--codex .item-head .fold-btn:hover{background:rgba(var(--faction-rgb),.28);border-color:var(--faction-line)}
+.sec--codex .rule-group-head{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;
+  padding:.72rem 3.05rem .72rem 1rem;
+}
+.sec--codex .rg-eyebrow{
+  flex:0 0 100%;font:700 .58rem/1 var(--codex-mono);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--codex-orange);opacity:.95;
+}
+.sec--codex .rg-title{
+  margin:0;font:800 1.08rem/1.34 var(--codex-serif);letter-spacing:.03em;
+  color:var(--codex-ivory);
+}
+.sec--codex .rg-page{
+  color:var(--codex-ivory-2);font:600 .58rem/1 var(--codex-mono);letter-spacing:.1em;
+  border:1px solid rgba(255,255,255,.18);border-radius:3px;padding:.18rem .34rem;white-space:nowrap;
+}
+.sec--codex .rule-group-head .fold-btn{
+  position:absolute;right:.62rem;top:50%;transform:translateY(-50%);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:var(--codex-ivory);border-radius:6px;
+}
+.sec--codex .rule-group-head .fold-btn:hover{background:rgba(var(--faction-rgb),.28);border-color:var(--faction-line)}
+.sec--codex .rule-group-head{position:relative}
+
+/* ---------- 卡内正文排版 ---------- */
+.sec--codex .rule-group-body,
+.sec--codex .item > .fold-body{
+  position:relative;z-index:1;padding:1rem 1.05rem 1.1rem;
+}
+.sec--codex .rule-group.is-headless > .rule-group-body{padding-top:.9rem}
+.sec--codex .blk-p,
+.sec--codex .blk-li{line-height:1.88;color:var(--ink)}
+.sec--codex .blk-h2{
+  margin:1.05em 0 .45em;padding:.3rem .55rem;
+  background:linear-gradient(90deg,rgba(24,20,14,.12),rgba(24,20,14,.02));
+  border-left:3px solid var(--faction);border-radius:0 4px 4px 0;
+  font:800 .98rem/1.4 var(--codex-serif);letter-spacing:.03em;color:var(--ink);
+}
+.sec--codex .blk-h3{
+  margin:.95em 0 .35em;padding:.16rem .45rem;
+  background:linear-gradient(90deg,rgba(24,20,14,.09),transparent 88%);
+  border-left:3px solid var(--codex-orange);border-radius:0 3px 3px 0;
+  font:800 .93rem/1.4 var(--codex-serif);letter-spacing:.03em;color:var(--ink);
+}
+.sec--codex .blk-h2:first-child,.sec--codex .blk-h3:first-child{margin-top:0}
+.sec--codex .blk-note,
+.sec--codex .blk-faq,
+.sec--codex .blk-update,
+.sec--codex .blk-warn,
+.sec--codex .blk-ref{
+  border-radius:6px;box-shadow:none;
+}
+.sec--codex .blk-ref{
+  border:1px dashed var(--codex-line-2);border-left:3px solid var(--faction);
+  background:rgba(var(--faction-rgb),.055);padding:.55rem .7rem;
+}
+.sec--codex .blk-note{border-left:3px solid var(--ok);background:rgba(44,116,55,.07)}
+.sec--codex .blk-faq{border-left:3px solid var(--red);background:rgba(174,43,34,.06)}
+.sec--codex .blk-update{border-left:3px solid var(--purple);background:rgba(100,64,173,.06)}
+.sec--codex .blk-warn{border-left:3px solid var(--orange);background:rgba(176,90,30,.07)}
+.sec--codex .blk-ul{padding-left:1.05rem}
+.sec--codex .blk-li::marker{color:var(--faction)}
+
+/* 章节导语（PDF 原文的板块导语） */
+.sec--codex .intro-blocks{
+  margin:0 0 16px;padding:.9rem 1rem;position:relative;z-index:1;
+  background:rgba(255,255,255,.34);
+  border:1px dashed var(--codex-line-2);border-radius:8px;
+}
+.sec--codex .intro-blocks > :first-child{margin-top:0}
+.sec--codex .intro-blocks > :last-child{margin-bottom:0}
+
+/* 深色主题：卡片带一点冷色，避免整片糊成黑色 */
+:root[data-theme="dark"] .sec--codex .rule-group,
+:root[data-theme="dark"] .sec--codex .item{
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0) 150px),var(--card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 26px rgba(0,0,0,.38);
+}
+:root[data-theme="dark"] .sec--codex .sec-body{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 36px rgba(0,0,0,.4);
+}
+
+/* 窄屏：章节头压缩成两行 */
+@media (max-width:640px){
+  .sec--codex .sec-head{padding:.8rem .8rem .85rem;gap:.65rem;flex-wrap:wrap}
+  .sec-crest{width:46px;height:52px}
+  .sec-crest-glyph{font-size:1.6rem}
+  .sec--codex .sec-head h2{font-size:1.3rem;gap:.4rem}
+  .sec--codex .sec-en{display:none}
+  .sec-head-side{width:100%;margin-inline-start:0;justify-content:flex-end}
+  .sec--codex .sec-body{padding:14px 10px 16px}
+  .sec--codex .item-list,.sec--codex .rule-groups{gap:14px}
+}
+
+/* ---------- 打印：统一压成浅色纸面（沿用项目“打印强制浅色”规则） ---------- */
+@media print{
+  .sec--codex .sec-head{
+    background:#fff !important;color:#111 !important;border:none !important;
+    border-bottom:1.6px solid #333 !important;border-radius:0 !important;
+    box-shadow:none !important;padding:0 0 1.6mm !important;gap:3mm !important;
+  }
+  .sec--codex .sec-head::before,.sec--codex .sec-head::after,
+  .sec--codex .sec-body::before,.sec--codex .sec-body::after,
+  .sec--codex .rule-group::after,.sec--codex .item::after{display:none !important}
+  .sec-crest{
+    width:11mm;height:12mm;border:1.2px solid #333 !important;border-radius:2px !important;
+    background:#fff !important;box-shadow:none !important;
+  }
+  .sec-crest-glyph{font-size:16pt !important;color:#111 !important;text-shadow:none !important}
+  .sec--codex .sec-kicker{color:#444 !important;font-size:6.6pt !important}
+  .sec-kicker .sec-num{color:#111 !important;border-color:#777 !important}
+  .sec--codex .sec-head h2{color:#111 !important;text-shadow:none !important;font-size:15pt !important}
+  .sec--codex .sec-en{color:#666 !important}
+  .sec--codex .sec-body{
+    background:#fff !important;border:none !important;box-shadow:none !important;
+    padding:2mm 0 0 !important;margin-top:0 !important;border-radius:0 !important;
+  }
+  .sec--codex .rule-groups,.sec--codex .item-list{display:block !important}
+  .sec--codex .rule-group,.sec--codex .item{
+    background:#fff !important;border:1px solid #bbb !important;border-radius:4px !important;
+    box-shadow:none !important;overflow:visible !important;margin:0 0 3mm !important;
+  }
+  .sec--codex .rule-group-head,.sec--codex .item-head{
+    background:#f4efe4 !important;color:#111 !important;border-bottom:1px solid #ccc !important;
+    padding:1.2mm 3mm !important;box-shadow:none !important;
+  }
+  .sec--codex .rule-group-head::after,.sec--codex .item-head::after{display:none !important}
+  .sec--codex .item-head{display:flex !important;flex-direction:row !important;align-items:center !important;gap:3mm !important}
+  .sec--codex .item-head::before{color:#8a4a1f !important;font-size:6.4pt !important;flex:0 0 auto}
+  .sec--codex .item-head h3,.sec--codex .rg-title{color:#111 !important;text-shadow:none !important;font-size:10.5pt !important}
+  .sec--codex .rg-eyebrow{color:#8a4a1f !important}
+  .sec--codex .rg-page,.sec--codex .item-page{
+    position:static !important;color:#555 !important;border-color:#bbb !important;margin-left:auto !important;
+  }
+  .sec--codex .fold-btn,.sec--codex .sec-toggle{display:none !important}
+  .sec--codex .rule-group-body,.sec--codex .item > .fold-body{padding:1.5mm 3mm 2mm !important}
+  .sec--codex .blk-h2{background:none !important;border-left:2px solid #8a4a1f !important;font-size:9.6pt !important}
+  .sec--codex .blk-h3{background:none !important;border-left:2px solid #b06a2a !important;font-size:9.2pt !important}
+  .sec--codex .blk-ref{background:#faf8f2 !important;border-color:#c9b993 !important}
+  .sec--codex .blk-note,.sec--codex .blk-faq,.sec--codex .blk-update,.sec--codex .blk-warn{background:#fff !important}
+  .sec--codex .intro-blocks{background:#fff !important;border:1px solid #ddd !important}
+}
+
+/* ---------- v1.1 修正：盖过旧类型色规则的优先级 ---------- */
+.sec--codex .item[data-type]{
+  border-top:1px solid var(--codex-line);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 150px),
+    var(--card);
+}
+.sec--codex .item[data-type] .item-head,
+.sec--codex .item[data-type] .item-head:hover{
+  background:
+    radial-gradient(120% 180% at 16% -30%,rgba(var(--faction-rgb),.30),transparent 62%),
+    linear-gradient(178deg,#28231d 0%,#181511 68%,#12100d 100%);
+}
+.sec--codex .item[data-type] .item-head::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,var(--faction),var(--codex-orange) 42%,transparent 88%);
+  opacity:.8;border-radius:0;
+}
+.sec--codex .item[data-type] .item-idx{display:none}
+.sec--codex .item[data-type] .item-head h3{
+  font:800 1.18rem/1.3 var(--codex-serif);letter-spacing:.03em;color:var(--codex-ivory);
+}
+.sec--codex .sec-head h2 .sec-en{margin-inline-start:0}
+.sec--codex .rules-note{
+  margin:.9rem 0 0;padding:.65rem .75rem;background:rgba(var(--faction-rgb),.05);
+  border:1px dashed var(--codex-line-2);border-radius:7px;
+}
+.sec--codex .rules-note-title{font:800 .66rem/1 var(--codex-mono);letter-spacing:.18em;color:var(--faction);margin:0 0 .45rem;text-transform:uppercase}
+.sec--codex .rules-note-body .blk-ref{border:none;background:none;padding:0;border-left:0}
+
+/* ---------- v1.2 章节头「卡片总开关」 ---------- */
+.sec--codex .codex-fold-all{
+  flex:0 0 auto;min-height:2rem;padding:.22rem .6rem;
+  font:700 .66rem/1.2 var(--codex-mono);letter-spacing:.06em;
+  color:var(--codex-ivory);background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.22);border-radius:6px;cursor:pointer;
+}
+.sec--codex .codex-fold-all:hover{background:rgba(var(--faction-rgb),.26);border-color:var(--faction-line)}
+@media print{.sec--codex .codex-fold-all{display:none !important}}
+
+/* ---------- v1.3 卡面细节修正 ---------- */
+.sec--codex .item{padding:0}
+.sec--codex .item.is-folded{padding-bottom:0}
+.sec--codex .rule-group-body .blk-fig{margin:.7rem 0 .3rem}
+.sec--codex .rule-group-body .blk-fig img{width:100%;height:auto;border-radius:6px}
+.sec--codex .rules-note-body{display:flex;flex-direction:column;gap:.35rem}
+
+/* ---------- v1.4 QA 修正 ---------- */
+/* 标题里的关键词高亮（span.kw）会把 h2 拆成多个 flex 子项，出现「阵营 装备」假断字：
+   标题改为块级排版，并去掉标题里关键词的下划线（悬停功能保留）。 */
+.sec--codex .sec-head h2{display:block}
+.sec--codex .sec-head h2 .sec-en{display:inline-block;margin-inline-start:.7rem;vertical-align:baseline}
+.sec--codex .sec-head h2 .kw{text-decoration:none;border-bottom:0;background:none}
+/* 横向打印：概览「版本与校对说明」整块不拆页，避免第二页只剩一段近空白 */
+@media print{
+  html[data-print-orient="landscape"] .ov-cover{break-inside:avoid;page-break-inside:avoid}
+}
+
+/* ---------- v1.5 打印排页：横向卡册两列按列填满（不做等高平衡），减少短卡被挤到近空白页 ---------- */
+@media print{
+  html[data-print-orient="landscape"] .sec--codex .item-list,
+  html[data-print-orient="landscape"] .sec--codex .rule-groups{
+    column-count:2;column-gap:6mm;display:block;column-fill:auto;
+  }
+}
+
+/* ---------- v1.6 打印更紧凑：卡册卡片压缩内边距/行距，避免短卡被挤成近空白页 ---------- */
+@media print{
+  .sec--codex .rule-group-head,
+  .sec--codex .item-head{padding:.9mm 2.6mm !important}
+  .sec--codex .item-head{gap:1.2mm !important}
+  .sec--codex .item-head h3,
+  .sec--codex .rg-title{font-size:9.6pt !important;line-height:1.25 !important}
+  .sec--codex .rg-kind,.sec--codex .rg-eyebrow,.sec--codex .item-kind{font-size:6pt !important}
+  .sec--codex .rule-group-body,
+  .sec--codex .item > .fold-body{padding:1.2mm 2.8mm 1.5mm !important}
+  .sec--codex .blk-p,
+  .sec--codex .blk-li{font-size:8.4pt !important;line-height:1.48 !important;margin:.12em 0 !important}
+  .sec--codex .blk-h2,.sec--codex .blk-h3{font-size:9pt !important;margin:.45em 0 .16em !important}
+  .sec--codex .blk-note,.sec--codex .blk-faq,.sec--codex .blk-update,
+  .sec--codex .blk-warn,.sec--codex .blk-ref{font-size:8pt !important;line-height:1.42 !important;padding:.3rem .5rem !important}
+}
+
 
 /* ---- 关键词多窗口 ---- */
 /* 独立层叠，搜索与打印对话框可覆盖全部词条。 */
@@ -1258,6 +1698,9 @@ html[data-theme="dark"] .th-dark{display:inline}
 .kw-pop-actions button{min-width:2.5rem;min-height:2.5rem}
 @media (pointer:coarse){.kw-pop-actions button{min-width:44px;min-height:44px}}
 @media print{#kw-windows{display:none!important}}
+
+/* ---- 队伍主题（config/team-themes.json，纯视觉层） ---- */
+:root{--faction:#6e8b4e;--faction-rgb:110,139,78;--faction-soft:rgba(110,139,78,.14);--faction-line:rgba(110,139,78,.45);}
 
 </style>
 </head>
@@ -1274,7 +1717,7 @@ html[data-theme="dark"] .th-dark{display:inline}
     <button class="loader-retry" id="loader-retry" type="button" hidden>重新加载</button>
   </div>
 </div>
-<script>window.KT_BOOT = {"bytes":1449327,"gz":931142,"imgs":23,"pct":[47,91,105,174,231,232,342,385,399,455,497,511,594,637,651,706,749,750,832,861,875,944,945],"kind":"team"};</script>
+<script>window.KT_BOOT = {"bytes":1474650,"gz":936701,"imgs":23,"pct":[50,94,108,177,233,247,343,386,400,469,497,511,594,636,650,705,748,749,830,859,873,941,942],"kind":"team"};</script>
 <script>
 /* ==========================================================================
    kt-helper · 首屏加载进度（真实里程碑，不是假动画）
@@ -1576,19 +2019,19 @@ html[data-theme="dark"] .th-dark{display:inline}
 <p class="blk-p" id="b-overview-16" data-search>如果需要请自行使用；<span class="rn">绿色字体为校对者为方便玩家阅读理解额外补充的说明。如有质疑，无视即可。</span><span class="rr">红色字体为官方FAQ。</span></p>
 <p class="blk-p" id="b-overview-17" data-search>校对：狂人、景铄、Ray、Shepard</p>
 <p class="blk-p" id="b-overview-18" data-search>下方是<span class="ra rb">瘟疫战士·</span>杀戮小队的成员列表，以及部分特定特工<span class="kw" data-term="装备" data-kw="core-016">装备</span>的指定武器。</p></div></details></div></div></section>
-<section class="sec is-folded" id="sec-rules" data-sec="sec-rules" data-title="阵营规则"><div class="sec-head"><span class="sec-num">02</span><h2 id="hd-sec-rules" data-search data-kind="板块">阵营规则<span class="sec-en">FACTION RULES</span></h2><span class="sec-page">PDF p.2</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-rules-body"><span class="sec-toggle-label">展开</span></button></div><div class="sec-body" id="sec-rules-body"><div class="rule-groups"><section class="rule-group" id="rg-rules-0" data-rule-names="阿斯塔特"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-0" data-search data-kind="阵营规则"><span class="rb">阿斯塔特</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-0-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-0-body"><p class="blk-p" id="b-rules-1" data-search>在每一名己方<span class="ra rb">瘟疫战士·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>的激活期间，该特工可以执行两次<span class="kw rb" data-term="射击" data-kw="core-007">射击</span>行动，或者两次<span class="kw rb" data-term="近战" data-kw="core-008">近战</span>行动。如果执行两次<span class="kw rb" data-term="射击" data-kw="core-007">射击</span>行动，那么其中至少一次必须选择使用爆矢手枪、爆矢枪，或<span class="rb">灵能</span>武器。您在每一次激活中不能多次选择同一件<span class="rb">灵能</span><span class="rr">远程</span>武器。每一名己方<span class="ra rb">瘟疫战士·</span>特工无论其拥有什么<span class="kw" data-term="命令" data-kw="core-023">命令</span>，都可以进行反应。</p></div></section><section class="rule-group" id="rg-rules-1" data-rule-names="毒素"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-2" data-search data-kind="阵营规则"><span class="rb">毒素</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-1-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-1-body"><p class="blk-p" id="b-rules-3" data-search>本杀戮小队中的一些武器拥有“毒素”武器规则。</p>
-<div class="blk-ref" id="b-rules-4" data-search data-kind="ref"><span class="rb">*毒素</span>：在结算攻击骰子步骤中，如果您使用任意成功造成了任何<span class="kw" data-term="伤害" data-kw="core-012">伤害</span>，那么该武器的攻击对象特工（不包含己方<span class="rb">瘟疫战士·</span>特工）获得一枚己方毒素<span class="kw" data-term="指示物" data-kw="core-027">指示物</span>（如果该特工还没有毒素指示物）。每当一名拥有己方毒素指示物的特工被激活时，对其造成1 点伤害。</div></div></section><section class="rule-group" id="rg-rules-2" data-rule-names="恼人韧性"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-5" data-search data-kind="阵营规则"><span class="rb">恼人韧性</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-2-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-2-body"><p class="blk-p" id="b-rules-6" data-search>每当一枚攻击骰对一名己方<span class="ra rb">瘟疫战士·</span>特工造成3 点或更多伤害时，掷一枚D6：若结果为4+，那么那次造成的伤害减少</p>
-<p class="blk-p" id="b-rules-7" data-search>1 点。</p></div></section><section class="rule-group is-headless" id="rg-rules-3" data-rule-names="FAQ 与勘误汇总"><div class="rule-group-head"><h2 class="rg-title" id="b-rules-8" data-search data-kind="阵营规则">FAQ 与勘误汇总</h2><span class="rg-page">p.13</span></div></section><section class="rule-group" id="rg-rules-4" data-rule-names="26.10 问答（RULES COMMENTARY OCTOBER ’26）"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-9" data-search data-kind="阵营规则">26.10 问答（RULES COMMENTARY OCTOBER ’26）</h3><span class="rg-page">p.13</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-4-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-4-body"><p class="blk-p" id="b-rules-10" data-search>掷弹兵· 疫病手雷（*剧毒）—— 问：掷弹兵使用疫病手雷<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，如果只有部分目标拥有己方毒素指示物，应如何结算“*剧毒”武器规则？答：只在对那些拥有己方毒素指示物的特工<span class="kw" data-term="射击" data-kw="core-007">射击</span>时更改伤害属性；这优先于核心规则中“武器属性在一次行动期间发生改变”的常规处理。</p></div></section><section class="rule-group" id="rg-rules-5" data-rule-names="既往勘误"><div class="rule-group-head"><h3 class="rg-title" id="b-rules-11" data-search data-kind="阵营规则">既往勘误</h3><span class="rg-page">p.13</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-5-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-5-body"><p class="blk-p" id="b-rules-12" data-search>剧毒（*Toxic 武器规则）—— V11.5 更新：改为「……对一名在那次行动开始前就拥有一枚己方毒素指示物的敌方特工进行攻击时，该武器的两个伤害属性都提升1 点」（旧值无考）。</p>
+<section class="sec is-folded sec--codex" id="sec-rules" data-sec="sec-rules" data-title="阵营规则" data-glyph="瘟"><div class="sec-head"><span class="sec-crest" aria-hidden="true"><span class="sec-crest-glyph">瘟</span></span><div class="sec-head-main"><p class="sec-kicker"><span class="sec-num">02</span><span class="sec-kicker-en">瘟疫战士◆ KILL TEAM<span class="sec-kicker-sep">·</span>FACTION RULES</span></p><h2 id="hd-sec-rules" data-search data-kind="板块">阵营规则<span class="sec-en">FACTION RULES</span></h2></div><div class="sec-head-side"><button class="codex-fold-all" type="button" data-codex-sec="sec-rules" aria-expanded="true">收起卡片</button><span class="sec-count">6 条</span><span class="sec-page">PDF p.2</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-rules-body"><span class="sec-toggle-label">展开</span></button></div></div><div class="sec-body" id="sec-rules-body" data-glyph="瘟"><div class="rule-groups"><section class="rule-group" id="rg-rules-0" data-rule-names="阿斯塔特" data-glyph="瘟"><div class="rule-group-head"><span class="rg-kind">瘟疫战士◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-0" data-search data-kind="阵营规则"><span class="rb">阿斯塔特</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-0-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-0-body"><p class="blk-p" id="b-rules-1" data-search>在每一名己方<span class="ra rb">瘟疫战士·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>的激活期间，该特工可以执行两次<span class="kw rb" data-term="射击" data-kw="core-007">射击</span>行动，或者两次<span class="kw rb" data-term="近战" data-kw="core-008">近战</span>行动。如果执行两次<span class="kw rb" data-term="射击" data-kw="core-007">射击</span>行动，那么其中至少一次必须选择使用爆矢手枪、爆矢枪，或<span class="rb">灵能</span>武器。您在每一次激活中不能多次选择同一件<span class="rb">灵能</span><span class="rr">远程</span>武器。每一名己方<span class="ra rb">瘟疫战士·</span>特工无论其拥有什么<span class="kw" data-term="命令" data-kw="core-023">命令</span>，都可以进行反应。</p></div></section><section class="rule-group" id="rg-rules-1" data-rule-names="毒素" data-glyph="瘟"><div class="rule-group-head"><span class="rg-kind">瘟疫战士◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-2" data-search data-kind="阵营规则"><span class="rb">毒素</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-1-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-1-body"><p class="blk-p" id="b-rules-3" data-search>本杀戮小队中的一些武器拥有“毒素”武器规则。</p>
+<div class="blk-ref" id="b-rules-4" data-search data-kind="ref"><span class="rb">*毒素</span>：在结算攻击骰子步骤中，如果您使用任意成功造成了任何<span class="kw" data-term="伤害" data-kw="core-012">伤害</span>，那么该武器的攻击对象特工（不包含己方<span class="rb">瘟疫战士·</span>特工）获得一枚己方毒素<span class="kw" data-term="指示物" data-kw="core-027">指示物</span>（如果该特工还没有毒素指示物）。每当一名拥有己方毒素指示物的特工被激活时，对其造成1 点伤害。</div></div></section><section class="rule-group" id="rg-rules-2" data-rule-names="恼人韧性" data-glyph="瘟"><div class="rule-group-head"><span class="rg-kind">瘟疫战士◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-5" data-search data-kind="阵营规则"><span class="rb">恼人韧性</span></h3><span class="rg-page">p.2</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-2-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-2-body"><p class="blk-p" id="b-rules-6" data-search>每当一枚攻击骰对一名己方<span class="ra rb">瘟疫战士·</span>特工造成3 点或更多伤害时，掷一枚D6：若结果为4+，那么那次造成的伤害减少</p>
+<p class="blk-p" id="b-rules-7" data-search>1 点。</p></div></section><section class="rule-group is-headless" id="rg-rules-3" data-rule-names="FAQ 与勘误汇总" data-glyph="瘟"><div class="rule-group-head"><span class="rg-kind">瘟疫战士◆ · 阵营规则</span><h2 class="rg-title" id="b-rules-8" data-search data-kind="阵营规则">FAQ 与勘误汇总</h2><span class="rg-page">p.13</span></div></section><section class="rule-group" id="rg-rules-4" data-rule-names="26.10 问答（RULES COMMENTARY OCTOBER ’26）" data-glyph="瘟"><div class="rule-group-head"><span class="rg-kind">瘟疫战士◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-9" data-search data-kind="阵营规则">26.10 问答（RULES COMMENTARY OCTOBER ’26）</h3><span class="rg-page">p.13</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-4-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-4-body"><p class="blk-p" id="b-rules-10" data-search>掷弹兵· 疫病手雷（*剧毒）—— 问：掷弹兵使用疫病手雷<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，如果只有部分目标拥有己方毒素指示物，应如何结算“*剧毒”武器规则？答：只在对那些拥有己方毒素指示物的特工<span class="kw" data-term="射击" data-kw="core-007">射击</span>时更改伤害属性；这优先于核心规则中“武器属性在一次行动期间发生改变”的常规处理。</p></div></section><section class="rule-group" id="rg-rules-5" data-rule-names="既往勘误" data-glyph="瘟"><div class="rule-group-head"><span class="rg-kind">瘟疫战士◆ · 阵营规则</span><h3 class="rg-title" id="b-rules-11" data-search data-kind="阵营规则">既往勘误</h3><span class="rg-page">p.13</span><button class="fold-btn rg-toggle" type="button" aria-expanded="true" aria-controls="rg-rules-5-body" aria-label="收起规则"><span class="fold-ico" aria-hidden="true"></span></button></div><div class="rule-group-body blocks" id="rg-rules-5-body"><p class="blk-p" id="b-rules-12" data-search>剧毒（*Toxic 武器规则）—— V11.5 更新：改为「……对一名在那次行动开始前就拥有一枚己方毒素指示物的敌方特工进行攻击时，该武器的两个伤害属性都提升1 点」（旧值无考）。</p>
 <aside class="blk-note" id="b-rules-13" data-search>校注：剧毒在<span class="kw" data-term="近战" data-kw="core-008">近战</span>和反击中都有效；总规则表示“特工的属性在一次行动的期间发生了改变，需要在行动执行完成后再适用这些更改”，因此武器伤害属性的提升发生在一次行动结束后。比如在<span class="kw" data-term="近战" data-kw="core-008">近战</span>期间，多次造成伤害时，所有属性均保持原始数值排毒口—— 1.6 更新修改效果，26.4 勘误定为：「每当一名位于己方瘟疫战士·特工3"内的敌方特工被激活时：若无己方毒素指示物，掷一枚D3，结果为3 则获得一枚；若已有己方毒素指示物，改为受到D3 点伤害（而不是1 点）」（旧值无考）。重炮手、斗士（武器表）—— V11.3 勘误：增加「爆矢手枪」。连枷挥打（行动）—— 1.0 更新澄清规则；11.1 勘误删除「不能在曾经执行过超过一次<span class="kw" data-term="近战" data-kw="core-008">近战</span>行动的激活期间执行本行动……」的限制句。<span class="kw" data-term="致命" data-kw="plague-marines-glossary-8">致命</span>毒素—— 1.6 更新：效果改为「……一个位于那名特工3"内，或者位于其7"内且<span class="kw" data-term="可见" data-kw="core-029">可见</span>的敌方特工获得一枚己方毒素指示物（如果特工还没有己方毒素指示物）」（旧值无考）。传染（战略<span class="kw" data-term="计谋" data-kw="core-024">计谋</span>）—— 1.5 更新：删除首条条件「该敌方特工位于一名己方瘟疫战士·特工的<span class="kw" data-term="控制范围" data-kw="core-010">控制范围</span>内」。</aside>
 <aside class="blk-note" id="b-rules-14" data-search>校注：GW 错译了条件2 的可见条件腐烂诅咒—— 1.4 更新：由「视为失败」改为现行的“对手每掷出一个3 便造成1 点伤害，该结果不可保留为成功、不可重掷”。飞蝇云—— 1.2 更新：<span class="kw" data-term="标识" data-kw="core-020">标识</span><span class="kw" data-term="范围" data-kw="plague-marines-glossary-1">范围</span>由3" 改为1"。毒素（阵营规则）—— 1.1 更新：明确排除己方瘟疫战士·特工，即不对己方产生毒素。</aside>
 <aside class="blk-note" id="b-rules-15" data-search>校注：GW 错译，把结算攻击骰翻译为成功骰；GW 翻译自己加了“在流程结束时”字段，原文没有，应该是造成伤害后获得毒素剧毒破灭—— 1.1 更新：补充发动时机——被残废时、从杀戮区移除前。</aside>
 <aside class="blk-note" id="b-rules-16" data-search>校注：这里的意思是，被残废时，查看每个敌方特工是否有毒素，没有的获得毒素，有的造成1 点伤害。通过这个计谋刚刚获得毒素的不会造成伤害。但是比如在<span class="kw" data-term="近战" data-kw="core-008">近战</span>行动中，瘟疫战士通过<span class="kw" data-term="近战" data-kw="core-008">近战</span>让对方获得了毒素，然后瘟疫战士被残废，此时由于毒素<span class="kw" data-term="近战" data-kw="core-008">近战</span>武器给对手了毒素指示物，因此发动此计谋时是为“已经拥有”，则会造成1 点伤害慈父的祝福—— 1.1 更新：补充回血数量的澄清——每转折点最多回复3 点失去的耐伤，且仅在该特工未被残废时生效。阿斯塔特（阵营规则）—— 1.0 更新：两次行动的限制仅针对远程武器，不再限制<span class="kw" data-term="近战" data-kw="core-008">近战</span>武器。腐烂活力—— 1.0 更新：每个转折点中不能使用该行动超过一次。传疫徽记—— 1.0 更新：触发条件由「位于杀戮区」改为「位于对手领地内」（底盘任意部分位于对方半场）。</aside></div></section></div></div></section>
-<section class="sec is-folded" id="sec-equipment" data-sec="sec-equipment" data-title="阵营装备"><div class="sec-head"><span class="sec-num">03</span><h2 id="hd-sec-equipment" data-search data-kind="板块">阵营装备<span class="sec-en">FACTION EQUIPMENT</span></h2><span class="sec-page">PDF p.3</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-equipment-body"><span class="sec-toggle-label">展开</span></button></div><div class="sec-body" id="sec-equipment-body"><div class="panel blocks intro-blocks"><p class="blk-p" id="b-equipment-0" data-search>以下是<span class="ra rb">瘟疫战士·</span>杀戮小队专用的<span class="kw" data-term="装备" data-kw="core-016">装备</span>选项，您还可以为队伍装备在网站上描述的通用装备。在每场战斗中，每个装备选项不能被选择超过一次。</p></div><div class="item-list"><article class="item card" data-type="equipment" id="item-equipment-1">
-<header class="item-head"><span class="item-idx">01</span><h3 id="item-equipment-1-name" data-search data-kind="阵营装备">瘟疫之钟</h3><span class="item-page">p.3</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<section class="sec is-folded sec--codex" id="sec-equipment" data-sec="sec-equipment" data-title="阵营装备" data-glyph="瘟"><div class="sec-head"><span class="sec-crest" aria-hidden="true"><span class="sec-crest-glyph">瘟</span></span><div class="sec-head-main"><p class="sec-kicker"><span class="sec-num">03</span><span class="sec-kicker-en">瘟疫战士◆ KILL TEAM<span class="sec-kicker-sep">·</span>FACTION EQUIPMENT</span></p><h2 id="hd-sec-equipment" data-search data-kind="板块">阵营装备<span class="sec-en">FACTION EQUIPMENT</span></h2></div><div class="sec-head-side"><button class="codex-fold-all" type="button" data-codex-sec="sec-equipment" aria-expanded="true">收起卡片</button><span class="sec-count">4 条</span><span class="sec-page">PDF p.3</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-equipment-body"><span class="sec-toggle-label">展开</span></button></div></div><div class="sec-body" id="sec-equipment-body" data-glyph="瘟"><div class="panel blocks intro-blocks"><p class="blk-p" id="b-equipment-0" data-search>以下是<span class="ra rb">瘟疫战士·</span>杀戮小队专用的<span class="kw" data-term="装备" data-kw="core-016">装备</span>选项，您还可以为队伍装备在网站上描述的通用装备。在每场战斗中，每个装备选项不能被选择超过一次。</p></div><div class="item-list"><article class="item card" data-type="equipment" data-glyph="瘟" id="item-equipment-1">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 阵营装备</span><span class="item-idx">01</span><h3 id="item-equipment-1-name" data-search data-kind="阵营装备">瘟疫之钟</h3><span class="item-page">p.3</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-equipment-1-body"><p class="blk-p" id="b-equipment-1" data-search>您可以忽略任何己方<span class="ra rb">瘟疫战士·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>因受创而导致的属性变化（包括武器数据）。</p></div>
 </article>
-<article class="item card" data-type="equipment" id="item-equipment-2">
-<header class="item-head"><span class="item-idx">02</span><h3 id="item-equipment-2-name" data-search data-kind="阵营装备">疫病手雷</h3><span class="item-page">p.3</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="equipment" data-glyph="瘟" id="item-equipment-2">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 阵营装备</span><span class="item-idx">02</span><h3 id="item-equipment-2-name" data-search data-kind="阵营装备">疫病手雷</h3><span class="item-page">p.3</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-equipment-2-body"><p class="blk-p" id="b-equipment-2" data-search>所有己方<span class="ra rb">瘟疫战士·</span>特工拥有以下远程武器（您不能在战斗中使用本武器超过两次）：</p>
 <figure class="blk-fig" id="b-equipment-3"><img src="data:image/webp;base64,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" class="blk-img" alt="PDF 插图" width="697" height="228" decoding="async" data-zoom></figure><section class="rules-note" aria-label="规则说明"><h4 class="rules-note-title">规则说明</h4><div class="rules-note-body blocks"><div class="blk-ref" id="b-equipment-4" data-search data-kind="ref">F<span class="rb"> </span><span class="kw rb" data-term="范围" data-kw="plague-marines-glossary-1">范围</span><span class="rb">x：</span>只有位于活跃特工x 寸内的特工，才能成为<span class="kw" data-term="有效目标" data-kw="core-028">有效目标</span>，例如“<span class="kw" data-term="范围" data-kw="plague-marines-glossary-1">范围</span>9"”。</div>
 <div class="blk-ref" id="b-equipment-5" data-search data-kind="ref">B<span class="rb"> </span><span class="kw rb" data-term="爆炸" data-kw="plague-marines-glossary-2">爆炸</span><span class="rb">x：</span>您选择的目标被称为主要目标。对主要目标进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>后，使用该武器对每一个次要目标进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>，顺序由您决定(为每一次<span class="kw" data-term="射击" data-kw="core-007">射击</span>流程单独掷骰)。位于主要目标x 寸内、且对主要目标<span class="kw" data-term="可见" data-kw="core-029">可见</span>的其他特工都是次要目标。例如“<span class="kw" data-term="爆炸" data-kw="plague-marines-glossary-2">爆炸</span>2"”(所有这些特工都是有效目标，无论是否拥有隐匿<span class="kw" data-term="命令" data-kw="core-023">命令</span>)。如果主要目标拥有<span class="kw" data-term="掩护" data-kw="core-011">掩护</span>或<span class="kw" data-term="遮挡" data-kw="core-021">遮挡</span>，那么次要目标也拥有掩护或遮挡。</div>
@@ -1596,21 +2039,21 @@ html[data-theme="dark"] .th-dark{display:inline}
 <div class="blk-ref" id="b-equipment-7" data-search data-kind="ref"><span class="rb">Y </span><span class="kw rb" data-term="严重" data-kw="plague-marines-glossary-4">严重</span><span class="rb">：</span>如果您没有保留任何关键成功，您可以将您的一次普通成功改为一次关键成功。<span class="kw rr" data-term="毁灭" data-kw="core-058">毁灭</span><span class="rr">和关键</span><span class="kw rr" data-term="穿刺" data-kw="plague-marines-glossary-6">穿刺</span><span class="rr">武器规则依然可以使用，但是</span><span class="kw rr" data-term="重击" data-kw="core-063">重击</span><span class="rr">和</span><span class="kw rr" data-term="撕裂" data-kw="core-066">撕裂</span><span class="rr">规则不能使用。</span></div>
 <div class="blk-ref" id="b-equipment-8" data-search data-kind="ref"><span class="rb">*毒素</span>：在结算攻击骰子步骤中，如果您使用任意成功造成了任何<span class="kw" data-term="伤害" data-kw="core-012">伤害</span>，那么该武器的攻击对象特工获得一枚己方毒素<span class="kw" data-term="指示物" data-kw="core-027">指示物</span>（如果该特工还没有毒素指示物）。每当一名拥有己方毒素指示物的特工被激活时，对其造成1 点伤害。</div></div></section></div>
 </article>
-<article class="item card" data-type="equipment" id="item-equipment-3">
-<header class="item-head"><span class="item-idx">03</span><h3 id="item-equipment-3-name" data-search data-kind="阵营装备">瘟疫弹药</h3><span class="item-page">p.3</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="equipment" data-glyph="瘟" id="item-equipment-3">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 阵营装备</span><span class="item-idx">03</span><h3 id="item-equipment-3-name" data-search data-kind="阵营装备">瘟疫弹药</h3><span class="item-page">p.3</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-equipment-3-body"><p class="blk-p" id="b-equipment-9" data-search>所有己方<span class="ra rb">瘟疫战士·</span>特工的爆矢枪和爆矢手枪拥有“毒素”和“<span class="kw" data-term="严重" data-kw="plague-marines-glossary-4">严重</span>”武器规则。</p><section class="rules-note" aria-label="规则说明"><h4 class="rules-note-title">规则说明</h4><div class="rules-note-body blocks"><div class="blk-ref" id="b-equipment-10" data-search data-kind="ref"><span class="rb">Y </span><span class="kw rb" data-term="严重" data-kw="plague-marines-glossary-4">严重</span><span class="rb">：</span>如果您没有保留任何关键成功，您可以将您的一次普通成功改为一次关键成功。<span class="kw rr" data-term="毁灭" data-kw="core-058">毁灭</span><span class="rr">和关键</span><span class="kw rr" data-term="穿刺" data-kw="plague-marines-glossary-6">穿刺</span><span class="rr">武器规则依然可以使用，但是</span><span class="kw rr" data-term="重击" data-kw="core-063">重击</span><span class="rr">和</span><span class="kw rr" data-term="撕裂" data-kw="core-066">撕裂</span><span class="rr">规则不能使用。</span></div>
 <div class="blk-ref" id="b-equipment-11" data-search data-kind="ref"><span class="rb">*毒素</span>：在结算攻击骰子步骤中，如果您使用任意成功造成了任何伤害，那么该武器的攻击对象特工获得一枚己方毒素指示物（如果该特工还没有毒素指示物）。每当一名拥有己方毒素指示物的特工被激活时，对其造成1 点伤害。</div></div></section></div>
 </article>
-<article class="item card" data-type="equipment" id="item-equipment-4">
-<header class="item-head"><span class="item-idx">04</span><h3 id="item-equipment-4-name" data-search data-kind="阵营装备">排毒口</h3><span class="item-page">p.3</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="equipment" data-glyph="瘟" id="item-equipment-4">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 阵营装备</span><span class="item-idx">04</span><h3 id="item-equipment-4-name" data-search data-kind="阵营装备">排毒口</h3><span class="item-page">p.3</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-equipment-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-equipment-4-body"><p class="blk-p" id="b-equipment-12" data-search>每当一名位于己方<span class="rb">瘟疫战士·</span>特工3"内的敌方特工被激活时：</p>
 <ul class="blk-ul">
 <li class="blk-li lv1" id="b-equipment-13" data-search>若那名敌方特工没有一枚己方毒素指示物，掷一枚D3：若结果为3，则它获得一枚。</li>
 <li class="blk-li lv1" id="b-equipment-14" data-search>若那名敌方特工拥有一枚己方毒素指示物，则它受到D3 点伤害（而不是1 点）。</li>
 </ul></div>
 </article></div></div></section>
-<section class="sec is-folded" id="sec-strategic" data-sec="sec-strategic" data-title="战略计谋"><div class="sec-head"><span class="sec-num">04</span><h2 id="hd-sec-strategic" data-search data-kind="板块">战略计谋<span class="sec-en">STRATEGIC PLOYS</span></h2><span class="sec-page">PDF p.4</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-strategic-body"><span class="sec-toggle-label">展开</span></button></div><div class="sec-body" id="sec-strategic-body"><div class="item-list"><article class="item card" data-type="strategic" id="item-strategic-1">
-<header class="item-head"><span class="item-idx">01</span><h3 id="item-strategic-1-name" data-search data-kind="战略计谋">传染</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<section class="sec is-folded sec--codex" id="sec-strategic" data-sec="sec-strategic" data-title="战略计谋" data-glyph="瘟"><div class="sec-head"><span class="sec-crest" aria-hidden="true"><span class="sec-crest-glyph">瘟</span></span><div class="sec-head-main"><p class="sec-kicker"><span class="sec-num">04</span><span class="sec-kicker-en">瘟疫战士◆ KILL TEAM<span class="sec-kicker-sep">·</span>STRATEGIC PLOYS</span></p><h2 id="hd-sec-strategic" data-search data-kind="板块">战略计谋<span class="sec-en">STRATEGIC PLOYS</span></h2></div><div class="sec-head-side"><button class="codex-fold-all" type="button" data-codex-sec="sec-strategic" aria-expanded="true">收起卡片</button><span class="sec-count">4 条</span><span class="sec-page">PDF p.4</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-strategic-body"><span class="sec-toggle-label">展开</span></button></div></div><div class="sec-body" id="sec-strategic-body" data-glyph="瘟"><div class="item-list"><article class="item card" data-type="strategic" data-glyph="瘟" id="item-strategic-1">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 战略计谋</span><span class="item-idx">01</span><h3 id="item-strategic-1-name" data-search data-kind="战略计谋">传染</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-strategic-1-body"><p class="blk-p" id="b-strategic-0" data-search>满足下列任意情况时，一名敌方<span class="kw" data-term="特工" data-kw="core-022">特工</span>的移动属性减少2"，其武器的命中属性降低1（本修正不能与受创的修正累计）：</p>
 <ul class="blk-ul">
 <li class="blk-li lv1" id="b-strategic-1" data-search>该敌方特工拥有一枚己方毒素<span class="kw" data-term="指示物" data-kw="core-027">指示物</span>、位于一名己方<span class="ra rb">瘟疫战士·</span>特工3"内、且该敌方特工对己方特工<span class="kw" data-term="可见" data-kw="core-029">可见</span>或者己</li>
@@ -1621,33 +2064,33 @@ html[data-theme="dark"] .th-dark{display:inline}
 </ul>
 <p class="blk-p" id="b-strategic-4" data-search>工可见。</p></div>
 </article>
-<article class="item card" data-type="strategic" id="item-strategic-2">
-<header class="item-head"><span class="item-idx">02</span><h3 id="item-strategic-2-name" data-search data-kind="战略计谋">慢步死亡</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="strategic" data-glyph="瘟" id="item-strategic-2">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 战略计谋</span><span class="item-idx">02</span><h3 id="item-strategic-2-name" data-search data-kind="战略计谋">慢步死亡</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-strategic-2-body"><p class="blk-p" id="b-strategic-5" data-search>每当一名己方<span class="ra rb">瘟疫战士·</span>特工在移动未曾超过3"的激活期间<span class="kw" data-term="射击" data-kw="core-007">射击</span>或<span class="kw" data-term="近战" data-kw="core-008">近战</span>时，或每当进行反击时，那名特工的武器拥有“<span class="kw" data-term="无休" data-kw="plague-marines-glossary-5">无休</span>”武器规则。</p>
 <aside class="blk-note" id="b-strategic-6" data-search><span class="rn">（校注：英文原版为完成时时态，这意味着只要</span><span class="kw rn" data-term="射击" data-kw="core-007">射击</span><span class="rn">或</span><span class="kw rn" data-term="近战" data-kw="core-008">近战</span><span class="rn">之前没有移动超过3 寸即可；不影响移动或</span><span class="kw rn" data-term="近战" data-kw="core-008">近战</span><span class="rn">之后的移动）</span></aside><section class="rules-note" aria-label="规则说明"><h4 class="rules-note-title">规则说明</h4><div class="rules-note-body blocks"><div class="blk-ref" id="b-strategic-7" data-search data-kind="ref">W<span class="rb"> </span><span class="kw rb" data-term="无休" data-kw="plague-marines-glossary-5">无休</span><span class="rb">：</span>针对任意一个掷骰结果数字，您可以重掷任意拥有该结果的攻击骰(例如重掷所有结果为2 的攻击骰)。</div></div></section></div>
 </article>
-<article class="item card" data-type="strategic" id="item-strategic-3">
-<header class="item-head"><span class="item-idx">03</span><h3 id="item-strategic-3-name" data-search data-kind="战略计谋">飞蝇云</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="strategic" data-glyph="瘟" id="item-strategic-3">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 战略计谋</span><span class="item-idx">03</span><h3 id="item-strategic-3-name" data-search data-kind="战略计谋">飞蝇云</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-strategic-3-body"><p class="blk-p" id="b-strategic-8" data-search>将一枚己方飞蝇群<span class="kw" data-term="标识" data-kw="core-020">标识</span>放置在杀戮区中。每当一名特工对一个位于其3"外的己方<span class="ra rb">瘟疫战士·</span>特工进行<span class="kw" data-term="射击" data-kw="core-007">射击</span>时，如果那名己方特工完全位于该标识1"内，那么那个己方特工拥有<span class="kw" data-term="遮挡" data-kw="core-021">遮挡</span>。在下一个战略阶段的就绪步骤，将该标识移除。</p></div>
 </article>
-<article class="item card" data-type="strategic" id="item-strategic-4">
-<header class="item-head"><span class="item-idx">04</span><h3 id="item-strategic-4-name" data-search data-kind="战略计谋">纳垢灵</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="strategic" data-glyph="瘟" id="item-strategic-4">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 战略计谋</span><span class="item-idx">04</span><h3 id="item-strategic-4-name" data-search data-kind="战略计谋">纳垢灵</h3><span class="item-page">p.4</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-strategic-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-strategic-4-body"><p class="blk-p" id="b-strategic-9" data-search>选择一名位于一名己方<span class="ra rb">瘟疫战士·</span>特工3"内的敌方特工，或者一名拥有一枚己方毒素指示物且位于一名己方<span class="ra rb">瘟疫战士·</span>特工7"内的敌方特工。直到被选择特工的下一次激活结束，其APL 属性减少1 点。</p></div>
 </article></div></div></section>
-<section class="sec is-folded" id="sec-firefight" data-sec="sec-firefight" data-title="交战计谋"><div class="sec-head"><span class="sec-num">05</span><h2 id="hd-sec-firefight" data-search data-kind="板块">交战计谋<span class="sec-en">FIREFIGHT PLOYS</span></h2><span class="sec-page">PDF p.5</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-firefight-body"><span class="sec-toggle-label">展开</span></button></div><div class="sec-body" id="sec-firefight-body"><div class="item-list"><article class="item card" data-type="firefight" id="item-firefight-1">
-<header class="item-head"><span class="item-idx">01</span><h3 id="item-firefight-1-name" data-search data-kind="交战计谋">致命毒素</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<section class="sec is-folded sec--codex" id="sec-firefight" data-sec="sec-firefight" data-title="交战计谋" data-glyph="瘟"><div class="sec-head"><span class="sec-crest" aria-hidden="true"><span class="sec-crest-glyph">瘟</span></span><div class="sec-head-main"><p class="sec-kicker"><span class="sec-num">05</span><span class="sec-kicker-en">瘟疫战士◆ KILL TEAM<span class="sec-kicker-sep">·</span>FIREFIGHT PLOYS</span></p><h2 id="hd-sec-firefight" data-search data-kind="板块">交战计谋<span class="sec-en">FIREFIGHT PLOYS</span></h2></div><div class="sec-head-side"><button class="codex-fold-all" type="button" data-codex-sec="sec-firefight" aria-expanded="true">收起卡片</button><span class="sec-count">4 条</span><span class="sec-page">PDF p.5</span><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-firefight-body"><span class="sec-toggle-label">展开</span></button></div></div><div class="sec-body" id="sec-firefight-body" data-glyph="瘟"><div class="item-list"><article class="item card" data-type="firefight" data-glyph="瘟" id="item-firefight-1">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 交战计谋</span><span class="item-idx">01</span><h3 id="item-firefight-1-name" data-search data-kind="交战计谋">致命毒素</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-1-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-firefight-1-body"><p class="blk-p" id="b-firefight-0" data-search>在一名己方<span class="ra rb">瘟疫战士·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>的激活或反应期间，在其执行一次行动之前或之后，使用本交战<span class="kw" data-term="计谋" data-kw="core-024">计谋</span>。一个位于那名特工3"内，或者位于其7" 内且<span class="kw" data-term="可见" data-kw="core-029">可见</span>的敌方特工获得一枚己方毒素<span class="kw" data-term="指示物" data-kw="core-027">指示物</span>（如果特工还没有己方毒素指示物）。</p></div>
 </article>
-<article class="item card" data-type="firefight" id="item-firefight-2">
-<header class="item-head"><span class="item-idx">02</span><h3 id="item-firefight-2-name" data-search data-kind="交战计谋">剧毒破灭</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="firefight" data-glyph="瘟" id="item-firefight-2">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 交战计谋</span><span class="item-idx">02</span><h3 id="item-firefight-2-name" data-search data-kind="交战计谋">剧毒破灭</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-2-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-firefight-2-body"><p class="blk-p" id="b-firefight-1" data-search>在一名己方<span class="ra rb">瘟疫战士·</span>特工被残废时，在它从杀戮区移除前，使用本交战计谋。每一个位于那名己方特工3"内，且对那名己方特工可见的敌方特工获得一枚己方毒素指示物（如果特工还没有己方毒素指示物）；对每一名已经拥有一枚己方毒素指示物的敌方特工改为造成1 点<span class="kw" data-term="伤害" data-kw="core-012">伤害</span>（包括在本次行动期间获得毒素指示物的特工）。</p></div>
 </article>
-<article class="item card" data-type="firefight" id="item-firefight-3">
-<header class="item-head"><span class="item-idx">03</span><h3 id="item-firefight-3-name" data-search data-kind="交战计谋">恶心韧性</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="firefight" data-glyph="瘟" id="item-firefight-3">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 交战计谋</span><span class="item-idx">03</span><h3 id="item-firefight-3-name" data-search data-kind="交战计谋">恶心韧性</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-3-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-firefight-3-body"><p class="blk-p" id="b-firefight-2" data-search>在一枚攻击骰子对一名己方<span class="ra rb">瘟疫战士·</span>特工造成伤害时，使用本交战计谋。直到那次激活或反应结束，在为那名特工结算“恼人韧性”规则时，总是将造成的伤害减少1 点（最低降至2 点），您不需要进行掷骰。</p></div>
 </article>
-<article class="item card" data-type="firefight" id="item-firefight-4">
-<header class="item-head"><span class="item-idx">04</span><h3 id="item-firefight-4-name" data-search data-kind="交战计谋">腐烂诅咒</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
+<article class="item card" data-type="firefight" data-glyph="瘟" id="item-firefight-4">
+<header class="item-head"><span class="item-kind">瘟疫战士◆ · 交战计谋</span><span class="item-idx">04</span><h3 id="item-firefight-4-name" data-search data-kind="交战计谋">腐烂诅咒</h3><span class="item-page">p.5</span><button class="fold-btn item-toggle" type="button" aria-expanded="true" aria-controls="item-firefight-4-body" aria-label="收起条目"><span class="fold-ico" aria-hidden="true"></span></button></header>
 <div class="fold-body blocks" id="item-firefight-4-body"><p class="blk-p" id="b-firefight-3" data-search>在一名己方<span class="ra rb">瘟疫战士·</span>特工对一名位于其3"内的敌方特工<span class="kw" data-term="近战" data-kw="core-008">近战</span>或<span class="kw" data-term="射击" data-kw="core-007">射击</span>时（如果那名敌方特工拥有己方毒素指示物，</p>
 <p class="blk-p" id="b-firefight-4" data-search>则改为位于7"内），在您的对手掷出他的攻击或防御骰后，使用本交战计谋。对手每掷出一个数字为3 的结果，便对那名敌方特工造成1 点伤害，且那次掷骰结果不能作为成功保留，并且不能被对手重掷。</p>
 <aside class="blk-note" id="b-firefight-5" data-search><span class="rn">（校注：注意不包含反击）</span></aside></div>
@@ -2128,6 +2571,22 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
         e.preventDefault();
         e.stopPropagation();
         toggleBox(box);
+      });
+    });
+
+    /* 卡册板块：一键收起/展开本板块所有卡片（阵营规则/装备/计谋） */
+    slice(doc.querySelectorAll(".codex-fold-all")).forEach(function (btn) {
+      var sec = btn.closest(".sec");
+      if (!sec) return;
+      on(btn, "click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var boxes = slice(sec.querySelectorAll(".rule-group, .item"));
+        if (!boxes.length) return;
+        var anyOpen = boxes.some(function (b) { return !b.classList.contains("is-folded"); });
+        boxes.forEach(function (b) { b.classList.toggle("is-folded", anyOpen); updateFoldBtn(b); });
+        btn.textContent = anyOpen ? "展开卡片" : "收起卡片";
+        btn.setAttribute("aria-expanded", anyOpen ? "false" : "true");
       });
     });
 
