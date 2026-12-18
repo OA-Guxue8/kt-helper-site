@@ -39,13 +39,13 @@
   --head-2:#27221a;
   --head-ink:#f5efe2;
   --head-dim:#b5aa95;
-  --ok:#2c7437;
+  --ok:#256a32;
   --ok-bg:#eef6ec;
   --red:#ae2b22;
   --red-bg:#fbeeed;
   --purple:#6440ad;
   --purple-bg:#f2eefb;
-  --orange:#b05a1e;
+  --orange:#9c4d18;
   --ref-bg:#f2ecdd;
   --ref-line:#c8a558;
   --ref-red:#b42318;
@@ -1263,6 +1263,11 @@ html[data-theme="dark"] .th-dark{display:inline}
   --codex-muted:#6d6455;
   --codex-serif:"Songti SC","STSong","SimSun","Noto Serif SC","Source Han Serif SC",serif;
   --codex-mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+  /* 纸面文字的强调墨色：官方亮橙直接放在浅纸上对比不足，按阵营色压暗后专供浅纸文字。 */
+  --codex-faction-ink:color-mix(in srgb,var(--faction,#c8501f) 58%,#1f130a);
+  /* 没有官方材质时退回纯 CSS：占位值让 background-image 的多层写法始终合法。 */
+  --tex-head:none;
+  --tex-paper:none;
 }
 :root[data-theme="dark"]{
   --codex-paper:#1d1a16;
@@ -1520,7 +1525,7 @@ html[data-theme="dark"] .th-dark{display:inline}
 .sec--codex .blk-update{border-left:3px solid var(--purple);background:rgba(100,64,173,.06)}
 .sec--codex .blk-warn{border-left:3px solid var(--orange);background:rgba(176,90,30,.07)}
 .sec--codex .blk-ul{padding-left:1.05rem}
-.sec--codex .blk-li::marker{color:var(--faction)}
+.sec--codex .blk-li::marker{color:var(--codex-faction-ink)}
 
 /* 章节导语（PDF 原文的板块导语） */
 .sec--codex .intro-blocks{
@@ -1629,7 +1634,7 @@ html[data-theme="dark"] .th-dark{display:inline}
   margin:.9rem 0 0;padding:.65rem .75rem;background:rgba(var(--faction-rgb),.05);
   border:1px dashed var(--codex-line-2);border-radius:7px;
 }
-.sec--codex .rules-note-title{font:800 .66rem/1 var(--codex-mono);letter-spacing:.18em;color:var(--faction);margin:0 0 .45rem;text-transform:uppercase}
+.sec--codex .rules-note-title{font:800 .66rem/1 var(--codex-mono);letter-spacing:.18em;color:var(--codex-faction-ink);margin:0 0 .45rem;text-transform:uppercase}
 .sec--codex .rules-note-body .blk-ref{border:none;background:none;padding:0;border-left:0}
 
 /* ---------- v1.2 章节头「卡片总开关」 ---------- */
@@ -1871,11 +1876,8 @@ html[data-theme="dark"] .th-dark{display:inline}
   position:absolute;right:0;bottom:-2%;z-index:0;
   width:100%;height:98%;
   background:var(--faction-emblem) center 58%/contain no-repeat;
-  opacity:.22;filter:grayscale(1) brightness(1.08);
-}
-:root[data-theme="dark"] .sec--codex .codex-wm-card{opacity:.13;filter:grayscale(1) brightness(2.2)}
-@media (prefers-color-scheme: dark){
-  :root[data-theme="auto"] .sec--codex .codex-wm-card{opacity:.13;filter:grayscale(1) brightness(2.2)}
+  /* 水印只做纸面的淡淡压纹：过浓会盖住正文（深色模式下卡片同样是浅纸，保持同一力度）。 */
+  opacity:.07;filter:grayscale(1) brightness(1.08);
 }
 /* 深色主题：页面底与卡体 */
 :root[data-theme="dark"] .sec--codex .sec-body{
@@ -1946,7 +1948,7 @@ html[data-theme="dark"] .th-dark{display:inline}
 /* 章卡内部：小节（战团战术 1-8 / 混沌印记诸关键词 / 钻地1AP） */
 .sec--codex .chapter-body .rg-eyebrow{
   display:block;margin:.85em 0 .18em;padding:0;border:0;background:none;
-  font:700 .56rem/1.2 var(--codex-mono);letter-spacing:.2em;color:var(--codex-orange);
+  font:700 .56rem/1.2 var(--codex-mono);letter-spacing:.2em;color:var(--codex-faction-ink);
 }
 .sec--codex .chapter-body .blk-h3{
   margin:.15em 0 .3em;padding:.14em .4em .14em .5em;
@@ -1992,6 +1994,98 @@ html[data-theme="dark"] .th-dark{display:inline}
   .sec--codex .item > .fold-body{background:#fff !important}
 }
 
+/* ==========================================================================
+   CODEX v1.11 · 可读性修复（深浅主题对比 / 悬停保护）
+   1) 深色模式页底变暗，但官方卡面仍是浅色纸：卡内文字、注释、行内标注、
+      规则说明必须使用「纸面调色板」，不能继承页面的浅色 ink / 语义色。
+   2) 通用 .kt-js 悬停规则优先级高于卡册规则，会冲掉深色标题带底纹；
+      这里用更高优先级还原，确保悬停时仍是深底浅字。
+   ========================================================================== */
+:root[data-theme="dark"] .sec--codex .rule-group-body,
+:root[data-theme="dark"] .sec--codex .item > .fold-body{
+  --ink:#26221c;
+  --ink-2:#4a4034;
+  --ink-3:#6d6455;
+  --line:rgba(60,60,67,.14);
+  --line-2:rgba(60,60,67,.24);
+  --accent:#a54822;
+  --accent-2:#9a421d;
+  --accent-soft:rgba(165,72,34,.13);
+  --gold:#95762a;
+  --ok:#256a32;
+  --ok-bg:#eef6ec;
+  --red:#ae2b22;
+  --red-bg:#fbeeed;
+  --purple:#6440ad;
+  --purple-bg:#f2eefb;
+  --orange:#9c4d18;
+  --ref-bg:#f2ecdd;
+  --ref-line:#c8a558;
+  --ref-red:#b42318;
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="auto"] .sec--codex .rule-group-body,
+  :root[data-theme="auto"] .sec--codex .item > .fold-body{
+    --ink:#26221c;
+    --ink-2:#4a4034;
+    --ink-3:#6d6455;
+    --line:rgba(60,60,67,.14);
+    --line-2:rgba(60,60,67,.24);
+    --accent:#a54822;
+    --accent-2:#9a421d;
+    --accent-soft:rgba(165,72,34,.13);
+    --gold:#95762a;
+    --ok:#256a32;
+    --ok-bg:#eef6ec;
+    --red:#ae2b22;
+    --red-bg:#fbeeed;
+    --purple:#6440ad;
+    --purple-bg:#f2eefb;
+    --orange:#9c4d18;
+    --ref-bg:#f2ecdd;
+    --ref-line:#c8a558;
+    --ref-red:#b42318;
+  }
+}
+/* 章节导语在卡片之外、直接铺在页面底上：深色模式用深色半透明底 + 页面浅字。 */
+:root[data-theme="dark"] .sec--codex .intro-blocks{
+  background:rgba(255,255,255,.055);
+  border-color:var(--codex-line-2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="auto"] .sec--codex .intro-blocks{
+    background:rgba(255,255,255,.055);
+    border-color:var(--codex-line-2);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  }
+}
+/* v1.8 的深色水印规则原本还提亮到 2.35；v2 卡片已是浅纸，统一回压淡的纸面压纹。 */
+:root[data-theme="dark"] .sec--codex .codex-wm-card{opacity:.07;filter:grayscale(1) brightness(1.08)}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="auto"] .sec--codex .codex-wm-card{opacity:.07;filter:grayscale(1) brightness(1.08)}
+}
+/* 悬停保护：章节标题带 / 规则卡头 / 条目卡头始终是深底浅字，不因悬停变浅底。 */
+.kt-js .sec--codex .sec-head:hover{
+  border-color:#080706;
+  box-shadow:0 16px 36px rgba(20,17,12,.3),inset 0 1px 0 rgba(255,255,255,.09);
+  background:
+    radial-gradient(130% 190% at 6% -20%,rgba(var(--faction-rgb),.30),transparent 58%),
+    radial-gradient(90% 160% at 100% 0%,rgba(var(--faction-rgb),.12),transparent 62%),
+    linear-gradient(178deg,var(--codex-band-2) 0%,var(--codex-band) 62%,#100e0b 100%);
+}
+.kt-js .sec--codex .rule-group-head:hover,
+.kt-js .sec--codex .item-head:hover,
+.kt-js .sec--codex .item[data-type] .item-head:hover{
+  background-color:transparent;
+  background-image:var(--tex-head),
+    radial-gradient(120% 200% at 14% -40%,rgba(240,94,37,.20),transparent 60%),
+    linear-gradient(178deg,#27221b 0%,#181511 66%,#11100d 100%);
+  background-size:120px 50px,auto,auto;
+  background-repeat:repeat,no-repeat,no-repeat;
+  background-blend-mode:soft-light,normal,normal;
+}
+
 
 /* ---- 关键词多窗口 ---- */
 /* 独立层叠，搜索与打印对话框可覆盖全部词条。 */
@@ -2026,7 +2120,7 @@ html[data-theme="dark"] .th-dark{display:inline}
     <button class="loader-retry" id="loader-retry" type="button" hidden>重新加载</button>
   </div>
 </div>
-<script>window.KT_BOOT = {"bytes":1834101,"gz":1185719,"imgs":33,"pct":[73,85,120,131,185,219,230,273,307,318,361,395,406,449,483,484,527,560,571,614,659,670,702,736,747,801,824,835,878,901,912,955,956],"kind":"team"};</script>
+<script>window.KT_BOOT = {"bytes":1837604,"gz":1186930,"imgs":33,"pct":[74,86,120,131,186,219,230,284,307,318,361,395,406,449,483,484,527,560,571,614,659,670,702,736,747,801,824,835,878,912,913,955,956],"kind":"team"};</script>
 <script>
 /* ==========================================================================
    kt-helper · 首屏加载进度（真实里程碑，不是假动画）
@@ -2307,7 +2401,7 @@ html[data-theme="dark"] .th-dark{display:inline}
 <header class="mast"><div class="wrap"><div class="mast-top"><a class="home-link" href="./index.html" aria-label="返回总目录">‹ 总目录</a><div class="tools" role="group" aria-label="阅读设置"><button class="tool-btn" id="theme-btn" type="button" title="深浅色" aria-label="切换深浅色"><svg class="th-ico th-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg><svg class="th-ico th-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg><svg class="th-ico th-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span class="tb-label">跟随系统</span></button><div class="font-ctrl" role="group" aria-label="字号调节"><button class="font-step" id="font-minus" type="button" aria-label="减小字号" title="减小字号">−</button><label class="font-slider-wrap" title="字号（可拖动或点 −／＋）" aria-label="字号调节"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 10 4h2l6 16"/><path d="M6.5 14h9"/></svg><input id="font-slider" class="font-slider" type="range" min="12" max="22" step="0.5" value="16" style="--pct:45%" aria-label="字号大小"><span id="font-sz-label" class="font-sz-label">16px</span></label><button class="font-step" id="font-plus" type="button" aria-label="增大字号" title="增大字号">＋</button></div><button class="tool-btn" id="search-btn" type="button" title="搜索（/）" aria-label="站内搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/></svg><span class="tb-label">搜索</span></button><button class="tool-btn" id="print-btn" type="button" title="打印 / 导出 PDF" aria-label="打印"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="1.5"/><path d="M7 16h10v5H7z"/></svg><span class="tb-label">打印</span></button></div></div><p class="hero-eyebrow">人工汉化小队规则 · 美化阅读版</p><h1 class="team-name">军团<span class="team-en">LEGIONARY</span></h1><p class="team-sub">混沌星际战士老兵</p><div class="mast-meta"><span class="chip ver">v11.1</span><span class="chip src"><b>来源：人工汉化《军团 官中修订版 v11.1.pdf》 · 13 页</b></span></div></div></header><nav class="nav" id="nav" aria-label="板块导航"><div class="wrap nav-row"><div class="nav-in"><a href="#sec-overview" data-target="sec-overview"><span class="n">01</span>概览</a><a href="#sec-rules" data-target="sec-rules"><span class="n">02</span>阵营规则</a><a href="#sec-equipment" data-target="sec-equipment"><span class="n">03</span>阵营装备</a><a href="#sec-strategic" data-target="sec-strategic"><span class="n">04</span>战略计谋</a><a href="#sec-firefight" data-target="sec-firefight"><span class="n">05</span>交战计谋</a><a href="#sec-operatives" data-target="sec-operatives"><span class="n">06</span>特工</a></div><button class="nav-fold" id="nav-fold" type="button" aria-label="展开全部板块" title="展开全部板块"><span class="nav-fold-ico" aria-hidden="true"></span><span class="nav-fold-label">展开</span></button></div></nav>
 <div id="print-head" aria-hidden="true"><p class="ph-title">军团<span class="ph-en">LEGIONARY</span></p><p class="ph-meta">v11.1 · 来源：人工汉化《军团 官中修订版 v11.1.pdf》 · 13 页 · 打印板块：<span id="ph-scope">全部</span> · <span id="ph-orient">A4 纵向</span></p><p class="ph-legal">非官方阅读版 · 中文正文来自人工汉化 PDF · 英文武器表来自 GW 队规 · 版权归 Games Workshop</p></div>
 <main id="main" class="wrap">
-<section class="sec" id="sec-overview" data-sec="sec-overview" data-title="概览"><div class="sec-head"><span class="sec-num">01</span><h2 id="hd-sec-overview" data-search data-kind="板块">概览</h2><button class="sec-toggle" type="button" aria-expanded="true" aria-controls="sec-overview-body"><span class="sec-toggle-label">收起</span></button></div><div class="sec-body" id="sec-overview-body"><div class="panel ov-block ov-roster"><div class="ov-card-head"><h3 id="ov-roster-title" data-search data-kind="概览">编成</h3><span class="ov-card-hint">1 领袖 · 5 队员</span></div><details class="roster-fold" open><summary><span class="roster-fold-title">PDF 编成原文</span><span class="tag">逐字</span></summary><div class="blocks roster-blocks"><p class="blk-p" id="b-overview-0" data-search>从以下列表中选择1 名<span class="ra">军团·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>:</p>
+<section class="sec is-folded" id="sec-overview" data-sec="sec-overview" data-title="概览"><div class="sec-head"><span class="sec-num">01</span><h2 id="hd-sec-overview" data-search data-kind="板块">概览</h2><button class="sec-toggle" type="button" aria-expanded="false" aria-controls="sec-overview-body"><span class="sec-toggle-label">展开</span></button></div><div class="sec-body" id="sec-overview-body"><div class="panel ov-block ov-roster"><div class="ov-card-head"><h3 id="ov-roster-title" data-search data-kind="概览">编成</h3><span class="ov-card-hint">1 领袖 · 5 队员</span></div><details class="roster-fold" open><summary><span class="roster-fold-title">PDF 编成原文</span><span class="tag">逐字</span></summary><div class="blocks roster-blocks"><p class="blk-p" id="b-overview-0" data-search>从以下列表中选择1 名<span class="ra">军团·</span><span class="kw" data-term="特工" data-kw="core-022">特工</span>:</p>
 <ul class="blk-ul">
 <li class="blk-li lv1" id="b-overview-1" data-search>野心勇士，从以下每个选项中各选择一个<span class="kw" data-term="装备" data-kw="core-016">装备</span>：</li>
 </ul>
@@ -2893,20 +2987,13 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
   });
 
   /* ---------------- 折叠：板块 / 规则组 / 条目 / 特工卡 ----------------
-     服务端已给非概览板块渲染 is-folded；JS 按 localStorage 恢复板块状态。
+     每次进入小队页，所有顶层板块（包括概览）一律收起，不记忆、不恢复上次展开状态。
+     只有用户当次主动点板块头、导航、搜索或深链时才展开对应板块。
      没有 JS 时内容全部可见；.kt-js 由 <head> 提前加在 html 上。 */
-  var FOLD_KEY = "kt2:fold:v1";
   safe(function () {
     var sections = slice(doc.querySelectorAll("main section.sec[data-sec]"));
     if (!sections.length) return;
     var foldRoot = byId("nav-fold");
-    var stored = {};
-    try {
-      var raw = lsGet(FOLD_KEY, "");
-      stored = raw ? (JSON.parse(raw) || {}) : {};
-    } catch (e) { stored = {}; }
-
-    function secKey(sec) { return sec.getAttribute("data-sec") || sec.id || ""; }
     function isOpen(sec) { return !sec.classList.contains("is-folded"); }
 
     function setToggle(sec, open) {
@@ -2917,12 +3004,8 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
       var label = btn.querySelector(".sec-toggle-label");
       if (label) label.textContent = open ? "收起" : "展开";
     }
-    sections.forEach(function (sec) {
-      var key = secKey(sec);
-      var openNow = !sec.classList.contains("is-folded");
-      var open = Object.prototype.hasOwnProperty.call(stored, key) ? !!stored[key] : openNow;
-      setToggle(sec, open);
-    });
+    /* 进入页面一律全收：不读取旧折叠缓存，也不写回。 */
+    sections.forEach(function (sec) { setToggle(sec, false); });
 
     function updateFoldButton() {
       if (!foldRoot) return;
@@ -2934,13 +3017,6 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
       if (label) label.textContent = anyOpen ? "收起" : "展开";
       foldRoot.classList.toggle("is-open", anyOpen);
     }
-    function persist() {
-      var map = {};
-      sections.forEach(function (sec) { map[secKey(sec)] = isOpen(sec); });
-      lsSet(FOLD_KEY, JSON.stringify(map));
-      updateFoldButton();
-    }
-
     function updateNavHeight() {
       var nav = byId("nav");
       if (nav) doc.documentElement.style.setProperty("--nav-h", Math.round(nav.offsetHeight) + "px");
@@ -2948,11 +3024,11 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
 
     function toggleSection(sec) {
       setToggle(sec, !isOpen(sec));
-      persist();
+      updateFoldButton();
     }
     function openSection(sec, scroll) {
       setToggle(sec, true);
-      persist();
+      updateFoldButton();
       if (scroll) {
         try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { sec.scrollIntoView(); }
       }
@@ -2976,7 +3052,7 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
     on(foldRoot, "click", function () {
       var anyOpen = sections.some(isOpen);
       sections.forEach(function (sec) { setToggle(sec, !anyOpen); });
-      persist();
+      updateFoldButton();
     });
 
     /* 规则组 / 条目折叠（.is-folded 由 JS 切换，默认展开） */
@@ -3046,7 +3122,7 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
       while (box && guard < 12) {
         guard++;
         if (box.classList.contains("sec")) {
-          if (!isOpen(box)) { setToggle(box, true); persist(); }
+          if (!isOpen(box)) { setToggle(box, true); updateFoldButton(); }
         } else if (box.classList.contains("rule-group") || box.classList.contains("item")) {
           if (box.classList.contains("is-folded")) toggleBox(box);
         }
@@ -4475,6 +4551,7 @@ window.KT_GLOSSARY = [{"id":"core-001","term":"转移","aliases":["转移 1AP"],
   });
 
 })();
+
 </script>
 </body>
 </html>
